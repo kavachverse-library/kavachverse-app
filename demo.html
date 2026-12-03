@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KavachVerse - AUTO DEMO - See Everything</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{background:#0a0f0a;color:#d4e8c8;padding:16px;text-align:center}
+h1{font-size:26px;letter-spacing:2px}h1 span{color:#7ac142}.badge{background:#1a2413;border:1px solid #4a5d2a;padding:8px;border-radius:20px;font-size:11px;display:inline-block;margin:10px;color:#a8c686}
+.card{background:#141a12;border:1px solid #2a3320;border-radius:12px;padding:16px;margin:12px 0;text-align:left}.card h3{color:#fff;text-align:center}
+.big{font-size:28px;color:#fff;text-align:center;margin:8px}.small{font-size:12px;color:#a8c686;text-align:center}
+.needlebox{width:160px;height:160px;border:3px solid #5a6b3a;border-radius:50%;margin:12px auto;position:relative;background:radial-gradient(circle at 50% 40%,#2a3320,#0a0d08)}
+#needle{position:absolute;left:50%;top:50%;width:0;height:0;transform:translate(-50%,-50%);transition:transform .5s}.nt{position:absolute;left:-7px;top:-60px;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:60px solid #ff2222}.nb{position:absolute;left:-7px;top:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:60px solid #fff}
+.jentry{background:#0a0f0a;border:1px solid #2a3320;border-radius:8px;padding:10px;margin-top:8px;font-size:13px}.jentry b{color:#fff}.jentry span{color:#7ac142;font-size:11px}
+.btn{background:#4a5d2a;color:#fff;border:1px solid #7ac142;padding:13px;border-radius:8px;width:100%;font-weight:800;margin-top:10px}
+.progress{background:#0a0f0a;height:12px;border-radius:4px;border:1px solid #2a3320;overflow:hidden;margin:10px 0}#bar{width:0%;height:100%;background:#7ac142;transition:width .5s}
+.demo-tag{background:#FF2222;color:#fff;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:800}
+</style></head>
+<body>
+<h1>KAVACHVERSE <span>• AUTO DEMO</span></h1>
+<p class="small">Watch Everything Work By Itself - No Tapping Needed</p>
+<div class="badge">▶️ DEMO RUNNING... <span id="timer">0s</span> • DEMO ONLY - No Real SOS Sent</div>
+
+<div class="card"><h3>🧭 1. TACTICAL COMPASS - AUTO ROTATING</h3>
+<div class="needlebox"><div style="position:absolute;top:8px;left:50%;transform:translateX(-50%);color:#ff4d4d;font-weight:900">N</div><div id="needle"><div class="nt"></div><div class="nb"></div></div></div>
+<div class="big" id="deg">0° - NORTH</div>
+<p class="small">GPS: <b style="color:#fff" id="gps">Waiting...</b><br>Altitude: <b style="color:#fff" id="alt">-- m</b> • Speed: <b style="color:#fff" id="spd">0 km/h</b></p></div>
+
+<div class="card"><h3>🎯 2. STEPS + MISSION - AUTO INCREASING</h3>
+<div class="big">👟 <span id="steps">0</span> Steps</div><div class="progress"><div id="bar"></div></div>
+<p class="small" id="progText">0% Mission</p></div>
+
+<div class="card"><h3>📚 3. LIBRARY - AUTO SEARCHING 3 BOOKS</h3>
+<p class="small">Watch DDC Change For Each Book</p>
+<div id="bookBox" class="jentry">Starting library demo...</div></div>
+
+<div class="card"><h3>📓 4. AUTO JOURNAL - AUTO WRITING</h3>
+<p class="small">No Pen, No Book - App Writes For You</p>
+<div id="journalBox"></div></div>
+
+<div class="card" style="text-align:center"><h3>🚨 5. SOS - AUTO DEMO</h3>
+<p class="small">Demo Only</p><div style="margin:10px"><span class="demo-tag" id="sosBox">WAITING...</span></div>
+<p class="small" id="sosDetail"></p></div>
+
+<div class="card" style="text-align:center"><h3>✅ DEMO COMPLETE?</h3>
+<p class="small">If you like this, we finalize Main Beta v2.1 with same logic.</p>
+<button class="btn" onclick="location.reload()">🔁 REPLAY DEMO</button>
+<button class="btn" onclick="window.open('https://kavachverse-library.github.io/kavachverse-app/','_blank')">➡️ GO TO MAIN APP</button></div>
+
+<script>
+let sec=0, deg=0, steps=0;
+setInterval(()=>{sec++;document.getElementById('timer').innerText=sec+'s';},1000);
+// 1 Compass
+setInterval(()=>{deg=(deg+45)%360;document.getElementById('needle').style.transform='translate(-50%,-50%) rotate('+deg+'deg)';let d=['NORTH','NORTH-EAST','EAST','SOUTH-EAST','SOUTH','SOUTH-WEST','WEST','NORTH-WEST'];document.getElementById('deg').innerText=deg+'° - '+d[deg/45];},1500);
+setTimeout(()=>{document.getElementById('gps').innerText='25.3176° N, 82.9739° E - Varanasi';document.getElementById('alt').innerText='81 m ASL';document.getElementById('spd').innerText='42 km/h';},2000);
+// 2 Steps
+setInterval(()=>{if(steps<5000){steps+=1000;document.getElementById('steps').innerText=steps;let p=steps/100;document.getElementById('bar').style.width=p+'%';document.getElementById('progText').innerText=p+'% MISSION - KEEP GOING!';}},2000);
+// 3 Library - cycles
+let books=[
+  {q:'Varanasi',ddc:'915.42',call:'915.42 VAR 2024',desc:'Geography - Uttar Pradesh'},
+  {q:'Dreams Take Flight - The Girl Who Dared',ddc:'920.72',call:'920.72 DRE 2024',desc:'Biography - Women Who Dared'},
+  {q:'Tiger / Jungle',ddc:'599.75',call:'599.75 TIG 2024',desc:'Zoology - Tigers'}
+];
+let bi=0;
+function showBook(){let b=books[bi%3];document.getElementById('bookBox').innerHTML='<b>📖 '+b.q+'</b><br><span>'+b.desc+'</span><br><br><b style="color:#7ac142">DDC: '+b.ddc+'</b> = Subject Only<br><b style="color:#fff">Call No.: '+b.call+'</b> = DDC + Author + Year<br>✅ Verified Free PDF';bi++;}
+showBook(); setInterval(showBook,4000);
+// 4 Journal
+let j=[
+  '📍 <b>Day 1 - 9:00 AM - Assi Ghat</b><br><span>29°C Clear • 4.2 km • 1200 Steps • Auto-Captured</span><br>Sunrise - Auto Added, No Typing ✅',
+  '📍 <b>Day 1 - 11:30 AM - Kashi Vishwanath</b><br><span>31°C Sunny • 1.2 km Walk • 2500 Steps • Photo Auto-Tagged</span><br>Temple Visit - Auto Added ✅'
+];
+let ji=0; setInterval(()=>{if(ji<2){document.getElementById('journalBox').innerHTML+="<div class='jentry'>"+j[ji]+"</div>";ji++;}},3000);
+// 5 SOS
+setTimeout(()=>{document.getElementById('sosBox').innerText='🚨 SOS DEMO SENT';document.getElementById('sosDetail').innerText='Demo: Location + Route + Battery would go to Police + Family. No real SOS sent.';},8000);
+</script>
+</body></html>
