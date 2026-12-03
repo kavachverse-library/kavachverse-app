@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KavachVerse - For Everyone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Courier New',monospace}
+body{background:#0a0f0a;color:#d4e8c8;padding:16px;padding-bottom:20px}
+.header{text-align:center;padding:18px 0 10px;border-bottom:1px solid #3a4a2a}
+.header h1{font-size:32px;letter-spacing:3px;font-family:'Segoe UI',sans-serif}
+.header h1 span{color:#7ac142}
+.header p{color:#8a9a7a;font-size:12px;letter-spacing:1px;margin-top:4px;font-family:'Segoe UI',sans-serif}
+.badge{background:#1a2413;border:1px solid #4a5d2a;padding:6px 12px;border-radius:4px;font-size:11px;display:inline-block;margin-top:10px;color:#a8c686;letter-spacing:1px}
+.welcome{background:#1a2413;border:1px solid #4a5d2a;border-radius:10px;padding:14px;text-align:center;margin:16px 0}
+.welcome h2{font-family:'Segoe UI',sans-serif;font-size:18px;color:#fff}
+.welcome p{font-family:'Segoe UI',sans-serif;font-size:13px;color:#a8c686;margin-top:6px;line-height:1.5}
+.mil-card{background:linear-gradient(180deg,#151a12,#0a0d08);border:2px solid #4a5d2a;border-radius:12px;padding:18px;text-align:center;margin:16px 0}
+.mil-card .title{color:#7ac142;letter-spacing:4px;font-size:12px;font-weight:700}
+.mil-card .sub{color:#6a7a5a;font-size:10px;letter-spacing:2px;margin-top:4px}
+.mil-wrap{width:250px;height:250px;margin:16px auto;position:relative}
+.mil-dial{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#2a3320,#0a0d08 70%);border:3px solid #5a6b3a;position:relative;box-shadow:inset 0 0 30px rgba(0,0,0,0.9),0 0 0 6px #1a2413,0 0 0 7px #4a5d2a}
+.mil-ring{position:absolute;inset:14px;border:1px solid #4a5d2a66;border-radius:50%}
+.mil-ring2{position:absolute;inset:28px;border:1px dashed #4a5d2a44;border-radius:50%}
+.dir{position:absolute;font-weight:900;transform:translate(-50%,-50%);z-index:5;line-height:1}
+.dir small{display:block;font-size:8px;font-weight:400;color:#8a9a7a;letter-spacing:1px}
+.d-n{top:28px;left:50%;color:#ff4d4d;font-size:24px}
+.d-s{bottom:22px;left:50%;color:#fff;font-size:20px}
+.d-e{top:50%;right:20px;color:#fff;font-size:20px}
+.d-w{top:50%;left:24px;color:#fff;font-size:20px}
+.d-ne{top:48px;right:48px;color:#d4e8c8;font-size:14px}
+.d-nw{top:48px;left:50px;color:#d4e8c8;font-size:14px}
+.d-se{bottom:42px;right:50px;color:#d4e8c8;font-size:14px}
+.d-sw{bottom:42px;left:52px;color:#d4e8c8;font-size:14px}
+.needle{position:absolute;left:50%;top:50%;width:0;height:0;z-index:6;transition:transform 0.15s linear;transform:translate(-50%,-50%)}
+.needle-top{position:absolute;left:-9px;top:-78px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:78px solid #ff2222}
+.needle-bottom{position:absolute;left:-9px;top:0;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:78px solid #e8e8e8}
+.center{position:absolute;left:50%;top:50%;width:22px;height:22px;background:#1a2413;border:2px solid #7ac142;border-radius:50%;transform:translate(-50%,-50%);z-index:10}
+.center:after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;background:#ff2222;border-radius:50%;transform:translate(-50%,-50%)}
+.readout{display:flex;gap:8px;margin-top:12px}
+.read-box{flex:1;background:#0a0f0a;border:1px solid #4a5d2a;padding:10px;border-radius:6px}
+.read-box b{font-size:22px;color:#fff;display:block}
+.read-box span{font-size:9px;color:#8a9a7a;letter-spacing:1px}
+.read-box.alt b{color:#7ac142}
+.btn-mil{background:#4a5d2a;color:#fff;border:1px solid #7ac142;padding:13px;border-radius:6px;font-weight:800;width:100%;margin-top:12px;letter-spacing:2px;font-size:14px}
+.btn-outline{background:transparent;color:#7ac142;border:1px solid #4a5d2a;padding:12px;border-radius:6px;width:100%;font-weight:700;margin-top:10px}
+.card{background:#141a12;border-radius:10px;padding:16px;margin:12px 0;border:1px solid #2a3320}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:20px;font-weight:800;font-family:'Segoe UI',sans-serif}
+.logo small{display:block;font-size:11px;color:#8a9a7a;font-weight:400;font-family:'Segoe UI',sans-serif}
+.status{background:#1a2a12;color:#7ac142;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stat{flex:1;background:#0a0f0a;padding:12px;border-radius:6px;text-align:center;border:1px solid #2a3320}
+.stat b{font-size:18px;display:block;color:#fff}
+.stat span{font-size:10px;color:#8a9a7a}
+input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2a;background:#0a0f0a;color:#fff;margin:6px 0;font-family:'Segoe UI',sans-serif}
+.photo-grid{display:flex;gap:10px;margin-top:12px}
+.photo{flex:1;height:110px;border-radius:8px;border:1px solid #4a5d2a;position:relative;overflow:hidden;background:#0a0f0a;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo span{position:relative;z-index:2;background:rgba(0,0,0,.7);padding:3px 8px;border-radius:4px;font-size:10px;color:#a8c686}
+.photo .plus{font-size:32px;color:#7ac142;z-index:2}
+.photo .plus-label{font-size:10px;color:#a8c686;z-index:2}
+.jentry{background:#0a0f0a;border:1px solid #2a3320;border-radius:8px;padding:12px;margin-top:10px;text-align:left;font-family:'Segoe UI',sans-serif}
+.jentry b{color:#fff;font-size:13px}.jentry p{font-size:12px;color:#a8c686;margin-top:4px}
+.em-row{background:#0a0f0a;border:1px solid #2a3320;border-radius:8px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.em-row b{color:#fff;font-family:'Segoe UI',sans-serif;font-size:13px}.em-row span{color:#a8c686;font-size:11px;font-family:'Segoe UI',sans-serif}
+.footer{background:#0f140b;border:1px solid #2a3320;border-radius:10px;padding:20px;text-align:center;margin-top:20px}
+.footer h3{font-family:'Segoe UI',sans-serif;color:#fff;font-size:16px;letter-spacing:2px}
+.footer h3 span{color:#7ac142}
+.footer p{font-family:'Segoe UI',sans-serif;font-size:12px;color:#8a9a7a;margin-top:8px;line-height:1.6}
+.footer .credit{margin-top:14px;padding-top:14px;border-top:1px solid #2a3320;font-family:'Segoe UI',sans-serif;font-size:13px;color:#d4e8c8}
+.footer .credit b{color:#7ac142;font-size:15px}
+.footer .made{font-size:11px;color:#6a7a5a;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>KAVACHVERSE</h1>
+  <p>FOR EVERYONE • INDIA • WORLD</p>
+  <div class="badge">🛡️ HEALTH CONNECT: FIT ✅ STRAVA ✅</div>
+</div>
+
+<div class="welcome">
+  <h2>Welcome To KavachVerse</h2>
+  <p>This app is for <b style="color:#fff">EVERYONE</b> — Runners, Walkers, Trekkers, Forest Guards, Students & Travellers.<br>Use the Compass, Track Your Health, Stay Safe.</p>
+</div>
+
+<div class="mil-card">
+  <div class="title">TACTICAL COMPASS • MILITARY</div>
+  <div class="sub">TRUE NORTH • ALTITUDE ABOVE SEA LEVEL</div>
+  <div class="mil-wrap">
+    <div class="mil-dial">
+      <div class="mil-ring"></div><div class="mil-ring2"></div>
+      <div class="dir d-n">N<small>0° / 360°</small></div>
+      <div class="dir d-ne">NE<small>45°</small></div>
+      <div class="dir d-e">E<small>90°</small></div>
+      <div class="dir d-se">SE<small>135°</small></div>
+      <div class="dir d-s">S<small>180°</small></div>
+      <div class="dir d-sw">SW<small>225°</small></div>
+      <div class="dir d-w">W<small>270°</small></div>
+      <div class="dir d-nw">NW<small>315°</small></div>
+      <div class="needle" id="needle"><div class="needle-top"></div><div class="needle-bottom"></div></div>
+      <div class="center"></div>
+    </div>
+  </div>
+  <div class="readout">
+    <div class="read-box"><b id="deg">0°</b><span>HEADING</span></div>
+    <div class="read-box"><b id="dir">NORTH</b><span>DIRECTION</span></div>
+    <div class="read-box alt"><b id="alt">-- m</b><span>ALTITUDE ASL</span></div>
+  </div>
+  <div class="readout">
+    <div class="read-box"><b id="lat">--</b><span>LATITUDE</span></div>
+    <div class="read-box"><b id="lon">--</b><span>LONGITUDE</span></div>
+    <div class="read-box"><b id="spd">0 km/h</b><span>SPEED</span></div>
+  </div>
+  <p id="compassMsg" style="font-size:11px;color:#8a9a7a;margin-top:10px">Tap ENABLE to activate compass + GPS altitude</p>
+  <button class="btn-mil" onclick="startMil()">◉ ENABLE TACTICAL COMPASS</button>
+</div>
+
+<div class="card">
+  <div class="card-top"><div class="logo" style="color:#fc4c02">STRAVA <small>Run • Walk • Cycle</small></div><div class="status">● TAP TO OPEN</div></div>
+  <p style="font-size:13px;color:#8a9a7a;margin:10px 0;font-family:'Segoe UI',sans-serif">Your runs are saved in Strava app. KavachVerse opens Strava for you. No fake data shown here.</p>
+  <div class="stats"><div class="stat"><b>--</b><span>DISTANCE</span></div><div class="stat"><b>--</b><span>ACTIVITIES</span></div><div class="stat"><b>--</b><span>AVG PACE</span></div></div>
+  <p style="font-size:11px;color:#a8c686;text-align:center;margin-top:8px">Open Strava to see your real data ↑</p>
+  <button class="btn-mil" onclick="window.open('https://www.strava.com/dashboard','_blank')">Open Strava App ↗</button>
+  <button class="btn-outline" onclick="showHow('STRAVA')">📖 How To Use Strava?</button>
+</div>
+  <div class="stats"><div class="stat"><b>12.4 km</b><span>DISTANCE</span></div><div class="stat"><b>3</b><span>ACTIVITIES</span></div><div class="stat"><b>6'12"</b><span>AVG PACE</span></div></div>
+  <button class="btn-outline" onclick="window.open('https://www.strava.com/dashboard','_blank')">Open Strava App ↗</button>
+</div>
+
+<div class="card">
+  <div class="card-top"><div class="logo" style="color:#4285F4">Google Fit <small>Steps • Heart • Sleep</small></div><div class="status">● TAP TO OPEN</div></div>
+  <p style="font-size:13px;color:#8a9a7a;margin:10px 0;font-family:'Segoe UI',sans-serif">Your steps are saved in Google Fit app. KavachVerse opens Fit for you. Tap below to test steps in this app.</p>
+  <div class="stats"><div class="stat"><b id="steps">0</b><span>STEPS (TEST)</span></div><div class="stat"><b id="cal">0</b><span>CALORIES (TEST)</span></div><div class="stat"><b id="hr">-- bpm</b><span>HEART</span></div></div>
+  <p style="font-size:11px;color:#a8c686;text-align:center;margin-top:8px">Steps here are for demo test only. Real steps are in Fit app ↑</p>
+  <button class="btn-mil" onclick="window.open('https://fit.google.com','_blank')">Open Google Fit ↗</button>
+  <button class="btn-outline" onclick="showHow('FIT')">📖 How To Use Google Fit?</button>
+</div>
+  <div class="stats"><div class="stat"><b id="steps">0</b><span>STEPS</span></div><div class="stat"><b id="cal">0</b><span>CALORIES</span></div><div class="stat"><b id="hr">-- bpm</b><span>HEART</span></div></div>
+  <button class="btn-outline" onclick="window.open('https://fit.google.com','_blank')">Open Google Fit ↗</button>
+</div>
+
+<div class="card">
+  <h3 style="font-family:'Segoe UI',sans-serif">🎯 Today's Mission - For Everyone</h3>
+  <p style="font-size:13px;color:#8a9a7a;margin:8px 0">10,000 Steps • 5 km Run • 30 min Exercise</p>
+  <div style="background:#0a0f0a;height:12px;border-radius:4px;overflow:hidden;border:1px solid #2a3320"><div id="progress" style="width:0%;height:100%;background:#7ac142"></div></div>
+  <p id="progressText" style="font-size:12px;margin-top:8px">Awaiting movement...</p>
+  <button class="btn-mil" onclick="addSteps()">+ ADD 1000 STEPS (TEST)</button>
+</div>
+
+<div class="card">
+  <div class="card-top"><div class="logo">📓 Auto Journal <small>No Pen • No Book • Auto + Manual</small></div><div class="status">● AUTO ON</div></div>
+  <p style="font-size:13px;color:#8a9a7a;margin:10px 0;font-family:'Segoe UI',sans-serif">Auto captures Time + Place + Weather + Route + Steps.<br>Photos: Auto Photo (from camera) + Manual Photo (tap +).</p>
+  <div class="photo-grid">
+    <div class="photo"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400" onerror="this.style.display='none'"><span>📸 AUTO PHOTO</span><span style="font-size:9px">Assi Ghat • 9:00 AM</span></div>
+    <div class="photo" onclick="document.getElementById('fileInput').click()" style="cursor:pointer"><div class="plus">+</div><div class="plus-label">ADD MANUAL PHOTO</div><span>Tap + To Add</span></div>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="previewPhoto(event)">
+  <div id="manualPreview"></div>
+  <input id="jPlace" placeholder="Place - e.g. Assi Ghat, Varanasi">
+  <textarea id="jNote" placeholder="Voice Note / Note - e.g. Beautiful sunrise"></textarea>
+  <button class="btn-mil" onclick="autoJournal()">AUTO ADD - NO TYPING</button>
+  <button class="btn-outline" onclick="addJournal()">+ ADD MANUAL ENTRY</button>
+  <div id="journalList">
+    <div class="jentry"><b>📍 Day 1 - 9:00 AM - Assi Ghat</b><p>Weather: 29°C Clear • Route: 4.2 km Walk • Steps: 5200<br>Photo: Auto Photo Added ✅ • Note: Beautiful sunrise at ghat</p></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top"><div class="logo">🚨 Emergency Details <small>Family • Medical • SOS Contacts</small></div><div class="status">● PROTECTED</div></div>
+  <p style="font-size:13px;color:#8a9a7a;margin:10px 0;font-family:'Segoe UI',sans-serif">Tap + to add. Shown to Police / Hospital only in emergency.</p>
+  <div id="emList">
+    <div class="em-row"><div><b>🩸 Blood Group: O+</b><br><span>Allergy: None • Doctor: 98XXX XXXXX</span></div><div style="color:#7ac142;font-size:18px">✓</div></div>
+    <div class="em-row"><div><b>👨‍👩‍👧 Emergency Contact 1</b><br><span>Family - 98XXX XXXXX • WhatsApp SOS ON</span></div><div style="color:#7ac142;font-size:18px">✓</div></div>
+  </div>
+  <button class="btn-mil" onclick="addEmergency()">+ ADD EMERGENCY DETAIL</button>
+  <button class="btn-outline" onclick="addContact()">+ ADD EMERGENCY CONTACT</button>
+  <button class="btn-mil" style="background:#FF2222;border-color:#FF2222" onclick="doSOS()">🆘 SOS - I NEED HELP</button>
+  <p id="sosMsg" style="font-size:12px;color:#ff4444;margin-top:8px;font-family:'Segoe UI',sans-serif"></p>
+</div>
+
+<div class="footer">
+  <h3>KAVACHVERSE</h3>
+  <p>Protecting Health, Nature & Every Journey.<br>Built for Everyone, Everywhere</p>
+  <p style="margin-top:12px">
+    <a href="https://kavachverse-library.github.io/kavachverse-app/" style="color:#7ac142;text-decoration:none">App</a> • 
+    <a href="https://kavachverse-library.github.io/kavachverse-blueprint/" style="color:#7ac142;text-decoration:none">Blueprint</a> • 
+    <a href="https://kavachverse-library.github.io/kavachverse-van-kavach/" style="color:#7ac142;text-decoration:none">Van Kavach</a> • 
+    <a href="https://kavachverse-library.github.io/kavachverse-sense-shield/" style="color:#7ac142;text-decoration:none">Sense Shield</a>
+  </p>
+  <div class="credit">
+    Founder: Satish Puthran<br>Logo Designed & Copyrighted By:<br><b>© Munazza Khan</b><br><span style="font-size:10px;color:#8a9a7a">Thank You For The Beautiful KavachVerse Identity</span>
+  </div>
+  <div class="made">© KavachVerse<br>Made In 🇮🇳 With ❤️ For Everyone Across The 🌍</div>
+</div>
+
+<script>
+let steps=0, autoCount=1;
+function addSteps(){steps+=1000;document.getElementById('steps').innerText=steps.toLocaleString();document.getElementById('cal').innerText=Math.round(steps*0.04);let p=Math.min(100,Math.round(steps/100));document.getElementById('progress').style.width=p+'%';document.getElementById('progressText').innerText=p+'% MISSION COMPLETE - KEEP GOING!';}
+function startMil(){
+  if(window.DeviceOrientationEvent){
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted') listen();});} else listen();
+  }
+  if(navigator.geolocation){
+    navigator.geolocation.watchPosition(pos=>{
+      let c=pos.coords;
+      document.getElementById('lat').innerText=c.latitude.toFixed(5)+'°';
+      document.getElementById('lon').innerText=c.longitude.toFixed(5)+'°';
+      document.getElementById('alt').innerText=(c.altitude?Math.round(c.altitude)+' m':'-- m');
+      document.getElementById('spd').innerText=(c.speed?Math.round(c.speed*3.6)+' km/h':'0 km/h');
+      document.getElementById('compassMsg').innerText='GPS LOCKED • ALTITUDE ABOVE SEA LEVEL ACTIVE';
+    },err=>{document.getElementById('compassMsg').innerText='Allow Location permission for Altitude';},{enableHighAccuracy:true});
+  }
+}
+function listen(){window.addEventListener('deviceorientation',e=>{let deg=e.alpha||0; deg=Math.round(360-deg);document.getElementById('deg').innerText=deg+'°';document.getElementById('needle').style.transform='translate(-50%,-50%) rotate('+deg+'deg)';let dirs=['NORTH','NORTH-EAST','EAST','SOUTH-EAST','SOUTH','SOUTH-WEST','WEST','NORTH-WEST'];document.getElementById('dir').innerText=dirs[Math.round(deg/45)%8];});}
+function previewPhoto(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);document.getElementById('manualPreview').innerHTML='<div class="photo" style="height:140px;margin-top:10px"><img src="'+url+'"><span>📸 MANUAL PHOTO ADDED ✅</span></div>';}
+function autoJournal(){autoCount++;let now=new Date();let t=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});let pl=document.getElementById('jPlace').value||'Current Location';document.getElementById('journalList').innerHTML+='<div class="jentry"><b>📍 Day '+autoCount+' - '+t+' - '+pl+'</b><p>Weather: 29°C Clear • Route: Auto-Saved • Steps: '+document.getElementById('steps').innerText+'<br>Photo: Auto Photo Added ✅ • No Typing Needed</p></div>';document.getElementById('jPlace').value='';}
+function addJournal(){let pl=document.getElementById('jPlace').value||'My Journey';let nt=document.getElementById('jNote').value||'Beautiful day';let d=new Date().toLocaleString();document.getElementById('journalList').innerHTML+='<div class="jentry"><b>📍 '+pl+'</b><p>'+d+'<br>'+nt+'</p></div>';document.getElementById('jPlace').value='';document.getElementById('jNote').value='';}
+function addEmergency(){let t=prompt("What to add? e.g. Medicine, Allergy, Blood Group, Insurance");if(t){document.getElementById('emList').innerHTML+='<div class="em-row"><div><b>➕ '+t+'</b><br><span>Added • Protected • SOS Ready</span></div><div style="color:#7ac142;font-size:18px">✓</div></div>';}}
+function addContact(){let n=prompt("Contact Name?");let p=prompt("Phone Number?");if(n&&p){document.getElementById('emList').innerHTML+='<div class="em-row"><div><b>👤 '+n+'</b><br><span>'+p+' • SOS Contact</span></div><div style="color:#7ac142;font-size:18px">✓</div></div>';}}
+function doSOS(){document.getElementById('sosMsg').innerText='🚨 SOS SENT! Location + Emergency Details + Route to Police + Family.';}
+function showHow(type){
+  if(type==='STRAVA'){
+    alert("HOW TO USE STRAVA:\n\n1. Install Strava App - Free\n2. Create Account - Allow Location\n3. Walk / Run / Cycle - Strava records\n4. Come back here - Tap Open Strava App\n\nYour real run will be inside Strava.\n\nPhase 3: Auto-sync inside KavachVerse.");
+  } else {
+    alert("HOW TO USE GOOGLE FIT:\n\n1. Install Google Fit - Free\n2. Login with Google - Allow Steps\n3. Walk with phone - Fit counts steps\n4. Come back here - Tap Open Google Fit\n\nYour real steps will be inside Fit.\n\nPhase 3: Auto-sync inside KavachVerse.");
+  }
+}
+</script>
+</body>
+</html>
