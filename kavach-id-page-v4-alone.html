@@ -104,7 +104,14 @@ function saveId(){
   loadId();
   showPop('Kavach ID Saved - TEST','Name: ' + d.name + '\nID: ' + d.kavachId + '\n\nTEST MODE - No real ID issued.');
 }
-function clearId(){ localStorage.removeItem('kavach_id_data'); loadId(); showPop('Cleared','TEST ID data cleared.'); }
+function clearId(){ 
+  localStorage.removeItem('kavach_id_data'); 
+  localStorage.removeItem('kavach_user_name'); 
+  document.getElementById('name').value=''; 
+  loadId(); 
+  document.getElementById('showName').innerText='-- No Name Yet --';
+  showPop('Cleared','TEST ID + Name both cleared.'); 
+}
 function showPop(t,m){ document.getElementById('popTitle').innerText=t; document.getElementById('popMsg').innerText=m; document.getElementById('popup').style.display='flex'; }
 function closePop(){ document.getElementById('popup').style.display='none'; }
 </script>
