@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavachverse - Notice Board - Page 13 Alone</title>
+<style>
+  *{box-sizing:border-box;font-family:system-ui,Arial}
+  body{margin:0;background:#F0FDF4;padding:16px}
+  .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  h1{margin:0;font-size:24px}
+  .small{color:#666;font-size:14px;margin-top:4px}
+  label{font-size:13px;font-weight:700;color:#444;display:block;margin-top:12px}
+  input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:16px;margin-top:6px}
+  textarea{min-height:60px}
+  button{border:0;border-radius:14px;padding:12px 10px;font-size:15px;font-weight:700;cursor:pointer}
+  .green{background:#059669;color:#fff;width:100%;margin-top:14px}
+  .blue{background:#2563EB;color:#fff;width:100%;margin-top:10px}
+  .grey{background:#eee;width:100%;margin-top:10px}
+  .nt{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:14px;padding:12px;margin-top:10px}
+  .nt b{font-size:16px}
+  .nt span{font-size:13px;color:#666}
+  .pill{padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;border:0}
+  .popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
+  .popup .card{width:100%;max-width:360px;text-align:center}
+  .popup button{background:#111;color:#fff;width:100%;margin-top:12px}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>📢 Notice Board - Page 13 Alone</h1>
+  <div class="small">TEST MODE | No real SMS | Saved in this phone only</div>
+
+  <label>Notice For - TEST</label>
+  <select id="audience">
+    <option>All Classes - TEST</option>
+    <option>Class 1 - A - TEST</option>
+    <option>Class 2 - A - TEST</option>
+    <option>Parents Only - TEST</option>
+    <option>Teachers Only - TEST</option>
+  </select>
+
+  <label>Title - TEST</label>
+  <input id="title" placeholder="e.g. Holiday Tomorrow - TEST">
+
+  <label>Message - TEST</label>
+  <textarea id="msg" placeholder="e.g. School closed tomorrow - TEST"></textarea>
+
+  <label>Date - TEST</label>
+  <input id="noticeDate" type="date">
+
+  <button class="green" onclick="addNotice()">➕ Add Notice - TEST</button>
+
+  <div id="list"></div>
+
+  <button class="blue" onclick="sendToAll()">📤 Send to All - TEST</button>
+  <button class="grey" onclick="clearAll()">Clear TEST Data</button>
+  <div class="small">TEST MODE - No real SMS. Clear = Clear Everything.</div>
+</div>
+
+<button class="grey" onclick="showPop('Home - Coming Soon','Home linking will be done later. Separate Pages, Link Later.')">← Back to Home (Later)</button>
+
+<div class="popup" id="popup">
+  <div class="card">
+    <h2 id="popTitle">--</h2>
+    <p id="popMsg">--</p>
+    <button onclick="closePop()">OK</button>
+  </div>
+</div>
+
+<script>
+let notices = JSON.parse(localStorage.getItem('kavach_notice') || '[]');
+function render(){
+  const box=document.getElementById('list');
+  if(!notices.length){ box.innerHTML='<div class="small" style="margin-top:12px">No notice yet. Add Holiday Tomorrow - TEST</div>'; return; }
+  box.innerHTML = notices.map((n,i)=>`
+    <div class="nt">
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <div><b>📢 ${n.title}</b><br><span>${n.msg}</span><br><span>${n.audience} | ${n.date} | ${n.status}</span></div>
+        <button class="pill" style="background:#eee" onclick="delNotice(${i})">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <button class="pill" style="background:#DCFCE7" onclick="setStatus(${i},'📌 Pinned')">📌 Pin</button>
+        <button class="pill" style="background:#FEF3C7" onclick="setStatus(${i},'📖 Read')">📖 Read</button>
+      </div>
+    </div>`).join('');
+}
+function save(){ localStorage.setItem('kavach_notice', JSON.stringify(notices)); }
+function addNotice(){
+  const t=document.getElementById('title').value.trim();
+  if(!t){ showPop('Title Needed','Please type Title first.'); return; }
+  notices.push({audience:document.getElementById('audience').value, title:t, msg:document.getElementById('msg').value.trim() || 'No message - TEST', date:document.getElementById('noticeDate').value || 'No date', status:'🆕 New'});
+  save(); render();
+  document.getElementById('title').value=''; document.getElementById('msg').value='';
+  showPop('Notice Added - TEST', t+'\n\nTEST MODE - Saved in phone only.');
+}
+function setStatus(i,st){ notices[i].status=st; save(); render(); showPop('Notice Updated - TEST', notices[i].title+' : '+st); }
+function delNotice(i){ const n=notices[i].title; notices.splice(i,1); save(); render(); showPop('Deleted - TEST', n+' deleted.'); }
+function sendToAll(){
+  if(!notices.length){ showPop('No Notice','Add notice first.'); return; }
+  const all = notices.map(n=>n.title+' - '+n.msg+' ('+n.audience+')').join('\n');
+  showPop('Sent to All - TEST','TEST MODE - No real SMS.\n\n'+all);
+}
+function clearAll(){
+  notices=[]; save(); render();
+  document.getElementById('title').value=''; document.getElementById('msg').value=''; document.getElementById('noticeDate').value='';
+  showPop('Cleared','Notice TEST data cleared. Clear = Clear Everything.');
+}
+function showPop(t,m){ document.getElementById('popTitle').innerText=t; document.getElementById('popMsg').innerText=m; document.getElementById('popup').style.display='flex'; }
+function closePop(){ document.getElementById('popup').style.display='none'; }
+render();
+</script>
+</body>
+</html>
