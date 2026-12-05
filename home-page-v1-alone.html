@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavachverse - Home - Page 1 Alone</title>
+<style>
+  *{box-sizing:border-box;font-family:system-ui,Arial}
+  body{margin:0;background:#FFF7ED;padding:16px}
+  .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  h1{margin:0;font-size:26px}
+  .small{color:#666;font-size:14px;margin-top:4px}
+  input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:16px;margin-top:12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  button{border:0;border-radius:16px;padding:20px 10px;font-size:18px;font-weight:700;cursor:pointer}
+  .lib{background:#DBEAFE}.sos{background:#FECACA;color:#991B1B}
+  .van{background:#D1FAE5}.id{background:#FEF3C7}
+  .status{margin-top:16px;text-align:center;font-size:14px;font-weight:600}
+  .popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
+  .popup .card{width:100%;max-width:360px;text-align:center}
+  .popup button{background:#111;color:#fff;width:100%;margin-top:12px}
+  .saveBtn{background:#111;color:#fff;width:100%;margin-top:12px;padding:14px;font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1 id="greet">Namaste 🙏</h1>
+  <div class="small" id="date">--</div>
+
+  <!-- NAME - BLANK - USER WILL TYPE -->
+  <input id="userName" type="text" placeholder="Enter Your Name" autocomplete="name" />
+  <button class="saveBtn" onclick="saveName()">Save Name</button>
+
+  <!-- LANGUAGE - FEW NOW, 107 LATER -->
+  <!-- TODO LATER: Add all 107 languages here in same <select> -->
+  <select id="lang">
+    <option value="en">English</option>
+    <option value="hi">Hindi - हिन्दी</option>
+    <option value="mr">Marathi - मराठी</option>
+    <option value="ta">Tamil - தமிழ்</option>
+    <option value="bn">Bengali - বাংলা</option>
+  </select>
+  <div class="small" id="saved">Language: English</div>
+</div>
+
+<div class="grid">
+  <button class="lib" onclick="coming('Library')">📚<br>Library</button>
+  <button class="sos" onclick="sosTest()">🆘<br>SOS<br><small>TEST MODE</small></button>
+  <button class="van" onclick="coming('Van Shield')">🌳<br>Van Shield</button>
+  <button class="id" onclick="coming('My Kavach ID')">🪪<br>My ID</button>
+</div>
+
+<div class="card status" id="status">Checking...</div>
+
+<div class="popup" id="popup">
+  <div class="card">
+    <h2 id="popTitle">--</h2>
+    <p id="popMsg">--</p>
+    <button onclick="closePop()">OK</button>
+  </div>
+</div>
+
+<script>
+const langEl = document.getElementById('lang');
+const savedEl = document.getElementById('saved');
+const statusEl = document.getElementById('status');
+const nameEl = document.getElementById('userName');
+const greetEl = document.getElementById('greet');
+
+document.getElementById('date').innerText = new Date().toLocaleString('en-IN', {dateStyle:'full', timeStyle:'short'});
+
+// LOAD SAVED NAME - BLANK FIRST TIME
+const savedName = localStorage.getItem('kavach_user_name') || '';
+if(savedName){
+  nameEl.value = savedName;
+  greetEl.innerText = 'Namaste, ' + savedName + ' 🙏';
+} else {
+  greetEl.innerText = 'Namaste 🙏';
+  nameEl.value = '';
+}
+
+function saveName(){
+  const v = nameEl.value.trim();
+  if(!v){ showPop('Name Required','Please type your name first.'); return; }
+  localStorage.setItem('kavach_user_name', v);
+  localStorage.setItem('kavach_last_sync', new Date().toISOString());
+  greetEl.innerText = 'Namaste, ' + v + ' 🙏';
+  showPop('Saved','Name saved: ' + v);
+  updateStatus();
+}
+
+// LANGUAGE
+const savedLang = localStorage.getItem('kavach_lang') || 'en';
+langEl.value = savedLang;
+updateLangText(savedLang);
+
+langEl.addEventListener('change', () => {
+  const v = langEl.value;
+  localStorage.setItem('kavach_lang', v);
+  localStorage.setItem('kavach_last_sync', new Date().toISOString());
+  updateLangText(v);
+  updateStatus();
+});
+
+function updateLangText(v){
+  const map = {en:'English', hi:'Hindi - हिन्दी', mr:'Marathi - मराठी', ta:'Tamil - தமிழ்', bn:'Bengali - বাংলা'};
+  savedEl.innerText = 'Language Saved: ' + (map[v] || v);
+}
+
+function updateStatus(){
+  const online = navigator.onLine ? 'Online' : 'Offline - Saved on Phone';
+  const sync = localStorage.getItem('kavach_last_sync');
+  const syncText = sync ? new Date(sync).toLocaleString('en-IN') : 'Never';
+  statusEl.innerText = 'Safe | ' + online + ' | Last Sync: ' + syncText;
+}
+window.addEventListener('online', updateStatus);
+window.addEventListener('offline', updateStatus);
+updateStatus();
+
+function coming(name){
+  showPop(name + ' - Coming Soon', 'Page in progress. Not linked yet as per V1.0 rule - Separate Pages, Link Later.');
+}
+
+function sosTest(){
+  const testCount = parseInt(localStorage.getItem('kavach_test_sos_count') || '0') + 1;
+  localStorage.setItem('kavach_test_sos_count', testCount);
+  localStorage.setItem('kavach_last_sync', new Date().toISOString());
+  showPop('SOS - TEST MODE', 'This was a TEST. No real SOS sent to anyone. No message sent to contacts / 112. Test Count: ' + testCount);
+  updateStatus();
+}
+
+function showPop(t,m){
+  document.getElementById('popTitle').innerText = t;
+  document.getElementById('popMsg').innerText = m;
+  document.getElementById('popup').style.display = 'flex';
+}
+function closePop(){ document.getElementById('popup').style.display = 'none'; }
+</script>
+</body>
+</html>
