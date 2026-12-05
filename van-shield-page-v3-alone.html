@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavachverse - Van Shield - Page 3 Alone</title>
+<style>
+  *{box-sizing:border-box;font-family:system-ui,Arial}
+  body{margin:0;background:#ECFDF5;padding:16px}
+  .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  h1{margin:0;font-size:24px}
+  .small{color:#666;font-size:14px;margin-top:4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  button{border:0;border-radius:14px;padding:14px 10px;font-size:15px;font-weight:700;cursor:pointer}
+  .green{background:#059669;color:#fff}
+  .yellow{background:#F59E0B;color:#fff}
+  .blue{background:#2563EB;color:#fff}
+  .red{background:#DC2626;color:#fff;width:100%;margin-top:12px;padding:18px;font-size:18px}
+  .back{background:#eee;width:100%;margin-top:12px}
+  .status{background:#D1FAE5;border:1px solid #6EE7B7;border-radius:12px;padding:12px;margin-top:12px;font-weight:700}
+  input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:16px;margin-top:12px}
+  .popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
+  .popup .card{width:100%;max-width:360px;text-align:center}
+  .popup button{background:#111;color:#fff;width:100%;margin-top:12px}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>🌳 Van Shield - Page 3 Alone</h1>
+  <div class="small" id="userLine">--</div>
+  <div class="status" id="statusBox">🟢 Safe | TEST MODE | Last Check-in: Never</div>
+  <select id="area" onchange="saveArea()">
+    <option value="">Select Area / Village</option>
+    <option value="Village - Test Area 1">Village - Test Area 1</option>
+    <option value="Forest Edge - Test Area 2">Forest Edge - Test Area 2</option>
+    <option value="School Route - Test Area 3">School Route - Test Area 3</option>
+  </select>
+  <div class="grid">
+    <button class="green" onclick="checkin('Safe')">✅ I Am Safe</button>
+    <button class="yellow" onclick="checkin('Need Help')">⚠️ Need Help</button>
+    <button class="blue" onclick="showPop('Forest Alert - TEST','TEST MODE - No real alert sent to forest team. This is only UI test.')">🌲 Forest Alert - TEST</button>
+    <button class="blue" onclick="showPop('Animal Seen - TEST','TEST MODE - No real report sent. Location NOT shared.')">🐘 Animal Seen - TEST</button>
+  </div>
+  <button class="red" onclick="sosTest()">🆘 SOS - TEST ONLY</button>
+  <div class="small">TEST MODE - No real SOS, No real location sent. Offline saved.</div>
+</div>
+
+<div class="card" style="margin-top:12px">
+  <b>Today's Check-ins - TEST</b>
+  <div class="small" id="history">No check-in yet today.</div>
+  <button class="back" onclick="clearHistory()">Clear TEST History</button>
+</div>
+
+<button class="back" onclick="showPop('Home - Coming Soon','Home linking will be done later. Separate Pages, Link Later.')">← Back to Home (Later)</button>
+
+<div class="popup" id="popup">
+  <div class="card">
+    <h2 id="popTitle">--</h2>
+    <p id="popMsg">--</p>
+    <button onclick="closePop()">OK</button>
+  </div>
+</div>
+
+<script>
+const savedName = localStorage.getItem('kavach_user_name') || '';
+document.getElementById('userLine').innerText = savedName ? 'Namaste, ' + savedName + ' 🙏' : 'Namaste 🙏 | Type name on Home Page';
+document.getElementById('area').value = localStorage.getItem('kavach_area') || '';
+function saveArea(){ localStorage.setItem('kavach_area', document.getElementById('area').value); }
+function loadHistory(){
+  const h = JSON.parse(localStorage.getItem('kavach_van_history') || '[]');
+  document.getElementById('history').innerHTML = h.length ? h.map(x=> '• ' + x).join('<br>') : 'No check-in yet today.';
+  if(h.length) document.getElementById('statusBox').innerText = '🟢 Safe | TEST MODE | Last Check-in: ' + h[h.length-1];
+}
+loadHistory();
+function checkin(type){
+  const now = new Date().toLocaleString('en-IN');
+  const area = document.getElementById('area').value || 'No Area Selected';
+  const entry = type + ' - ' + area + ' - ' + now;
+  const h = JSON.parse(localStorage.getItem('kavach_van_history') || '[]');
+  h.push(entry);
+  localStorage.setItem('kavach_van_history', JSON.stringify(h));
+  loadHistory();
+  showPop('Check-in Saved - TEST', entry + '\n\nTEST MODE - No real message sent.');
+}
+function sosTest(){
+  const c = parseInt(localStorage.getItem('kavach_sos_test_count') || '0') + 1;
+  localStorage.setItem('kavach_sos_test_count', c);
+  showPop('SOS - TEST MODE', 'No real SOS sent. Location NOT shared. Test Count: ' + c);
+}
+function clearHistory(){ localStorage.removeItem('kavach_van_history'); loadHistory(); showPop('Cleared','TEST History cleared.'); }
+function showPop(t,m){
+  document.getElementById('popTitle').innerText = t;
+  document.getElementById('popMsg').innerText = m;
+  document.getElementById('popup').style.display = 'flex';
+}
+function closePop(){ document.getElementById('popup').style.display = 'none'; }
+</script>
+</body>
+</html>
