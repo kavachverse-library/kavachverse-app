@@ -91,7 +91,7 @@ function clearAll(){
   localStorage.removeItem('kavach_parent_status');
   localStorage.removeItem('kavach_parent_note');
   document.getElementById('statusText').innerText='🟢 Safe - At Home';
-  document.getElementById('parentMsg').value='';
+    document.getElementById('childName').value='';
   showPop('Cleared','Parent TEST data cleared.');
 }
 function showPop(t,m){ document.getElementById('popTitle').innerText=t; document.getElementById('popMsg').innerText=m; document.getElementById('popup').style.display='flex'; }
