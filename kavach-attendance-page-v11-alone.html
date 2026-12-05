@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavachverse - Attendance - Page 11 Alone</title>
+<style>
+  *{box-sizing:border-box;font-family:system-ui,Arial}
+  body{margin:0;background:#EFF6FF;padding:16px}
+  .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  h1{margin:0;font-size:24px}
+  .small{color:#666;font-size:14px;margin-top:4px}
+  label{font-size:13px;font-weight:700;color:#444;display:block;margin-top:12px}
+  input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:16px;margin-top:6px}
+  button{border:0;border-radius:14px;padding:12px 10px;font-size:15px;font-weight:700;cursor:pointer}
+  .green{background:#059669;color:#fff;width:100%;margin-top:14px}
+  .blue{background:#2563EB;color:#fff;width:100%;margin-top:10px}
+  .grey{background:#eee;width:100%;margin-top:10px}
+  .row{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .row b{font-size:16px}
+  .row span{font-size:13px;color:#666}
+  .pill{padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;border:0}
+  .popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
+  .popup .card{width:100%;max-width:360px;text-align:center}
+  .popup button{background:#111;color:#fff;width:100%;margin-top:12px}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>✅ Attendance - Page 11 Alone</h1>
+  <div class="small">TEST MODE | No real SMS | Saved in this phone only</div>
+
+  <label>Class - TEST</label>
+  <select id="className">
+    <option>Class 1 - A - TEST</option>
+    <option>Class 2 - A - TEST</option>
+    <option>Class 3 - A - TEST</option>
+  </select>
+
+  <label>Student Name - TEST</label>
+  <input id="studentName" placeholder="e.g. Aarav">
+
+  <label>Date - TEST</label>
+  <input id="attDate" type="date">
+
+  <button class="green" onclick="addStudent()">➕ Add Student - TEST</button>
+
+  <div id="list"></div>
+
+  <div class="small" id="summary" style="margin-top:12px;font-weight:700">Total: 0 | Present: 0 | Absent: 0</div>
+
+  <button class="blue" onclick="sendToParents()">📤 Send to Parents - TEST</button>
+  <button class="grey" onclick="clearAll()">Clear TEST Data</button>
+  <div class="small">TEST MODE - No real SMS. Clear = Clear Everything.</div>
+</div>
+
+<button class="grey" onclick="showPop('Home - Coming Soon','Home linking will be done later. Separate Pages, Link Later.')">← Back to Home (Later)</button>
+
+<div class="popup" id="popup">
+  <div class="card">
+    <h2 id="popTitle">--</h2>
+    <p id="popMsg">--</p>
+    <button onclick="closePop()">OK</button>
+  </div>
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem('kavach_attendance') || '[]');
+function render(){
+  const box=document.getElementById('list');
+  if(!students.length){ box.innerHTML='<div class="small" style="margin-top:12px">No students yet. Add Aarav - TEST</div>'; }
+  else{
+    box.innerHTML = students.map((s,i)=>`
+    <div class="row">
+      <div><b>${s.name}</b><br><span>${s.date || 'No date'} | ${s.status}</span></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="pill" style="background:#DCFCE7" onclick="setStatus(${i},'✅ Present')">✅ Present</button>
+        <button class="pill" style="background:#FEE2E2" onclick="setStatus(${i},'❌ Absent')">❌ Absent</button>
+        <button class="pill" style="background:#eee" onclick="delStudent(${i})">✕</button>
+      </div>
+    </div>`).join('');
+  }
+  const p = students.filter(s=>s.status.includes('Present')).length;
+  const a = students.filter(s=>s.status.includes('Absent')).length;
+  document.getElementById('summary').innerText = 'Total: '+students.length+' | Present: '+p+' | Absent: '+a+' - TEST';
+}
+function save(){ localStorage.setItem('kavach_attendance', JSON.stringify(students)); }
+function addStudent(){
+  const n=document.getElementById('studentName').value.trim();
+  if(!n){ showPop('Name Needed','Please type Student Name first.'); return; }
+  students.push({name:n, date:document.getElementById('attDate').value, status:'🟡 Not Marked'});
+  save(); render();
+  document.getElementById('studentName').value='';
+  showPop('Student Added - TEST', n+'\n\nTEST MODE - Saved in phone only.');
+}
+function setStatus(i,st){ students[i].status=st; save(); render(); showPop('Attendance Updated - TEST', students[i].name+' : '+st); }
+function delStudent(i){ const n=students[i].name; students.splice(i,1); save(); render(); showPop('Deleted - TEST', n+' deleted.'); }
+function sendToParents(){
+  if(!students.length){ showPop('No Students','Add student first.'); return; }
+  const all = students.map(s=>s.name+' - '+s.status+' ('+s.date+')').join('\n');
+  showPop('Sent to Parents - TEST','TEST MODE - No real SMS.\n\nClass: '+document.getElementById('className').value+'\n\n'+all);
+}
+function clearAll(){
+  students=[]; save(); render();
+  document.getElementById('studentName').value=''; document.getElementById('attDate').value='';
+  showPop('Cleared','Attendance TEST data cleared. Clear = Clear Everything.');
+}
+function showPop(t,m){ document.getElementById('popTitle').innerText=t; document.getElementById('popMsg').innerText=m; document.getElementById('popup').style.display='flex'; }
+function closePop(){ document.getElementById('popup').style.display='none'; }
+render();
+</script>
+</body>
+</html>
