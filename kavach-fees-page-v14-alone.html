@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavachverse - Fees - Page 14 Alone</title>
+<style>
+  *{box-sizing:border-box;font-family:system-ui,Arial}
+  body{margin:0;background:#EFF6FF;padding:16px}
+  .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  h1{margin:0;font-size:24px}
+  .small{color:#666;font-size:14px;margin-top:4px}
+  label{font-size:13px;font-weight:700;color:#444;display:block;margin-top:12px}
+  input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:16px;margin-top:6px}
+  button{border:0;border-radius:14px;padding:12px 10px;font-size:15px;font-weight:700;cursor:pointer}
+  .green{background:#059669;color:#fff;width:100%;margin-top:14px}
+  .blue{background:#2563EB;color:#fff;width:100%;margin-top:10px}
+  .grey{background:#eee;width:100%;margin-top:10px}
+  .fe{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:14px;padding:12px;margin-top:10px}
+  .fe b{font-size:16px}
+  .fe span{font-size:13px;color:#666}
+  .pill{padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;border:0}
+  .popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px}
+  .popup .card{width:100%;max-width:360px;text-align:center}
+  .popup button{background:#111;color:#fff;width:100%;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>💰 Fees - Page 14 Alone</h1>
+  <div class="small">TEST MODE | No real Payment | Saved in this phone only</div>
+  <div class="small" id="summary" style="font-weight:700;color:#111;margin-top:10px">Total: 0 | Paid: 0 | Due: 0 | Amount Paid: ₹0</div>
+
+  <label>Student Name - TEST</label>
+  <input id="studentName" placeholder="e.g. Aarav">
+  <label>Fee Type - TEST</label>
+  <select id="feeType">
+    <option>Monthly Fees - TEST</option>
+    <option>Exam Fees - TEST</option>
+    <option>Van Fees - TEST</option>
+    <option>Book Fees - TEST</option>
+  </select>
+  <label>Amount ₹ - TEST</label>
+  <input id="amount" type="number" placeholder="e.g. 500">
+  <label>Month - TEST</label>
+  <input id="month" type="month">
+
+  <button class="green" onclick="addFee()">➕ Add Fee - TEST</button>
+  <div id="list"></div>
+  <button class="blue" onclick="sendReceipt()">📤 Send Receipt - TEST</button>
+  <button class="grey" onclick="clearAll()">Clear TEST Data</button>
+  <div class="small">TEST MODE - No real Payment. Clear = Clear Everything.</div>
+</div>
+<button class="grey" onclick="showPop('Home - Coming Soon','Home linking will be done later. Separate Pages, Link Later.')">← Back to Home (Later)</button>
+<div class="popup" id="popup"><div class="card"><h2 id="popTitle">--</h2><p id="popMsg">--</p><button onclick="closePop()">OK</button></div></div>
+<script>
+let fees = JSON.parse(localStorage.getItem('kavach_fees') || '[]');
+function render(){
+  const box=document.getElementById('list');
+  let paid=fees.filter(f=>f.status.includes('Paid')).length;
+  let amt=fees.filter(f=>f.status.includes('Paid')).reduce((s,f)=>s+Number(f.amount||0),0);
+  document.getElementById('summary').innerText=`Total: ${fees.length} | Paid: ${paid} | Due: ${fees.length-paid} | Amount Paid: ₹${amt}`;
+  if(!fees.length){ box.innerHTML='<div class="small" style="margin-top:12px">No fee yet. Add Aarav 500 - TEST</div>'; return; }
+  box.innerHTML = fees.map((f,i)=>`
+    <div class="fe">
+      <div style="display:flex;justify-content:space-between;gap:10px">
+        <div><b>${f.name} - ${f.type} - ₹${f.amount}</b><br><span>${f.month} | ${f.status}</span></div>
+        <button class="pill" style="background:#eee" onclick="delFee(${i})">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <button class="pill" style="background:#DCFCE7" onclick="setStatus(${i},'✅ Paid')">✅ Paid</button>
+        <button class="pill" style="background:#FEE2E2" onclick="setStatus(${i},'❌ Due')">❌ Due</button>
+      </div>
+    </div>`).join('');
+}
+function save(){ localStorage.setItem('kavach_fees', JSON.stringify(fees)); }
+function addFee(){
+  const n=document.getElementById('studentName').value.trim();
+  if(!n){ showPop('Name Needed','Please type Student Name first.'); return; }
+  fees.push({name:n, type:document.getElementById('feeType').value, amount:document.getElementById('amount').value || '0', month:document.getElementById('month').value || 'No month', status:'❌ Due'});
+  save(); render();
+  document.getElementById('studentName').value=''; document.getElementById('amount').value='';
+  showPop('Fee Added - TEST', n+' - '+document.getElementById('feeType').value+' - ₹'+fees[fees.length-1].amount+'\n\nTEST MODE - No real Payment.');
+}
+function setStatus(i,st){ fees[i].status=st; save(); render(); showPop('Fee Updated - TEST', fees[i].name+' : '+st+' - ₹'+fees[i].amount); }
+function delFee(i){ const n=fees[i].name; fees.splice(i,1); save(); render(); showPop('Deleted - TEST', n+' fee deleted.'); }
+function sendReceipt(){
+  if(!fees.length){ showPop('No Fee','Add fee first.'); return; }
+  const all = fees.map(f=>f.name+' - '+f.type+' - ₹'+f.amount+' - '+f.status).join('\n');
+  showPop('Sent Receipt - TEST','TEST MODE - No real Payment.\n\n'+all);
+}
+function clearAll(){ fees=[]; save(); render(); document.getElementById('studentName').value=''; document.getElementById('amount').value=''; document.getElementById('month').value=''; showPop('Cleared','Fees TEST data cleared. Clear = Clear Everything.'); }
+function showPop(t,m){ document.getElementById('popTitle').innerText=t; document.getElementById('popMsg').innerText=m; document.getElementById('popup').style.display='flex'; }
+function closePop(){ document.getElementById('popup').style.display='none'; }
+render();
+</script>
+</body>
+</html>
