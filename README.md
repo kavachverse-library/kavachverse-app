@@ -1,3 +1,16 @@
+KavachVerse
+
+Har Yatra Surakshit, Har Kitab Saath 
+Founder: Satish Puthran
+
+KavachVerse is the Safety + Library platform. Your body can speak, even when you cannot. Jungle mein bhi Kavach saath.
+
+Our Shields
+
+- [Sense Shield - Your Body Can Speak, Even When You Cannot](docs/sense-shield.md)
+- [Black Box - Your Silent Witness, Recorded Even When Offline](docs/black-box.md)
+- [Van Kavach - Jungle Mein Bhi Kavach Saath](docs/van-kavach.md)
+
 KavachVerse - Main App
 Har Yatra Surakshit, Har Kitab Saath
 
