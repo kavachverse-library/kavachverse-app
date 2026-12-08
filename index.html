@@ -175,6 +175,16 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
   <p id="sosMsg" style="font-size:12px;color:#ff4444;margin-top:8px;font-family:'Segoe UI',sans-serif"></p>
 </div>
 
+<div class="card" style="border:2px solid red">
+<h3>⬛ BLACK BOX - Evidence Recorder</h3>
+<p style="font-size:12px;color:#ccc">Records ONLY with your permission. For safety proof. Audio + GPS + Time saved on YOUR phone only.</p>
+<label style="font-size:14px"><input type="checkbox" id="blackBoxConsent" onchange="blackBoxConsentChanged()"> I GIVE PERMISSION TO RECORD FOR MY SAFETY</label>
+<p id="blackBoxStatus" style="font-weight:bold">⚪ Black Box OFF - Permission Needed</p>
+<button onclick="startBlackBox()" style="background:#cc0000">● START BLACK BOX</button>
+<button onclick="stopBlackBox()">■ STOP & SAVE</button>
+<p id="blackBoxFile" style="font-size:12px;color:#FFD700"></p>
+</div>
+
 <div class="footer">
   <h3>KAVACHVERSE</h3>
   <p>Protecting Health, Nature & Every Journey.<br>Built for Everyone, Everywhere</p>
@@ -240,6 +250,40 @@ function showHow(type){
   } else {
     alert("HOW TO USE GOOGLE FIT:\n\n1. Install Google Fit - Free\n2. Login with Google - Allow Steps\n3. Walk with phone - Fit counts steps\n4. Come back here - Tap Open Google Fit\n\nYour real steps will be inside Fit.\n\nPhase 3: Auto-sync inside KavachVerse.");
   }
+}
+let blackBoxRecorder=null, blackBoxChunks=[], blackBoxAllowed=false;
+function blackBoxConsentChanged(){
+  blackBoxAllowed=document.getElementById('blackBoxConsent').checked;
+  document.getElementById('blackBoxStatus').innerText=blackBoxAllowed?'🟢 Permission Given - Ready':'⚪ Black Box OFF - Permission Needed';
+  if(blackBoxAllowed && 'speechSynthesis' in window){
+    let u=new SpeechSynthesisUtterance("Black box permission given"); window.speechSynthesis.speak(u);
+  }
+}
+function startBlackBox(){
+  if(!blackBoxAllowed){ alert('Please tick - I GIVE PERMISSION TO RECORD'); return; }
+  document.getElementById('blackBoxStatus').innerText='🔴 ● RECORDING - Black Box ON';
+  if(navigator.vibrate) navigator.vibrate(300);
+  let pos='GPS Unknown';
+  if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(function(p){ pos=p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5); }); }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    blackBoxRecorder=new MediaRecorder(stream);
+    blackBoxChunks=[];
+    blackBoxRecorder.ondataavailable=function(e){ if(e.data.size>0) blackBoxChunks.push(e.data); };
+    blackBoxRecorder.onstop=function(){
+      let blob=new Blob(blackBoxChunks,{type:'audio/webm'});
+      let url=URL.createObjectURL(blob);
+      let now=new Date(); let fname='KavachVerse_BlackBox_'+now.toISOString().replace(/[:.]/g,'-')+'_GPS-'+pos+'.webm';
+      document.getElementById('blackBoxFile').innerHTML='Saved: '+fname+'<br><a href="'+url+'" download="'+fname+'" style="color:#00ff88">⬇ DOWNLOAD PROOF FILE</a><br><small>Do NOT edit - Original file is proof</small>';
+      document.getElementById('blackBoxStatus').innerText='✅ Saved - Share original file to Police / Family';
+    };
+    blackBoxRecorder.start();
+    if('speechSynthesis' in window){ let u=new SpeechSynthesisUtterance("Black box recording started"); window.speechSynthesis.speak(u); }
+    // Auto-stop after 2 mins for safety
+    setTimeout(function(){ if(blackBoxRecorder && blackBoxRecorder.state=='recording') stopBlackBox(); }, 120000);
+  }).catch(function(){ alert('Mic permission needed for Black Box'); });
+}
+function stopBlackBox(){
+  if(blackBoxRecorder && blackBoxRecorder.state=='recording'){ blackBoxRecorder.stop(); }
 }
 </script>
 <div style="background:#1a1a1a;border:1px solid #333;border-radius:20px;padding:20px;margin:15px;text-align:center">
