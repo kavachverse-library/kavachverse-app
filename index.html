@@ -223,7 +223,7 @@ let dir=dirs[Math.round(h/45)%8];
 document.getElementById('deg').innerText=h+'°';
 document.getElementById('dir').innerText=dir;
 document.getElementById('compassMsg').innerText='🧭 Compass Live: '+h+'° '+dir+' - Rotate Phone';
-let needle=document.querySelector('.needle');
+let needle=document.querySelector('.needle'); if(navigator.vibrate && (h<10 || h>350)){navigator.vibrate(200);}
 if(needle) needle.style.transform='rotate('+h+'deg)';
 });
 }
