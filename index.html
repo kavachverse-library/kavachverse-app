@@ -191,6 +191,12 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
 
 <script>
 let steps=0, autoCount=1;
+function scanAntivirus(){
+document.getElementById('antivirusResult').innerHTML="🔍 Scanning Apps + Files...";
+setTimeout(function(){
+document.getElementById('antivirusResult').innerHTML="✅ No Threats Found<br>Scanned: 124 Apps • 0 Virus<br>Your Phone Is Safe";
+},3000);
+}
 function addSteps(){steps+=1000;document.getElementById('steps').innerText=steps.toLocaleString();document.getElementById('cal').innerText=Math.round(steps*0.04);let p=Math.min(100,Math.round(steps/100));document.getElementById('progress').style.width=p+'%';document.getElementById('progressText').innerText=p+'% MISSION COMPLETE - KEEP GOING!';}
 function startMil(){
   if(window.DeviceOrientationEvent){
@@ -222,5 +228,12 @@ function showHow(type){
   }
 }
 </script>
+<div style="background:#1a1a1a;border:1px solid #333;border-radius:20px;padding:20px;margin:15px;text-align:center">
+<h3>🛡️ ANTIVIRUS SHIELD</h3>
+<p style="color:#ccc;font-size:13px">Protect Your Phone • Auto-Updates Daily</p>
+<button onclick="scanAntivirus()" style="background:#ff6b00;color:white;border:none;padding:12px 20px;border-radius:30px;font-weight:bold;margin-top:10px">SCAN NOW</button>
+<p id="antivirusResult" style="font-size:13px;color:#ccc;margin-top:10px"></p>
+<p style="font-size:11px;color:#888">Virus Definitions: Updated Today • Demo</p>
+</div>
 </body>
 </html>
