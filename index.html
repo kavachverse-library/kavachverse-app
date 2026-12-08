@@ -199,21 +199,34 @@ document.getElementById('antivirusResult').innerHTML="✅ No Threats Found<br>Sc
 }
 function addSteps(){steps+=1000;document.getElementById('steps').innerText=steps.toLocaleString();document.getElementById('cal').innerText=Math.round(steps*0.04);let p=Math.min(100,Math.round(steps/100));document.getElementById('progress').style.width=p+'%';document.getElementById('progressText').innerText=p+'% MISSION COMPLETE - KEEP GOING!';}
 function startMil(){
-  if(window.DeviceOrientationEvent){
-    if(typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted') listen();});} else listen();
-  }
-  if(navigator.geolocation){
-    navigator.geolocation.watchPosition(pos=>{
-      let c=pos.coords;
-      document.getElementById('lat').innerText=c.latitude.toFixed(5)+'°';
-      document.getElementById('lon').innerText=c.longitude.toFixed(5)+'°';
-      document.getElementById('alt').innerText=(c.altitude?Math.round(c.altitude)+' m':'-- m');
-      document.getElementById('spd').innerText=(c.speed?Math.round(c.speed*3.6)+' km/h':'0 km/h');
-      document.getElementById('compassMsg').innerText='GPS LOCKED • ALTITUDE ABOVE SEA LEVEL ACTIVE';
-    },err=>{document.getElementById('compassMsg').innerText='Allow Location permission for Altitude';},{enableHighAccuracy:true});
-  }
+if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted'){listen();}});
+}else{listen();}
+if(navigator.geolocation){
+navigator.geolocation.watchPosition(pos=>{
+let c=pos.coords;
+document.getElementById('lat').innerText=c.latitude.toFixed(5)+'°';
+document.getElementById('lon').innerText=c.longitude.toFixed(5)+'°';
+document.getElementById('alt').innerText=(c.altitude!=null?Math.round(c.altitude)+' m':'-- m');
+document.getElementById('spd').innerText=(c.speed!=null?Math.round(c.speed*3.6)+' km/h':'0 km/h');
+document.getElementById('compassMsg').innerText='GPS LOCKED • ALTITUDE ABOVE SEA LEVEL ACTIVE';
+},err=>{document.getElementById('compassMsg').innerText='Allow Location permission for Altitude';},{enableHighAccuracy:true});
 }
-function listen(){window.addEventListener('deviceorientation',e=>{let deg=e.alpha||0; deg=Math.round(360-deg);document.getElementById('deg').innerText=deg+'°';document.getElementById('needle').style.transform='translate(-50%,-50%) rotate('+deg+'deg)';let dirs=['NORTH','NORTH-EAST','EAST','SOUTH-EAST','SOUTH','SOUTH-WEST','WEST','NORTH-WEST'];document.getElementById('dir').innerText=dirs[Math.round(deg/45)%8];});}
+}
+function listen(){
+window.addEventListener('deviceorientation',function(e){
+let h=e.webkitCompassHeading;
+if(h==null){h=360-(e.alpha||0);}
+h=Math.round(h);
+let dirs=['NORTH','NE','EAST','SE','SOUTH','SW','WEST','NW'];
+let dir=dirs[Math.round(h/45)%8];
+document.getElementById('deg').innerText=h+'°';
+document.getElementById('dir').innerText=dir;
+document.getElementById('compassMsg').innerText='🧭 Compass Live: '+h+'° '+dir+' - Rotate Phone';
+let needle=document.querySelector('.needle');
+if(needle) needle.style.transform='rotate('+h+'deg)';
+});
+}
 function previewPhoto(e){let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);document.getElementById('manualPreview').innerHTML='<div class="photo" style="height:140px;margin-top:10px"><img src="'+url+'"><span>📸 MANUAL PHOTO ADDED ✅</span></div>';}
 function autoJournal(){autoCount++;let now=new Date();let t=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});let pl=document.getElementById('jPlace').value||'Current Location';document.getElementById('journalList').innerHTML+='<div class="jentry"><b>📍 Day '+autoCount+' - '+t+' - '+pl+'</b><p>Weather: 29°C Clear • Route: Auto-Saved • Steps: '+document.getElementById('steps').innerText+'<br>Photo: Auto Photo Added ✅ • No Typing Needed</p></div>';document.getElementById('jPlace').value='';}
 function addJournal(){let pl=document.getElementById('jPlace').value||'My Journey';let nt=document.getElementById('jNote').value||'Beautiful day';let d=new Date().toLocaleString();document.getElementById('journalList').innerHTML+='<div class="jentry"><b>📍 '+pl+'</b><p>'+d+'<br>'+nt+'</p></div>';document.getElementById('jPlace').value='';document.getElementById('jNote').value='';}
