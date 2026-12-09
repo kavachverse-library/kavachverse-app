@@ -315,6 +315,62 @@ function stopBlackBox(){
   <button onclick="imSafe()" style="width:100%; padding:12px; background:#2e7d32; color:white; border:none; border-radius:10px; margin-top:8px; font-weight:bold;">✅ I'M SAFE - STOP TIMER</button>
   <p id="checkinStatus">Timer: Not started</p>
 </div>
+
+<!-- NATIVE HEALTH ENGINE - Replaces Google Fit + Strava -->
+<div style="background:#111111; padding:15px; border-radius:12px; margin:10px 0; border:1px solid #333333; font-family:Arial, Helvetica, sans-serif; color:#ffffff;">
+  <h3 style="margin:0; font-family:Arial;">❤️ Native Health Engine</h3>
+  <p style="font-size:13px; color:#cccccc;">No Google Fit. No Strava. Your baseline, on your phone.</p>
+
+  <label>Steps Today</label><br>
+  <input id="healthSteps" type="number" placeholder="e.g. 4200" style="width:100%; padding:10px; background:#222; color:#fff; border:1px solid #444; border-radius:8px;"><br><br>
+
+  <label>Resting Heart Rate (bpm)</label><br>
+  <input id="healthHR" type="number" placeholder="e.g. 72" style="width:100%; padding:10px; background:#222; color:#fff; border:1px solid #444; border-radius:8px;"><br><br>
+
+  <label>Sleep Last Night (hours)</label><br>
+  <input id="healthSleep" type="number" placeholder="e.g. 7.2" style="width:100%; padding:10px; background:#222; color:#fff; border:1px solid #444; border-radius:8px;"><br><br>
+
+  <label>SpO2 (%)</label><br>
+  <input id="healthSpo2" type="number" placeholder="e.g. 98" style="width:100%; padding:10px; background:#222; color:#fff; border:1px solid #444; border-radius:8px;"><br><br>
+
+  <button onclick="saveHealth()" style="background:#00ff88; color:#000; font-weight:bold; padding:10px 16px; border:none; border-radius:8px; width:100%;">SAVE HEALTH BASELINE</button>
+  <p id="healthStatus" style="font-size:13px; color:#00ff88;"></p>
+
+  <hr style="border-color:#333;">
+
+  <h4 style="margin:5px 0;">🥾 Yatra / Trek Mode</h4>
+  <label>Pace / Elevation / Terrain Note</label><br>
+  <input id="trekNote" type="text" placeholder="e.g. Slow pace, high altitude, tired" style="width:100%; padding:10px; background:#222; color:#fff; border:1px solid #444; border-radius:8px;"><br><br>
+  <button onclick="saveTrek()" style="background:#ffaa00; color:#000; font-weight:bold; padding:10px 16px; border:none; border-radius:8px; width:100%;">SAVE TREK UPDATE</button>
+  <p id="trekStatus" style="font-size:13px; color:#ffaa00;"></p>
+
+  <p style="font-size:12px; color:#aaaaaa;">9 PM Summary will use this: "Steps: 4,200 | HR: 72 bpm (Normal) | Sleep: 7h 15m"</p>
+</div>
+
+<script>
+async function saveHealth(){
+  var data = {
+    type: "health_baseline",
+    steps: document.getElementById('healthSteps').value,
+    hr: document.getElementById('healthHR').value,
+    sleep: document.getElementById('healthSleep').value,
+    spo2: document.getElementById('healthSpo2').value,
+    time: new Date().toISOString(),
+    status: "saved"
+  };
+  try{
+    await db.collection('vault_events').add(data);
+    document.getElementById('healthStatus').innerText = "✅ Saved to Vault: Steps " + data.steps + " | HR " + data.hr;
+  }catch(e){ document.getElementById('healthStatus').innerText = "❌ Save failed: " + e.message; }
+}
+async function saveTrek(){
+  var data = { type: "trek_update", note: document.getElementById('trekNote').value, time: new Date().toISOString(), status: "saved" };
+  try{
+    await db.collection('vault_events').add(data);
+    document.getElementById('trekStatus').innerText = "✅ Trek update saved to Vault";
+  }catch(e){ document.getElementById('trekStatus').innerText = "❌ Failed: " + e.message; }
+}
+</script>
   
 <p style="font-size:12px;color:#888;text-align:center">
 <!-- Black Box Cloud Vault Section -->
