@@ -273,6 +273,9 @@ function stopBlackBox(){
 <!-- Black Box Cloud Vault Section -->
 <section style="padding:20px; background:#0f172a; color:white; border-radius:12px; margin:20px 0;">
   <h2 style="color:#38bdf8;">🛡️ Black Box Cloud Vault - V8.1</h2>
+  <button onclick="testVaultUpload()" style="width:100%; padding:12px; background:#1e90ff; color:white; border:none; border-radius:10px; font-weight:bold; margin-top:10px;">
+  🔵 TEST BACKEND CONNECTION
+  </button>
   <p>Your safety evidence is now protected even if your phone is damaged, lost or taken.</p>
   <ul style="line-height:1.8;">
     <li><b>1. Records on Device:</b> Black Box records audio + location + compass on your phone.</li>
@@ -287,6 +290,36 @@ function stopBlackBox(){
 
 <a href="disclaimer.html" style="color:#888">Disclaimer & Privacy Policy</a><br>KavachVerse - We can't predict 100%.<br>We help you avoid.
 </p>
+
+<!-- KAVACHVERSE FIREBASE BACKEND -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA3RtkFn390udz28cGyS0_zGdMmc-YVCu8",
+  authDomain: "kitabverse.firebaseapp.com",
+  projectId: "kitabverse",
+  storageBucket: "kitabverse.firebasestorage.app",
+  messagingSenderId: "918701492498",
+  appId: "1:918701492498:web:f2bdae6a46b1a2b3edcbcb"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// TEST UPLOAD - Cloud Vault
+function testVaultUpload() {
+  db.collection("vault_events").add({
+    type: "vault_test_from_app",
+    time: new Date().toISOString(),
+    device: navigator.userAgent,
+    status: "connected"
+  }).then(() => {
+    alert("Backend Connected! Check Firestore - new document added.");
+  }).catch((e) => {
+    alert("Backend Error: " + e.message);
+  });
+}
+</script>
 
 </body>
 </html>
