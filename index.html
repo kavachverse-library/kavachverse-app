@@ -78,7 +78,6 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
 <div class="header">
   <h1>KAVACHVERSE</h1>
   <p>FOR EVERYONE • INDIA • WORLD</p>
-  <div class="badge">🛡️ HEALTH CONNECT: GOOGLE FIT ✅ STRAVA ✅</div>
 </div>
 
 <div class="welcome">
@@ -218,13 +217,7 @@ function addJournal(){let pl=document.getElementById('jPlace').value||'My Journe
 function addEmergency(){let t=prompt("What to add? e.g. Medicine, Allergy, Blood Group, Insurance");if(t){document.getElementById('emList').innerHTML+='<div class="em-row"><div><b>➕ '+t+'</b><br><span>Added • Protected • SOS Ready</span></div><div style="color:#7ac142;font-size:18px">✓</div></div>';}}
 function addContact(){let n=prompt("Contact Name?");let p=prompt("Phone Number?");if(n&&p){document.getElementById('emList').innerHTML+='<div class="em-row"><div><b>👤 '+n+'</b><br><span>'+p+' • SOS Contact</span></div><div style="color:#7ac142;font-size:18px">✓</div></div>';}}
 function doSOS(){document.getElementById('sosMsg').innerText='🚨 SOS SENT! Location + Emergency Details + Route to Police + Family.';}
-function showHow(type){
-  if(type==='STRAVA'){
-    alert("HOW TO USE STRAVA:\n\n1. Install Strava App - Free\n2. Create Account - Allow Location\n3. Walk / Run / Cycle - Strava records\n4. Come back here - Tap Open Strava App\n\nYour real run will be inside Strava.\n\nPhase 3: Auto-sync inside KavachVerse.");
-  } else {
-    alert("HOW TO USE GOOGLE FIT:\n\n1. Install Google Fit - Free\n2. Login with Google - Allow Steps\n3. Walk with phone - Fit counts steps\n4. Come back here - Tap Open Google Fit\n\nYour real steps will be inside Fit.\n\nPhase 3: Auto-sync inside KavachVerse.");
-  }
-}
+
 let blackBoxRecorder=null, blackBoxChunks=[], blackBoxAllowed=false;
 function blackBoxConsentChanged(){
   blackBoxAllowed=document.getElementById('blackBoxConsent').checked;
@@ -233,6 +226,7 @@ function blackBoxConsentChanged(){
     let u=new SpeechSynthesisUtterance("Black box permission given"); window.speechSynthesis.speak(u);
   }
 }
+  
 function startBlackBox(){
   if(!blackBoxAllowed){ alert('Please tick - I GIVE PERMISSION TO RECORD'); return; }
   document.getElementById('blackBoxStatus').innerText='🔴 ● RECORDING - Black Box ON';
@@ -267,6 +261,26 @@ function stopBlackBox(){
 <p id="antivirusResult" style="font-size:13px;color:#ccc;margin-top:10px"></p>
 <p style="font-size:11px;color:#888">Virus Definitions: Updated Today • Demo</p>
 </p>
+</div>
+
+<!-- V8.2 PHASE 1 - BATTERY + DEAD-MAN SWITCH -->
+<div style="background:#fff3cd; padding:15px; border-radius:12px; margin:10px 0; border:1px solid #ffc107;">
+  <h3>🔋 Battery Power-Reserve Shield</h3>
+  <p id="batteryStatus">Checking battery...</p>
+  <p id="batteryLastLoc">Last Location: Not saved yet</p>
+</div>
+
+<div style="background:#ffe0e0; padding:15px; border-radius:12px; margin:10px 0; border:1px solid #ff4d4d;">
+  <h3>⏱️ Dead-Man's Switch / Check-In Timer</h3>
+  <p>For solo travel, night shift, seniors living alone.</p>
+  <select id="checkinTime" style="width:100%; padding:10px; border-radius:8px;">
+    <option value="30">30 Minutes</option>
+    <option value="60">1 Hour</option>
+    <option value="120">2 Hours</option>
+  </select>
+  <button onclick="startCheckin()" style="width:100%; padding:12px; background:#d32f2f; color:white; border:none; border-radius:10px; margin-top:10px; font-weight:bold;">START CHECK-IN TIMER</button>
+  <button onclick="imSafe()" style="width:100%; padding:12px; background:#2e7d32; color:white; border:none; border-radius:10px; margin-top:8px; font-weight:bold;">✅ I'M SAFE - STOP TIMER</button>
+  <p id="checkinStatus">Timer: Not started</p>
 </div>
   
 <p style="font-size:12px;color:#888;text-align:center">
@@ -320,6 +334,65 @@ function testVaultUpload() {
   });
 }
 </script>
+
+  <script>
+// BATTERY SHIELD
+if(navigator.getBattery){
+  navigator.getBattery().then(b=>{
+    function update(){
+      document.getElementById('batteryStatus').innerText = "Battery: " + Math.round(b.level*100) + "% | Charging: " + (b.charging ? "Yes" : "No");
+      if(b.level <= 0.15 && !b.charging){
+        // Save last location
+        if(navigator.geolocation){
+          navigator.geolocation.getCurrentPosition(pos=>{
+            let loc = pos.coords.latitude + "," + pos.coords.longitude;
+            document.getElementById('batteryLastLoc').innerText = "Last Location (15%): " + loc;
+            // Save to Cloud Vault
+            if(typeof db !== 'undefined'){
+              db.collection("vault_events").add({type:"low_battery_15", battery: Math.round(b.level*100), location: loc, time: new Date().toISOString()});
+            }
+          });
+        }
+      }
+    }
+    b.addEventListener('levelchange', update);
+    update();
+  });
+}
+
+// DEAD-MAN SWITCH
+let checkinTimer = null;
+let checkinEnd = 0;
+function startCheckin(){
+  let mins = parseInt(document.getElementById('checkinTime').value);
+  checkinEnd = Date.now() + mins*60000;
+  clearInterval(checkinTimer);
+  checkinTimer = setInterval(()=>{
+    let left = Math.round((checkinEnd - Date.now())/1000);
+    if(left <= 0){
+      clearInterval(checkinTimer);
+      document.getElementById('checkinStatus').innerText = "TIME OVER - SOS TRIGGERED!";
+      // Auto SOS to Cloud
+      if(typeof db !== 'undefined'){
+        db.collection("vault_events").add({type:"deadman_sos_auto", time: new Date().toISOString(), status:"no_checkin"});
+      }
+      alert("CHECK-IN MISSED! Auto SOS triggered to Family Group + Cloud Vault.");
+      // WhatsApp SOS link
+      window.open("https://wa.me/?text=" + encodeURIComponent("🚨 KAVACHVERSE SOS: Check-in missed. User did not confirm safe. Please check immediately. Last location needed."), "_blank");
+    } else {
+      document.getElementById('checkinStatus').innerText = "Timer Running: " + Math.floor(left/60) + "m " + (left%60) + "s left - Tap I'M SAFE to stop";
+    }
+  }, 1000);
+  alert("Check-in timer started for " + mins + " mins. If you don't tap I'M SAFE, SOS will auto-trigger.");
+}
+function imSafe(){
+  clearInterval(checkinTimer);
+  document.getElementById('checkinStatus').innerText = "✅ Confirmed Safe. Timer stopped.";
+  if(typeof db !== 'undefined'){
+    db.collection("vault_events").add({type:"checkin_safe", time: new Date().toISOString()});
+  }
+}
+  </script>
 
 </body>
 </html>
