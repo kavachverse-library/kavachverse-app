@@ -161,6 +161,8 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
   <div id="manualPreview"></div>
   <input id="jPlace" placeholder="Place - e.g. Assi Ghat, Varanasi">
   <textarea id="jNote" placeholder="Voice Note / Note - e.g. Beautiful sunrise"></textarea>
+  <button class="btn-mil" onclick="startVoiceJournal()">🎙️ SPEAK NOTE - Hindi / Marathi / English</button>
+  <p id="voiceStatus" style="font-size:12px;color:#ffaa00;"></p>
   <button class="btn-mil" onclick="autoJournal()">AUTO ADD - NO TYPING</button>
   <button class="btn-outline" onclick="addJournal()">+ ADD MANUAL ENTRY</button>
   <div id="journalList">
@@ -536,6 +538,19 @@ function copySummary(){
   let txt = document.getElementById('summaryBox').innerText;
   if(!txt){ alert("Generate summary first"); return; }
   navigator.clipboard.writeText(txt).then(()=>alert("Copied! Paste in WhatsApp Family Group"));
+}
+
+function startVoiceJournal(){
+  let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ document.getElementById('voiceStatus').innerText = "Voice not supported in this browser. Type instead."; return; }
+  let rec = new SR(); rec.lang = 'hi-IN';
+  document.getElementById('voiceStatus').innerText = "🎙️ Listening... Speak in Hindi / Marathi / English...";
+  rec.start();
+  rec.onresult = function(e){
+    document.getElementById('jNote').value += " " + e.results[0][0].transcript;
+    document.getElementById('voiceStatus').innerText = "✅ Voice added to journal.";
+  };
+  rec.onerror = function(e){ document.getElementById('voiceStatus').innerText = "Mic error: " + e.error; };
 }
 </script>
   
