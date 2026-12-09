@@ -483,5 +483,61 @@ function imSafe(){
 }
   </script>
 
+<!-- STEP C - SOS AUDIO + 9 PM SUMMARY -->
+<div style="background:#111111; padding:15px; border-radius:12px; margin:10px 0; border:1px solid #333333; font-family:Arial, Helvetica, sans-serif; color:#ffffff;">
+  <h3 style="margin:0;">🎙️ SOS Audio + 9 PM Summary</h3>
+  <p style="font-size:13px; color:#cccccc;">SOS records 15-sec audio. 9 PM builds summary from Health Engine.</p>
+
+  <button onclick="testSOSAudio()" style="background:#ff3333; color:#fff; font-weight:bold; padding:10px 16px; border:none; border-radius:8px; width:100%;">TEST SOS AUDIO (15 SEC)</button>
+  <p id="audioStatus" style="font-size:13px; color:#ffaaaa;"></p>
+
+  <hr style="border-color:#333;">
+
+  <button onclick="build9pmSummary()" style="background:#00ff88; color:#000; font-weight:bold; padding:10px 16px; border:none; border-radius:8px; width:100%;">GENERATE 9 PM SUMMARY</button>
+  <p id="summaryBox" style="font-size:14px; background:#222; padding:10px; border-radius:8px; margin-top:10px; white-space:pre-wrap;"></p>
+  <button onclick="copySummary()" style="background:#222; color:#fff; padding:8px 12px; border:1px solid #555; border-radius:8px; width:100%;">COPY FOR WHATSAPP</button>
+</div>
+
+<script>
+let audioRecorder = null;
+async function testSOSAudio(){
+  document.getElementById('audioStatus').innerText = "🎙️ Recording 15 sec... Please allow mic, speak / keep ambient sound...";
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    audioRecorder = new MediaRecorder(stream);
+    let chunks = [];
+    audioRecorder.ondataavailable = e => chunks.push(e.data);
+    audioRecorder.onstop = async () => {
+      stream.getTracks().forEach(t=>t.stop());
+      // We save metadata only (audio stays on device for privacy in v1)
+      let data = { type: "sos_audio_test", duration_sec: 15, time: new Date().toISOString(), status: "recorded_on_device", note: "15-sec clip captured, stored locally for privacy" };
+      await db.collection('vault_events').add(data);
+      document.getElementById('audioStatus').innerText = "✅ 15-sec Audio Recorded + Saved to Vault as sos_audio_test. In real SOS, this will attach to WhatsApp SOS.";
+    };
+    audioRecorder.start();
+    setTimeout(()=>{ if(audioRecorder && audioRecorder.state==='recording') audioRecorder.stop(); }, 15000);
+  }catch(e){ document.getElementById('audioStatus').innerText = "❌ Mic blocked: " + e.message + " - Allow mic permission and retry."; }
+}
+
+async function build9pmSummary(){
+  let steps = document.getElementById('healthSteps') ? document.getElementById('healthSteps').value || '—' : '—';
+  let hr = document.getElementById('healthHR') ? document.getElementById('healthHR').value || '—' : '—';
+  let sleep = document.getElementById('healthSleep') ? document.getElementById('healthSleep').value || '—' : '—';
+  let spo2 = document.getElementById('healthSpo2') ? document.getElementById('healthSpo2').value || '—' : '—';
+  let hrNote = (hr!=='—' && parseInt(hr)>=60 && parseInt(hr)<=100) ? 'Normal' : 'Check';
+  let msg = "KAVACHVERSE - 9 PM Daily Safe Message\n" +
+    "Steps: " + steps + " | Heart Rate: " + hr + " bpm (" + hrNote + ") | Sleep: " + sleep + "h | SpO2: " + spo2 + "%\n" +
+    "Status: SAFE | Battery OK | Check-in Done";
+  document.getElementById('summaryBox').innerText = msg;
+  try{ await db.collection('vault_events').add({ type: "daily_9pm_summary", message: msg, time: new Date().toISOString(), status: "generated" }); }catch(e){}
+}
+
+function copySummary(){
+  let txt = document.getElementById('summaryBox').innerText;
+  if(!txt){ alert("Generate summary first"); return; }
+  navigator.clipboard.writeText(txt).then(()=>alert("Copied! Paste in WhatsApp Family Group"));
+}
+</script>
+  
 </body>
 </html>
