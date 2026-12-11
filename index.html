@@ -233,7 +233,21 @@ function whatsappSafe(){
   let msg = "✅ Today I am Safe. Location: Home. Health: Normal. Love you. - KavachVerse";
   let familyNumber = localStorage.getItem('kv_family_whatsapp') || '9198XXXXXXX';
   window.open("https://wa.me/" + familyNumber + "?text=" + encodeURIComponent(msg), "_blank");
-} 
+}
+
+  
+  async function aiTrip(){
+  let city = prompt("Where are you going? e.g. Varanasi");
+  let days = prompt("How many days?");
+  document.getElementById('aiResult').innerHTML = "🤖 AI Checking Weather + Road + Hospital...";
+  let r = await fetch("https://YOUR-BACKEND-URL/api/ai-trip", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({city:city, days:days})
+  });
+  let d = await r.json();
+  document.getElementById('aiResult').innerHTML = d.answer;
+}
+
 function addSteps(){steps+=1000;document.getElementById('steps').innerText=steps.toLocaleString();document.getElementById('cal').innerText=Math.round(steps*0.04);let p=Math.min(100,Math.round(steps/100));document.getElementById('progress').style.width=p+'%';document.getElementById('progressText').innerText=p+'% MISSION COMPLETE - KEEP GOING!';}
 function startMil(){
 if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
