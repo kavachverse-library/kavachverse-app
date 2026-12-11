@@ -240,7 +240,7 @@ function whatsappSafe(){
   let city = prompt("Where are you going? e.g. Varanasi");
   let days = prompt("How many days?");
   document.getElementById('aiResult').innerHTML = "🤖 AI Checking Weather + Road + Hospital...";
-  let r = await fetch("https://YOUR-BACKEND-URL/api/ai-trip", {
+  let r = await fetch("https://kavachverse-backend.onrender.com/api/ai-trip", {
     method:"POST", headers:{"Content-Type":"application/json"},
     body: JSON.stringify({city:city, days:days})
   });
