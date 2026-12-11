@@ -214,6 +214,26 @@ function scanAntivirus(){
   document.getElementById('antivirusResult').innerHTML="🛡️ REAL PROTECTION - Google Play Protect<br><br>1. Open Play Store > Profile > Play Protect > Scan<br>2. This checks ALL apps with Google's daily updated definitions - FREE<br>3. KavachVerse also checks Fake Links & Fake APKs<br><br><button onclick=\"window.open('https://play.google.com/store/apps/details?id=com.google.android.gms','_blank')\" style='background:green;color:white;padding:10px;border:none;border-radius:8px;'>OPEN PLAY PROTECT - REAL SCAN</button><br><br>⚠️ KavachVerse does NOT fake-scan. Real scan is done by Google Play Protect - Auto-Updated Daily.";
 }
 }
+
+
+ function whatsappSOS(){
+  let name = localStorage.getItem('kv_name') || 'Satish Puthran';
+  let blood = localStorage.getItem('kv_blood') || 'O+';
+  let allergy = localStorage.getItem('kv_allergy') || 'Penicillin';
+  let familyNumber = localStorage.getItem('kv_family_whatsapp') || '9198XXXXXXX';
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      let mapLink = "https://maps.google.com/?q=" + pos.coords.latitude + "," + pos.coords.longitude;
+      let msg = "🆘 SOS - " + name + " needs help.\nLocation: " + mapLink + "\nBlood Group: " + blood + "\nAllergy: " + allergy + "\nKavachVerse V8.0";
+      window.open("https://wa.me/" + familyNumber + "?text=" + encodeURIComponent(msg), "_blank");
+    });
+  } else { alert("Please Allow Location"); }
+}
+function whatsappSafe(){
+  let msg = "✅ Today I am Safe. Location: Home. Health: Normal. Love you. - KavachVerse";
+  let familyNumber = localStorage.getItem('kv_family_whatsapp') || '9198XXXXXXX';
+  window.open("https://wa.me/" + familyNumber + "?text=" + encodeURIComponent(msg), "_blank");
+} 
 function addSteps(){steps+=1000;document.getElementById('steps').innerText=steps.toLocaleString();document.getElementById('cal').innerText=Math.round(steps*0.04);let p=Math.min(100,Math.round(steps/100));document.getElementById('progress').style.width=p+'%';document.getElementById('progressText').innerText=p+'% MISSION COMPLETE - KEEP GOING!';}
 function startMil(){
 if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
