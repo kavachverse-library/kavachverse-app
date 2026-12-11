@@ -203,7 +203,7 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
     <a href="https://kavachverse-library.github.io/kavachverse-sense-shield/" style="color:#7ac142;text-decoration:none">Sense Shield</a>
   </p>
   <div class="credit">
-    Founder: Satish Puthran<br>Logo Designed & Copyrighted By:<br><b>© Munazza Khan</b><br><span style="font-size:10px;color:#8a9a7a">Thank You For The Beautiful KavachVerse Identity</span>
+    Founder: © Satish Puthran<br>Logo Designed & Copyrighted By:<br><b>© Munazza Khan</b><br><span style="font-size:10px;color:#8a9a7a">Thank You For The Beautiful KavachVerse Identity</span>
   </div>
   <div class="made">© KavachVerse<br>Made In 🇮🇳 With ❤️ For Everyone Across The 🌍</div>
 </div>
@@ -211,10 +211,8 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
 <script>
 let steps=0, autoCount=1;
 function scanAntivirus(){
-document.getElementById('antivirusResult').innerHTML="🔍 Scanning Apps + Files...";
-setTimeout(function(){
-document.getElementById('antivirusResult').innerHTML="✅ No Threats Found<br>Scanned: 124 Apps • 0 Virus<br>Your Phone Is Safe";
-},3000);
+  document.getElementById('antivirusResult').innerHTML="🛡️ REAL PROTECTION - Google Play Protect<br><br>1. Open Play Store > Profile > Play Protect > Scan<br>2. This checks ALL apps with Google's daily updated definitions - FREE<br>3. KavachVerse also checks Fake Links & Fake APKs<br><br><button onclick=\"window.open('https://play.google.com/store/apps/details?id=com.google.android.gms','_blank')\" style='background:green;color:white;padding:10px;border:none;border-radius:8px;'>OPEN PLAY PROTECT - REAL SCAN</button><br><br>⚠️ KavachVerse does NOT fake-scan. Real scan is done by Google Play Protect - Auto-Updated Daily.";
+}
 }
 function addSteps(){steps+=1000;document.getElementById('steps').innerText=steps.toLocaleString();document.getElementById('cal').innerText=Math.round(steps*0.04);let p=Math.min(100,Math.round(steps/100));document.getElementById('progress').style.width=p+'%';document.getElementById('progressText').innerText=p+'% MISSION COMPLETE - KEEP GOING!';}
 function startMil(){
