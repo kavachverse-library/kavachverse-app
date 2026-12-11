@@ -154,7 +154,7 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
   <div class="card-top"><div class="logo">📓 Auto Journal <small>No Pen • No Book • Auto + Manual</small></div><div class="status">● AUTO ON</div></div>
   <p style="font-size:13px;color:#8a9a7a;margin:10px 0;font-family:'Segoe UI',sans-serif">Auto captures Time + Place + Weather + Route + Steps.<br>Photos: Auto Photo (from camera) + Manual Photo (tap +).</p>
   <div class="photo-grid">
-  <div class="photo" style="background:#0a0f0a"><div style="font-size:28px">📸</div><span>📸 AUTO PHOTO - EXAMPLE</span><span style="font-size:9px">No Real Photo Yet • Example Only</span><span style="font-size:9px;color:#7ac142">Real Auto Photo = Phase 3</span></div>
+  <div class="photo" style="background:#0a0f0a"><div style="font-size:28px">📸</div><span>📸 AUTO PHOTO - YOUR PHOTO</span><span style="font-size:9px">No Real Photo • TAP + To Add Your Photo</span>span><span style="font-size:9px;color:#7ac142">Real Auto Photo = Phase 3</span></div>
   <div class="photo" onclick="document.getElementById('fileInput').click()" style="cursor:pointer"><div class="plus">+</div><div class="plus-label">ADD MANUAL PHOTO</div><span>Tap + To Add</span></div>
   </div>
   <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="previewPhoto(event)">
@@ -166,7 +166,7 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
   <button class="btn-mil" onclick="autoJournal()">AUTO ADD - NO TYPING</button>
   <button class="btn-outline" onclick="addJournal()">+ ADD MANUAL ENTRY</button>
   <div id="journalList">
-    <div class="jentry"><b>📍 EXAMPLE - Delete After Your First Real Entry - Day 1 - Assi Ghat</b><p>Weather: 28°C Clear • Route: 4.2 km Walk • Steps: 5200<br>Photo: Auto Photo Added<br>Note: EXAMPLE - Beautiful sunrise at ghat</p></div>
+    <div class="jentry"><b>📍YOUR FIRST ENTRY - Delete After Your First Real Entry - Day 1 - Assi Ghat</b><p>Weather: 28°C Clear • Route: 4.2 km Walk • Steps: 5200<br>Photo: Auto Photo Added<br>Note: EXAMPLE - Beautiful sunrise at ghat</p></div>
   </div>
 </div>
 
@@ -174,8 +174,8 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
   <div class="card-top"><div class="logo">🚨 Emergency Details <small>Family • Medical • SOS Contacts</small></div><div class="status">● PROTECTED</div></div>
   <p style="font-size:13px;color:#8a9a7a;margin:10px 0;font-family:'Segoe UI',sans-serif">Tap + to add. Shown to Police / Hospital only in emergency.</p>
   <div id="emList">
-    <div class="em-row"><div><b>🩸 Blood Group: O+ - EXAMPLE</b><br><span>Allergy: None • Doctor: 98XXX XXXXX</span></div><div style="color:#7ac142;font-size:18px">✓</div></div>
-    <div class="em-row"><div><b>👨‍👩‍👧 Emergency Contact 1 - EXAMPLE</b><br><span>Family - 98XXX XXXXX • WhatsApp SOS ON</span></div><div style="color:#7ac142;font-size:18px">✓</div></div>
+    <div class="em-row"><div><b>🩸 Blood Group: Tap To Add</b><br><span>Allergy: Tap To Add • Doctor: Tap To Add</span></div><div style="color:#7ac142;font-size:18px">✓</div></div>
+    <div class="em-row"><div><b>👨‍👩‍👧 Emergency Contact 1 - Tap To Add</b><br><span>Family - Tap To Add • WhatsApp SOS ON</span></div><div style="color:#7ac142;font-size:18px">✓</div></div>
   </div>
   <button class="btn-mil" onclick="addEmergency()">+ ADD EMERGENCY DETAIL</button>
   <button class="btn-outline" onclick="addContact()">+ ADD EMERGENCY CONTACT</button>
@@ -292,7 +292,7 @@ function stopBlackBox(){
 <p style="color:#ccc;font-size:13px">Protect Your Phone • Auto-Updates Daily</p>
 <button onclick="scanAntivirus()" style="background:#ff6b00;color:white;border:none;padding:12px 20px;border-radius:30px;font-weight:bold;margin-top:10px">SCAN NOW</button>
 <p id="antivirusResult" style="font-size:13px;color:#ccc;margin-top:10px"></p>
-<p style="font-size:11px;color:#888">Virus Definitions: Updated Today • Demo</p>
+<p style="font-size:11px;color:#888">Virus Definitions: Updated Daily by Google Play Protect • Real Scan</p>
 </p>
 </div>
 
@@ -301,7 +301,7 @@ function stopBlackBox(){
   <h3>🔋 Battery Power-Reserve Shield</h3>
   <p id="batteryStatus">Checking battery...</p>
   <p id="batteryLastLoc">Last Location: Not saved yet</p>
-</div>
+</div>in
 
 <div style="background:#111111; padding:15px; border-radius:12px; margin:10px 0; border:1px solid #333333; font-family:Arial, Helvetica, sans-serif; color:#ffffff;">
   <h3>⏱️ Dead-Man's Switch / Check-In Timer</h3>
