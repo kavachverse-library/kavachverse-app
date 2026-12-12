@@ -7,13 +7,6 @@
 <title>KavachVerse - For Everyone</title>
 <style>
 
-<!-- Logos by Munazza Button - ADDED -->
-<div style="text-align:center; margin:20px 0;">
-  <a class="btn" href="munazza-logos.html" style="display:inline-block; background:#ffd700; color:#000; padding:14px 28px; border-radius:30px; font-weight:bold; text-decoration:none; font-size:17px; box-shadow:0 4px 15px rgba(255,215,0,0.4);">🎨 Logos By Munazza Khan</a>
-  <p style="color:#ddd; font-size:13px; margin-top:8px;">Logo Designed & Copyrighted By: © Munazza Khan<br>for KavachVerse V8.0 Ultimate</p>
-</div>
-<!-- End Logos by Munazza Button -->
-  
 * { box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; }
 body{background:#0a0f0a;color:#d4e8c8;padding:16px;padding-bottom:20px}
 .header{text-align:center;padding:18px 0 10px;border-bottom:1px solid #3a4a2a}
@@ -121,6 +114,12 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
   <p>FOR EVERYONE • INDIA • WORLD</p>
 </div>
 
+  <!-- Logos by Munazza Button - FIXED -->
+<div style="text-align:center; margin:20px 0;">
+  <a href="munazza-logos.html" style="display:inline-block; background:#ffd700; color:#000; padding:14px 28px; border-radius:30px; font-weight:bold; text-decoration:none; font-size:17px;">🎨 Logos by Munazza Khan</a>
+  <p style="color:#ddd; font-size:13px; margin-top:8px;">Logo Designed & Copyrighted By: © Munazza Khan</p>
+</div>
+
 <div class="welcome">
   <h2>Welcome To KavachVerse</h2>
   <p>This app is for <b style="color:#fff">EVERYONE</b> — Runners, Walkers, Trekkers, Forest Guards, Students & Travellers.<br>Use the Compass, Track Your Health, Stay Safe.</p>
@@ -166,6 +165,7 @@ input,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a5d2
   <div class="photo" onclick="document.getElementById('fileInput').click()" style="cursor:pointer"><div class="plus">+</div><div class="plus-label">ADD MANUAL PHOTO</div><span>Tap + To Add</span></div>
   </div>
   <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="previewPhoto(event)">
+  <p style="color:#aaa; font-size:12px; text-align:center; margin-top:6px;">Manual Photo - You Select &nbsp; | &nbsp; Auto Photo - Auto on SOS</p>
   <div id="manualPreview"></div>
   <input id="jPlace" placeholder="Place - e.g. Assi Ghat, Varanasi">
   <textarea id="jNote" placeholder="Voice Note / Note - e.g. Beautiful sunrise"></textarea>
@@ -335,16 +335,13 @@ function stopBlackBox(){
 <button onclick="scanAntivirus()" style="background:#ff6b00;color:white;border:none;padding:12px 20px;border-radius:30px;font-weight:bold;margin-top:10px">SCAN NOW</button>
 <p id="antivirusResult" style="font-size:13px;color:#ccc;margin-top:10px"></p>
 <p style="font-size:11px;color:#888">Virus Definitions: Updated Daily by Google Play Protect • Real Scan</p>
-</p>
 
-  
 <div style="background:#111111;padding:15px;border-radius:12px;margin:10px 0;">
 <h3>🟢 WhatsApp SOS To Family</h3>
 <button onclick="whatsappSOS()" style="background:#25D366;color:white;padding:14px;border:none;border-radius:10px;width:100%;font-weight:bold;">🟢 WHATSAPP SOS TO FAMILY - 1 TAP</button>
 <br><br>
 <button onclick="whatsappSafe()" style="background:#075E54;color:white;padding:12px;border:none;border-radius:10px;width:100%;">✅ SEND DAILY SAFE MESSAGE - 9 PM</button>
 </div>
-
 
 <!-- V8.2 PHASE 1 - BATTERY + DEAD-MAN SWITCH -->
 <div style="background:#111111; padding:15px; border-radius:12px; margin:10px 0; border:1px solid #333333; font-family:Arial, Helvetica, sans-serif; color:#ffffff;">
