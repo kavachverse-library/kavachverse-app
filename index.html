@@ -282,11 +282,28 @@ function listen(){
   window.addEventListener('deviceorientation',function(e){
     var h=e.webkitCompassHeading; if(h==null){h=360-(e.alpha||0);} h=Math.round(h);
     var dirs=['NORTH','NE','EAST','SE','SOUTH','SW','WEST','NW']; var dir=dirs[Math.round(h/45)%8];
-    document.getElementById('deg').innerText=h+'°'; document.getElementById('dir').innerText=dir;
-    document.getElementById('compassMsg').innerText='🧭 Compass Live: '+h+'° '+dir+' - Rotate Phone';
-    var needle=document.querySelector('.needle'); if(needle) needle.style.transform='translate(-50%,-50%) rotate('+h+'deg)';
-  });
+    // COMPASS - NEEDLE 0° WHEN STATIC
+var compassH = 0;
+var needleEl = document.querySelector('.needle');
+if(needleEl) needleEl.style.transform = 'translate(-50%,-50%) rotate(0deg)';
+var headingEl = document.getElementById('compassHeading');
+if(headingEl) headingEl.textContent = '0° N';
+
+function handleOrientation(e){
+  var h = 0;
+  if(e.alpha == null || e.alpha === undefined){
+    h = 0; // No sensor / Static = 0°
+  } else {
+    h = Math.round(360 - e.alpha);
+    if(h >= 360) h = 0;
+    if(h < 0) h = 0;
+  }
+  compassH = h;
+  if(needleEl) needleEl.style.transform = 'translate(-50%,-50%) rotate(' + h + 'deg)';
+  if(headingEl) headingEl.textContent = h + '° ' + getDir(h);
 }
+window.addEventListener('deviceorientation', handleOrientation);
+
 // BLACK BOX - FIXED
 var bbStream=null;
 function startBlackBox(){if(!document.getElementById('consentCheckbox').checked){show('blackBoxResult','⚠️ Tick - I GIVE PERMISSION TO RECORD - first.');return;}if(!navigator.mediaDevices){show('blackBoxResult','Use Chrome for Black Box.');return;}navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(s){bbStream=s;show('blackBoxResult','🔴 Black Box RECORDING... Works offline. Tap STOP to stop.');}).catch(function(){show('blackBoxResult','Permission Denied. Allow Camera + Mic in Chrome.');});}
@@ -311,11 +328,6 @@ function useDigiInDossier(){var n=localStorage.getItem('kavach_digi')||document.
 // SCAN + HEALTH
 function scanAntivirus(){var v=document.getElementById('scanInput').value.trim();if(!v){show('antivirusResult','Please paste a link first.');return;}show('antivirusResult','🔍 Checking link... Do NOT enter OTP / Password.');setTimeout(function(){var bad=['free-money','lottery','kyc-update','bank-block','otp','earn-10000','digital-arrest'];var isBad=false;for(var i=0;i<bad.length;i++){if(v.toLowerCase().indexOf(bad[i])!==-1)isBad=true;}show('antivirusResult',isBad?'⚠️ DANGER - SCAM LINK. Do NOT open. Block + Report via Chakshu / 1930.':'✅ Basic Check OK. Still never share OTP / Password.');},700);}
 function saveHealth(){var v=document.getElementById('healthNote').value;localStorage.setItem('kavach_health',v);show('healthResult','✅ Health Note Saved: '+v);}
-function testVault(){
-  localStorage.setItem('kavach_vault_test','Test at '+new Date().toLocaleString());
-  saveVaultEvent("TEST_VAULT", "Vault Test from V8.0 Green - Phone Working");
-  show('vaultResult2','✅ Vault Test Passed - Saved in Phone + Cloud (vaultEvents). Check Firebase Console.');
-}
 if(navigator.getBattery){navigator.getBattery().then(function(b){show('healthResult','🔋 Battery: '+Math.round(b.level*100)+'% | Charging: '+(b.charging?'Yes':'No'));});}
 </script>
 </body>
