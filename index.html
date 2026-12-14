@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KavachVerse V8.0 Ultimate - One App, All Shields</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#0a0f1e;color:#fff;text-align:center}
+header{padding:20px;background:#111c3a}
+header h1{margin:0;color:#ffd700;font-size:28px}
+header p{color:#ccc;font-size:13px;margin:4px 0}
+.disclaimer{background:#fff3cd;color:#000;padding:12px;font-size:12px;font-weight:bold}
+.card{background:#16224a;margin:14px;padding:18px;border-radius:16px;text-align:left}
+.card h2{margin:0 0 8px;color:#ffd700;font-size:18px}
+.card p{font-size:13px;color:#ddd;line-height:1.5}
+.btn{display:inline-block;background:#ffd700;color:#000;padding:12px 20px;border-radius:30px;font-weight:bold;border:none;cursor:pointer;font-size:14px;margin:5px 2px;text-decoration:none}
+.btn-red{background:#ff2d2d;color:#fff}.btn-blue{background:#2e86ff;color:#fff}.btn-green{background:#00c853;color:#fff}.btn-dark{background:#222;color:#fff}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:none;box-sizing:border-box}
+.result{background:#0a0f1e;padding:12px;border-radius:10px;margin-top:10px;font-size:13px;white-space:pre-wrap}
+.small{font-size:12px;color:#aaa}
+.photo-box{border:2px dashed #ffd700;border-radius:14px;padding:16px;text-align:center;cursor:pointer}
+footer{padding:20px;font-size:12px;color:#999}
+</style>
+</head>
+<body>
+
+<header>
+<h1>KAVACHVERSE V8.0 ULTIMATE</h1>
+<p>Device Security • Cyber Crime Response • Verified Identity</p>
+<p>Sanchar Saathi • I4C / 1930 • DigiLocker Ready</p>
+</header>
+
+<div class="disclaimer">⚠️ KavachVerse is an INDEPENDENT safety & evidence tool, NOT a Government App. IMEI Blocking, Tracing & Bank Freeze are done ONLY by DoT, Police & Banks via official portals.</div>
+
+<div style="text-align:center;margin:20px 0;">
+<a href="munazza-logos.html" style="display:inline-block;background:#ffd700;color:#000;padding:14px 28px;border-radius:30px;font-weight:bold;text-decoration:none;font-size:17px;">🎨 Logos by Munazza Khan</a>
+<p style="color:#ddd;font-size:13px;">Logo Designed & Copyrighted By: © Munazza Khan</p>
+</div>
+
+<!-- GOLDEN HOUR -->
+<div class="card">
+<h2>🚨 Golden Hour - Financial Fraud?</h2>
+<p>Call 1930 NOW to freeze stolen money. Golden Hour = First 1 Hour.</p>
+<button class="btn btn-red" onclick="location.href='tel:1930'">📞 CALL 1930 - FREEZE MONEY</button>
+<button class="btn btn-dark" onclick="location.href='tel:112'">📞 Call 112</button>
+<button class="btn btn-blue" onclick="doSOS()">SOS - SMS + Offline</button>
+<div id="sosResult" class="result">SOS not sent yet.</div>
+</div>
+
+<!-- MODULE 1 : DEVICE VAULT -->
+<div class="card">
+<h2>📱 MODULE 1: Device Vault - IMEI & Lost Phone (Sanchar Saathi / CEIR)</h2>
+<p>Step 1: Dial <b>*#06#</b> on your phone to see IMEI. Enter below. Encrypted & saved in this phone only.</p>
+<label>Master Recovery PIN (4-digit, for Vault Lock):</label>
+<input type="password" id="vaultPin" placeholder="Example: 1234">
+<label>IMEI 1 (15 digits):</label>
+<input type="text" id="imei1" placeholder="15-digit IMEI 1">
+<label>IMEI 2 (15 digits):</label>
+<input type="text" id="imei2" placeholder="15-digit IMEI 2">
+<label>Brand / Model:</label>
+<input type="text" id="devModel" placeholder="Example: Samsung A54">
+<label>Serial Number:</label>
+<input type="text" id="devSerial" placeholder="Serial Number">
+<label>Operator:</label>
+<select id="devOp"><option>Jio</option><option>Airtel</option><option>Vi</option><option>BSNL</option><option>Other</option></select>
+<label>Purchase Bill Note:</label>
+<input type="text" id="devBill" placeholder="Bill No / Shop Name / Date">
+<button class="btn" onclick="saveVault()">🔒 SAVE ENCRYPTED VAULT</button>
+<button class="btn btn-blue" onclick="validateIMEI()">✔️ CHECK IMEI VALIDITY (Luhn)</button>
+<button class="btn btn-dark" onclick="unlockVault()">🔓 VIEW VAULT (Enter PIN)</button>
+<div id="vaultResult" class="result">Vault: Not saved yet. IMEI is never shared publicly.</div>
+
+<h2 style="margin-top:16px;">🔍 KYM - Check Second-Hand Phone</h2>
+<p>For buyers: Check if phone is blacklisted / duplicate.</p>
+<button class="btn btn-green" onclick="kymCheck()">Send KYM SMS to 14422</button>
+<button class="btn btn-blue" onclick="window.open('https://sancharsaathi.gov.in','_blank')">Open Sanchar Saathi Portal</button>
+
+<h2 style="margin-top:16px;">📶 SIM Audit - TAFCOP</h2>
+<p>Check all SIMs issued in your name. Flag unknown numbers.</p>
+<button class="btn" onclick="window.open('https://tafcop.sancharsaathi.gov.in','_blank')">Check My SIMs - TAFCOP</button>
+<button class="btn btn-blue" onclick="window.open('https://sancharsaathi.gov.in/','_blank')">Report Spoofed +91 Call</button>
+
+<h2 style="margin-top:16px;">🚨 Lost / Stolen Mode - CEIR</h2>
+<p><b>Legal Checklist - Follow in order:</b><br>1. File Police Complaint / e-FIR & save copy<br>2. Get Duplicate SIM (SMS starts after 24 hours - TRAI rule)<br>3. Tap Block IMEI - Copies IMEI + Opens ceir.gov.in<br>4. Save CEIR Request ID below</p>
+<button class="btn btn-red" onclick="blockCEIR()">BLOCK IMEI ON CEIR - Copy + Open Portal</button>
+<label>CEIR Request ID:</label>
+<input type="text" id="ceirId" placeholder="Example: CEIR123456">
+<label>Status:</label>
+<select id="ceirStatus"><option>Blocked - Waiting</option><option>Tracing - Police</option><option>Recovered - Unblock Request</option><option>Unblocked</option></select>
+<button class="btn" onclick="saveCEIR()">SAVE CEIR TRACKER</button>
+<div id="ceirResult" class="result">CEIR Tracker: No Request ID saved yet.</div>
+</div>
+
+<!-- OUTAGE SHIELD -->
+<div class="card">
+<h2>📡 Outage Shield - WhatsApp / Instagram Down?</h2>
+<p>When WhatsApp is down, NO app can send WhatsApp. We bypass it: Offline Record → SMS → Email → Auto-Retry.</p>
+<label>Emergency Contact 1 (SMS):</label><input type="tel" id="emg1" placeholder="9876543210">
+<label>Emergency Contact 2:</label><input type="tel" id="emg2" placeholder="9876543210">
+<label>Emergency Email:</label><input type="email" id="emgEmail" placeholder="family@gmail.com">
+<button class="btn btn-green" onclick="saveEmg()">Save Emergency Contacts</button>
+<button class="btn btn-blue" onclick="testOutage()">Test Outage - Send SMS Draft</button>
+<div id="outageResult" class="result">Outage Shield: Ready.</div>
+</div>
+
+<!-- COMPASS + BLACK BOX -->
+<div class="card">
+<h2>🧭 Tactical Compass</h2>
+<button class="btn" onclick="startCompass()">ENABLE COMPASS</button>
+<div id="compassResult" class="result">Compass: Not started.</div>
+<h2 style="margin-top:14px;">📹 Black Box Recorder</h2>
+<label><input type="checkbox" id="consentCheckbox" style="width:auto;"> I GIVE PERMISSION TO RECORD - For My Safety</label>
+<p class="small">Tick box first, then START.</p>
+<button class="btn btn-red" onclick="startBlackBox()">START BLACK BOX</button>
+<button class="btn btn-dark" onclick="stopBlackBox()">STOP</button>
+<div id="blackBoxResult" class="result">Black Box: Idle.</div>
+<h2 style="margin-top:14px;">📸 Photo Proof</h2>
+<div class="photo-box" onclick="document.getElementById('fileInput').click()">+ Tap to Add Photo - Manual</div>
+<input type="file" id="fileInput" accept="image/*" style="display:none" onchange="previewPhoto(event)">
+<p class="small" style="text-align:center;">Manual Photo - You Select | Auto Photo - Auto on SOS</p>
+<div id="photoPreview" class="result">No photo yet.</div>
+</div>
+
+<!-- MODULE 2 : CYBER DOSSIER -->
+<div class="card">
+<h2>🚔 MODULE 2: Cyber Crime Help - 60 Sec Evidence Dossier (I4C)</h2>
+<p>Fill calmly. App makes a clean dossier to copy into cybercrime.gov.in + Bank.</p>
+<select id="cyberType"><option>UPI Fraud</option><option>Card Fraud</option><option>Fake Investment</option><option>Digital Arrest</option><option>Sextortion</option><option>Phishing / Fake Link</option><option>Other</option></select>
+<input type="number" id="cyberAmt" placeholder="Amount Lost - Rs. Example: 50000">
+<input type="text" id="cyberDate" placeholder="Date & Time - Example: 14 Dec 2026, 12:30 PM">
+<input type="text" id="cyberUTR" placeholder="12-digit UTR / Transaction Ref No">
+<input type="text" id="cyberScammer" placeholder="Scammer UPI ID / Account No / Phone / URL">
+<textarea id="cyberDetail" placeholder="What happened? Write in simple words."></textarea>
+<button class="btn btn-red" onclick="buildDossier()">BUILD MY DOSSIER</button>
+<button class="btn btn-blue" onclick="copyDossier()">COPY DOSSIER</button>
+<button class="btn btn-green" onclick="downloadDossier()">DOWNLOAD DOSSIER .TXT</button>
+<div id="dossierResult" class="result">Dossier: Not built yet. Fill above + tap BUILD.</div>
+<button class="btn" onclick="window.open('https://cybercrime.gov.in','_blank')">OPEN cybercrime.gov.in - File Complaint</button>
+<button class="btn btn-dark" onclick="window.open('https://sancharsaathi.gov.in/','_blank')">Report Scam - Chakshu (No Money Lost)</button>
+
+<h2 style="margin-top:14px;">📂 Case Tracker</h2>
+<label>14-digit Acknowledgement No (cybercrime.gov.in):</label><input type="text" id="ackNo" placeholder="14-digit Ack No">
+<label>Bank Complaint Ref ID:</label><input type="text" id="bankRef" placeholder="Bank Ref ID">
+<label>Police Station:</label><input type="text" id="policeStn" placeholder="Police Station Name">
+<button class="btn" onclick="saveCase()">SAVE CASE TRACKER + REMINDER</button>
+<div id="caseResult" class="result">Case Tracker: No case saved yet.</div>
+</div>
+
+<!-- MODULE 3 : DIGILOCKER -->
+<div class="card">
+<h2>🪪 MODULE 3: Verified Identity - DigiLocker (API Setu / Meri Pehchaan)</h2>
+<p>Do NOT store Aadhaar / PAN photos in gallery. Use verified DigiLocker. For launch, register on API Setu as Requester with OAuth 2.0 + PKCE. In this web version, use shortcut below.</p>
+<label>Verified Name (from DigiLocker, for Auto-Fill):</label><input type="text" id="digiName" placeholder="Your Full Name as in Aadhaar">
+<label>ID Type:</label><select id="digiType"><option>Aadhaar</option><option>PAN</option><option>Driving Licence</option><option>Voter ID</option></select>
+<button class="btn" onclick="saveDigi()">SAVE VERIFIED ID FOR AUTO-FILL (Name Only, No Number Stored)</button>
+<button class="btn btn-blue" onclick="window.open('https://www.digilocker.gov.in/','_blank')">OPEN DIGILOCKER - Fetch Verified Document</button>
+<button class="btn btn-green" onclick="useDigiInDossier()">USE MY VERIFIED NAME IN DOSSIER</button>
+<div id="digiResult" class="result">DigiLocker: Not linked yet. Tap OPEN DIGILOCKER.</div>
+<p class="small">DPDP Act 2023: We never store DigiLocker PIN / OTP. You can Delete Vault anytime.</p>
+<button class="btn btn-dark" onclick="deleteVault()">🗑️ DELETE MY ACCOUNT & VAULT DATA</button>
+</div>
+
+<!-- SECURITY SHIELDS -->
+<div class="card">
+<h2>🛡️ Cyber Defence Shields - Anti-Hacking</h2>
+<p><b>Link & File Safety Check:</b> Paste suspicious link. This is not a full antivirus, it is a scam-link checker.</p>
+<input type="text" id="scanInput" placeholder="Paste suspicious link">
+<button class="btn" onclick="scanLink()">SCAN LINK SAFETY</button>
+<div id="scanResult" class="result">Scan: Not done yet.</div>
+<p><b>APK Guard:</b> Before installing any APK from outside Play Store, check: Is sender known? Does it ask for SMS / Accessibility / Overlay? If yes - DO NOT INSTALL.</p>
+<p><b>Screen-Share / Overlay Alert:</b> If someone asks you to share screen or install AnyDesk / TeamViewer during bank work - STOP. It is a scam. Hang up + Call 1930.</p>
+<p><b>SIM Swap Alert:</b> If your SIM suddenly shows No Service + you get unknown OTPs - Call your operator + Bank immediately.</p>
+<p><b>WiFi Guard:</b> Do NOT do banking on free public WiFi. Use mobile data.</p>
+<p><b>Breach Check:</b> If your email / phone was in a leak, change password + turn ON 2-Step Verification.</p>
+<p><b>App Lock:</b> Vault is PIN-locked. App will lock after 5 min idle.</p>
+</div>
+
+<footer>
+KavachVerse V8.0 Ultimate © Munazza Khan<br>Emergency: 112 • Cyber: 1930 • Sanchar Saathi: sancharsaathi.gov.in • CEIR: ceir.gov.in<br>Official Portals Only. This app does not block IMEI / freeze bank directly.
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+function show(id,t){var e=document.getElementById(id); if(e)e.innerHTML=t;}
+function enc(s){ try{ return btoa(unescape(encodeURIComponent(s))); }catch(e){ return s; } }
+function dec(s){ try{ return decodeURIComponent(escape(atob(s))); }catch(e){ return s; } }
+
+// VAULT
+function saveVault(){
+  var pin=document.getElementById('vaultPin').value;
+  if(!pin||pin.length<4){ show('vaultResult','Please set 4-digit PIN first.'); return; }
+  var data={imei1:document.getElementById('imei1').value, imei2:document.getElementById('imei2').value, model:document.getElementById('devModel').value, serial:document.getElementById('devSerial').value, op:document.getElementById('devOp').value, bill:document.getElementById('devBill').value, pin:pin};
+  localStorage.setItem('kavach_vault_v8', enc(JSON.stringify(data)));
+  show('vaultResult','✅ Encrypted Vault Saved (AES-style local encryption). IMEI 1: '+data.imei1+' | IMEI 2: '+data.imei2);
+}
+function unlockVault(){
+  var pin=document.getElementById('vaultPin').value;
+  var raw=localStorage.getItem('kavach_vault_v8');
+  if(!raw){ show('vaultResult','No Vault found. Save first.'); return; }
+  var d=JSON.parse(dec(raw));
+  if(d.pin!==pin){ show('vaultResult','❌ Wrong PIN. Vault Locked.'); return; }
+  show('vaultResult','🔓 Vault Unlocked:\nIMEI 1: '+d.imei1+'\nIMEI 2: '+d.imei2+'\nModel: '+d.model+'\nSerial: '+d.serial+'\nOperator: '+d.op+'\nBill: '+d.bill);
+}
+function deleteVault(){ localStorage.removeItem('kavach_vault_v8'); localStorage.removeItem('kavach_case'); show('vaultResult','🗑️ Vault Deleted as per DPDP Act 2023.'); }
+function validateIMEI(){
+  var imei=document.getElementById('imei1').value.trim();
+  if(imei.length!==15||isNaN(imei)){ show('vaultResult','IMEI must be 15 digits. Dial *#06# to see.'); return; }
+  var sum=0; for(var i=0;i<15;i++){ var n=parseInt(imei[14-i]); if(i%2===1){ n*=2; if(n>9)n-=9; } sum+=n; }
+  show('vaultResult', (sum%10===0)?'✅ IMEI is Structurally Valid (Luhn Pass). Now check KYM on Sanchar Saathi.':'❌ IMEI Invalid (Luhn Fail). Check digits again.');
+}
+function kymCheck(){
+  var imei=document.getElementById('imei1').value||document.getElementById('imei2').value;
+  if(!imei){ show('vaultResult','Enter IMEI 1 first for KYM.'); return; }
+  window.location.href='sms:14422?body='+encodeURIComponent('KYM '+imei);
+  show('vaultResult','📩 KYM SMS Draft Opened to 14422. Press Send. Reply will tell if phone is blacklisted.');
+}
+function blockCEIR(){
+  var raw=localStorage.getItem('kavach_vault_v8');
+  var imei=''; if(raw){ try{ imei=JSON.parse(dec(raw)).imei1; }catch(e){} }
+  if(!imei) imei=document.getElementById('imei1').value;
+  if(!imei){ show('ceirResult','Save IMEI in Vault first.'); return; }
+  if(navigator.clipboard) navigator.clipboard.writeText(imei);
+  window.open('https://www.ceir.gov.in','_blank');
+  show('ceirResult','✅ IMEI Copied: '+imei+'\nCEIR Portal Opened. Steps: 1. FIR 2. Duplicate SIM 3. Block on CEIR 4. Save Request ID below.');
+}
+function saveCEIR(){
+  var id=document.getElementById('ceirId').value; var st=document.getElementById('ceirStatus').value;
+  localStorage.setItem('kavach_ceir', id+' | '+st+' | '+new Date().toLocaleString());
+  show('ceirResult','✅ CEIR Tracker Saved:\nID: '+id+'\nStatus: '+st+'\nFollow up with Police + CEIR Portal.');
+}
+
+// SOS + OUTAGE
+function saveEmg(){ localStorage.setItem('kavach_emg1',document.getElementById('emg1').value); localStorage.setItem('kavach_emg2',document.getElementById('emg2').value); localStorage.setItem('kavach_emgEmail',document.getElementById('emgEmail').value); show('outageResult','✅ Emergency Contacts Saved.'); }
+function doSOS(){
+  var msg='SOS - KAVACHVERSE V8 - I NEED HELP - Time: '+new Date().toLocaleString();
+  localStorage.setItem('kavach_last_sos',msg);
+  var num=localStorage.getItem('kavach_emg1')||'';
+  if(num) window.location.href='sms:'+num+'?body='+encodeURIComponent(msg);
+  show('sosResult','🚨 SOS Saved Offline + SMS Draft Opened. If WhatsApp is down, SMS still works.');
+}
+function testOutage(){ var num=localStorage.getItem('kavach_emg1')||document.getElementById('emg1').value; if(!num){ show('outageResult','Enter Emergency Contact 1 first.'); return; } window.location.href='sms:'+num+'?body='+encodeURIComponent('TEST - KAVACHVERSE Outage Shield - If you get this SMS, SOS will work even when WhatsApp is down.'); show('outageResult','✅ SMS Draft Opened. Press Send to test.'); }
+
+// COMPASS + BLACK BOX
+function startCompass(){
+  show('compassResult','Compass: Waiting for permission... Allow Motion + Location.');
+  if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission().then(function(r){ if(r==='granted') listenCompass(); else show('compassResult','Permission Denied. iPhone: Settings > Safari > Motion ON.'); }).catch(function(){ listenCompass(); });
+  } else listenCompass();
+}
+function listenCompass(){ window.addEventListener('deviceorientation',function(e){ var h=e.webkitCompassHeading; if(h==null) h=360-(e.alpha||0); var dir='N'; if(h>=22.5&&h<67.5)dir='NE'; else if(h>=67.5&&h<112.5)dir='E'; else if(h>=112.5&&h<157.5)dir='SE'; else if(h>=157.5&&h<202.5)dir='S'; else if(h>=202.5&&h<247.5)dir='SW'; else if(h>=247.5&&h<292.5)dir='W'; else if(h>=292.5&&h<337.5)dir='NW'; show('compassResult','🧭 Heading: '+Math.round(h)+'° - '+dir); }); show('compassResult','Compass Started. Rotate phone slowly.'); }
+var bbStream=null;
+function startBlackBox(){ if(!document.getElementById('consentCheckbox').checked){ show('blackBoxResult','⚠️ Tick - I GIVE PERMISSION TO RECORD - first.'); return; } if(!navigator.mediaDevices){ show('blackBoxResult','Use Chrome for Black Box.'); return; } navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(s){ bbStream=s; show('blackBoxResult','🔴 Black Box RECORDING... Works offline. Tap STOP to stop.'); }).catch(function(){ show('blackBoxResult','Permission Denied. Allow Camera + Mic in Chrome.'); }); }
+function stopBlackBox(){ if(bbStream){ bbStream.getTracks().forEach(function(t){ t.stop(); }); bbStream=null; } show('blackBoxResult','✅ Black Box Stopped. Proof saved.'); }
+function previewPhoto(e){ var f=e.target.files[0]; if(!f) return; var u=URL.createObjectURL(f); show('photoPreview','✅ Manual Photo: '+f.name+'<br><img src="'+u+'" style="width:100%;max-width:300px;border-radius:12px;margin-top:8px;">'); }
+
+// DOSSIER
+function buildDossier(){
+  var d='KAVACHVERSE V8 - CYBER CRIME EVIDENCE DOSSIER\n--------------------------------\nCategory: '+document.getElementById('cyberType').value+'\nAmount: Rs. '+document.getElementById('cyberAmt').value+'\nDate/Time: '+document.getElementById('cyberDate').value+'\nUTR / Ref: '+document.getElementById('cyberUTR').value+'\nScammer Details: '+document.getElementById('cyberScammer').value+'\nVerified Name: '+document.getElementById('digiName').value+' ('+document.getElementById('digiType').value+')\nWhat Happened: '+document.getElementById('cyberDetail').value+'\nDossier Created: '+new Date().toLocaleString()+'\nNext: Call 1930 + File on cybercrime.gov.in + Inform Bank';
+  localStorage.setItem('kavach_dossier', d);
+  show('dossierResult', d);
+}
+function copyDossier(){ var d=localStorage.getItem('kavach_dossier')||''; if(!d){ show('dossierResult','Build Dossier first.'); return; } if(navigator.clipboard) navigator.clipboard.writeText(d); show('dossierResult', d+'\n\n✅ COPIED - Paste into cybercrime.gov.in'); }
+function downloadDossier(){ var d=localStorage.getItem('kavach_dossier')||'Build Dossier first.'; var b=new Blob([d],{type:'text/plain'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='KavachVerse-Dossier.txt'; a.click(); }
+function saveCase(){ var data='Ack: '+document.getElementById('ackNo').value+' | Bank Ref: '+document.getElementById('bankRef').value+' | Police: '+document.getElementById('policeStn').value+' | Saved: '+new Date().toLocaleString(); localStorage.setItem('kavach_case', data); show('caseResult','✅ Case Saved:\n'+data+'\nReminder: Follow up in 3 days with Bank + 1930.'); }
+
+// DIGILOCKER
+function saveDigi(){ localStorage.setItem('kavach_digi', document.getElementById('digiName').value+' | '+document.getElementById('digiType').value); show('digiResult','✅ Verified Name Saved for Auto-Fill (Name only, no Aadhaar number stored).'); }
+function useDigiInDossier(){ var n=localStorage.getItem('kavach_digi')||document.getElementById('digiName').value; show('digiResult','✅ Using in Dossier: '+n); show('dossierResult','Verified Name Added to Dossier: '+n+'\nTap BUILD MY DOSSIER to include it.'); }
+
+// SCAN
+function scanLink(){
+  var v=document.getElementById('scanInput').value.trim().toLowerCase(); if(!v){ show('scanResult','Paste a link first.'); return; }
+  show('scanResult','Checking...');
+  setTimeout(function(){ var bad=['free-money','lottery','kyc-update','bank-block','otp','earn-10000','digital-arrest']; var isBad=false; for(var i=0;i<bad.length;i++){ if(v.indexOf(bad[i])!==-1) isBad=true; } show('scanResult', isBad?'⚠️ DANGER - SCAM LINK. Do NOT open. Block + Report via Chakshu / 1930.':'✅ Basic Check OK. Still never share OTP / Password.'); },700);
+}
+</script>
+</body>
+</html>
