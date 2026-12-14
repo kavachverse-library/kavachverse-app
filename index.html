@@ -285,7 +285,6 @@ function listen(){
     document.getElementById('deg').innerText=h+'°'; document.getElementById('dir').innerText=dir;
     document.getElementById('compassMsg').innerText='🧭 Compass Live: '+h+'° '+dir+' - Rotate Phone';
     var needle=document.querySelector('.needle'); if(needle) needle.style.transform='translate(-50%,-50%) rotate('+h+'deg)';
-    if(navigator.vibrate && (h<10||h>350)){navigator.vibrate(200);}
   });
 }
 // BLACK BOX - FIXED
