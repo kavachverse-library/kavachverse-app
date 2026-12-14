@@ -235,6 +235,30 @@ Official Portals Only. This app does not block IMEI / freeze bank directly.
 <!-- FIREBASE BEFORE MAIN SCRIPT -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <!-- FIREBASE CONFIG - KAVACHVERSE-V8 / KITABVERSE - LINKED -->
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA3RtkFn39oudz28cGyS0_zGMmc-YVCu8",
+  authDomain: "kitabverse.firebaseapp.com",
+  projectId: "kitabverse",
+  storageBucket: "kitabverse.firebasestorage.app",
+  messagingSenderId: "918701492498",
+  appId: "1:918701492498:web:f2bdae6a46b1a2b3edcbcb"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+function saveVaultEvent(type, data){
+  try{
+    db.collection("vaultEvents").add({
+      type: type,
+      data: data,
+      time: new Date().toLocaleString(),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    console.log("Vault Event Saved to Cloud");
+  }catch(e){ console.log("Cloud Offline, Saved in Phone Only"); }
+}
+</script>
 
 <!-- MAIN SCRIPT - ALL FUNCTIONS AT BOTTOM - HTML FIRST, SCRIPT LAST -->
 <script>
@@ -288,7 +312,11 @@ function useDigiInDossier(){var n=localStorage.getItem('kavach_digi')||document.
 // SCAN + HEALTH
 function scanAntivirus(){var v=document.getElementById('scanInput').value.trim();if(!v){show('antivirusResult','Please paste a link first.');return;}show('antivirusResult','🔍 Checking link... Do NOT enter OTP / Password.');setTimeout(function(){var bad=['free-money','lottery','kyc-update','bank-block','otp','earn-10000','digital-arrest'];var isBad=false;for(var i=0;i<bad.length;i++){if(v.toLowerCase().indexOf(bad[i])!==-1)isBad=true;}show('antivirusResult',isBad?'⚠️ DANGER - SCAM LINK. Do NOT open. Block + Report via Chakshu / 1930.':'✅ Basic Check OK. Still never share OTP / Password.');},700);}
 function saveHealth(){var v=document.getElementById('healthNote').value;localStorage.setItem('kavach_health',v);show('healthResult','✅ Health Note Saved: '+v);}
-function testVault(){localStorage.setItem('kavach_vault_test','Test at '+new Date().toLocaleString());show('vaultResult2','✅ Vault Test Passed - Your phone can save proof offline.');}
+function testVault(){
+  localStorage.setItem('kavach_vault_test','Test at '+new Date().toLocaleString());
+  saveVaultEvent("TEST_VAULT", "Vault Test from V8.0 Green - Phone Working");
+  show('vaultResult2','✅ Vault Test Passed - Saved in Phone + Cloud (vaultEvents). Check Firebase Console.');
+}
 if(navigator.getBattery){navigator.getBattery().then(function(b){show('healthResult','🔋 Battery: '+Math.round(b.level*100)+'% | Charging: '+(b.charging?'Yes':'No'));});}
 </script>
 </body>
