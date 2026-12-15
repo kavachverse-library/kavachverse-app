@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KavachVerse V8.0 Ultimate</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#000;color:#fff;padding:14px}
+.logo{color:#D4AF37;font-weight:bold;font-size:22px;line-height:1} .logo span{color:#fff;font-size:11px}
+.card{background:#111;border:2px solid #D4AF37;border-radius:16px;padding:16px;margin-top:14px}
+.card h2{color:#D4AF37;margin:0 0 6px 0;font-size:18px;text-align:center} .card p{color:#aaa;font-size:13px;text-align:center}
+label{color:#D4AF37;font-size:13px;display:block;margin:11px 0 4px 0}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #D4AF37;background:#000;color:#fff}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#D4AF37;color:#000;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+.btn.out{background:transparent;border:1px solid #D4AF37;color:#D4AF37}
+.row{display:flex;gap:8px} .row button{flex:1;padding:10px;border-radius:10px;border:1px solid #D4AF37;background:#000;color:#fff;cursor:pointer} .row button.active{background:#D4AF37;color:#000;font-weight:bold}
+.small{font-size:12px;color:#aaa;text-align:center} .center{text-align:center} .hidden{display:none}
+.tacWrap{background:#000;border:2px solid #D4AF37;border-radius:16px;padding:14px;margin-top:10px}
+.tacDial{width:230px;height:230px;border-radius:50%;margin:10px auto;position:relative;background:radial-gradient(circle,#111 0%,#000 70%);border:4px solid #D4AF37;box-shadow:0 0 18px #D4AF37 inset;overflow:hidden}
+.dialRotate{position:absolute;inset:0;border-radius:50%;transition:transform 0.4s ease-out}
+.tacDial .ring{position:absolute;inset:10px;border-radius:50%;border:1px dashed #555}
+.tacNum{position:absolute;font-size:11px;color:#aaa;font-weight:bold;transform:translate(-50%,-50%)}
+.tacDir{position:absolute;font-size:15px;font-weight:bold;transform:translate(-50%,-50%)}
+.tacDir.N{color:#FF1744;font-size:20px} .tacDir.S{color:#fff} .tacDir.E,.tacDir.W{color:#D4AF37}
+.indexLine{position:absolute;left:50%;top:0;width:3px;height:16px;background:#FF1744;transform:translateX(-50%);z-index:6}
+.needleFixed{position:absolute;left:50%;top:50%;width:0;height:0;z-index:4}
+.needleFixed .needleN{position:absolute;left:-9px;top:-92px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:92px solid #FF1744}
+.needleFixed .needleS{position:absolute;left:-9px;top:0;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:92px solid #fff}
+.tacCenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#FFE27A 0%,#D4AF37 60%,#8A6D00 100%);border:2px solid #000;z-index:5}
+.tacCenter::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:50%;background:#000}
+.tacGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.tacBox{background:#0a0a0a;border:1px solid #D4AF37;border-radius:10px;padding:10px 4px;text-align:center}
+.tacBox b{display:block;font-size:17px;color:#fff} .tacBox span{font-size:10px;color:#D4AF37;letter-spacing:1px}
+.gpsBox{background:#0a0a0a;border:1px solid #D4AF37;border-radius:10px;padding:12px;margin-top:10px}
+.sightOverlay{position:fixed;inset:0;background:#000;z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center}
+.sightLine{width:2px;height:70%;background:#FF1744;position:absolute;left:50%;transform:translateX(-50%)}
+.sightCross{width:80%;height:2px;background:#D4AF37;position:absolute;top:50%}
+</style>
+</head>
+<body>
+<div class="logo">KavachVerse<span><br>V8.0 Ultimate</span></div>
+<div class="card"><h2>1. Tactical Compass</h2><p>Lensatic • Global</p><div class="tacWrap"><div class="tacDial"><div class="dialRotate" id="dialRotate"><div class="ring"></div><span class="tacNum" style="left:50%;top:6%">0°</span><span class="tacNum" style="left:88%;top:18%">30°</span><span class="tacNum" style="left:96%;top:50%">90°</span><span class="tacNum" style="left:88%;top:82%">150°</span><span class="tacNum" style="left:50%;top:94%">180°</span><span class="tacNum" style="left:12%;top:82%">210°</span><span class="tacNum" style="left:4%;top:50%">270°</span><span class="tacNum" style="left:12%;top:18%">330°</span><span class="tacDir N" style="left:50%;top:14%">N</span><span class="tacDir" style="left:74%;top:26%;color:#D4AF37">NE</span><span class="tacDir E" style="left:86%;top:50%">E</span><span class="tacDir" style="left:74%;top:74%;color:#D4AF37">SE</span><span class="tacDir S" style="left:50%;top:86%">S</span><span class="tacDir" style="left:26%;top:74%;color:#D4AF37">SW</span><span class="tacDir W" style="left:14%;top:50%">W</span><span class="tacDir" style="left:26%;top:26%;color:#D4AF37">NW</span></div><div class="indexLine"></div><div class="needleFixed"><div class="needleN"></div><div class="needleS"></div></div><div class="tacCenter"></div></div><div class="tacGrid"><div class="tacBox"><b id="cHeading">0°</b><span>Heading</span></div><div class="tacBox"><b id="cDir">North</b><span>Direction</span></div><div class="tacBox"><b id="cMils">0 mils</b><span>Mils</span></div><div class="tacBox"><b id="cAlt">-- m</b><span>Altitude</span></div><div class="tacBox"><b id="cLat">--</b><span>Latitude</span></div><div class="tacBox"><b id="cLng">--</b><span>Longitude</span></div><div class="tacBox"><b id="cSpeed">0 km/h</b><span>Speed</span></div><div class="tacBox"><b id="cSlope">0°</b><span>Slope</span></div><div class="tacBox"><b id="cAcc">-- m</b><span>GPS Accuracy</span></div></div><div class="gpsBox"><b>Exact location for rescue</b><br><span>Lat: </span><b id="gpsLatTxt">--</b><br><span>Long: </span><b id="gpsLngTxt">--</b><br><span>Maps: </span><b id="cMapLink" style="word-break:break-all">--</b><br><span>True North: </span><b id="trueNorthTxt">--</b></div></div><label>Declination</label><input id="declInput" type="number" step="0.1" value="-0.5"><label>Display</label><div class="row"><button class="active" id="degBtn" onclick="setUnit('deg',this)">Degrees</button><button id="milBtn" onclick="setUnit('mils',this)">Mils (6400)</button></div><button class="btn" onclick="startCompassReal()">Enable Compass</button><button class="btn out" onclick="openSighting()">Sighting Mode — Mirror</button><button class="btn out" onclick="copyLocation()">Copy Exact Lat / Long</button><button class="btn out" onclick="shareLocationWA()">Share Location on WhatsApp</button><p id="compassRes" class="center"></p></div>
+<div class="sightOverlay" id="sightOverlay"><div class="sightLine"></div><div class="sightCross"></div><div style="text-align:center;z-index:10"><div style="font-size:36px;font-weight:bold" id="sightHeading">0°</div><div style="color:#D4AF37" id="sightDir">North</div><div style="font-size:12px;color:#aaa" id="sightLoc">--</div><p style="font-size:12px;color:#aaa">Align line with distant tree / landmark.</p><button class="btn" style="width:200px" onclick="closeSighting()">Close Sighting</button></div></div>
+<script>
+let curLat="",curLng="",curDeg=0,curSpeed=0,curAlt=0,curAcc=0,curSlope=0;
+let lockedDeg=null, staticCount=0, altHistory=[];
+let smoothDeg=0, lastShownDeg=-1, degHistory=[], unitMode='deg';
+function setUnit(mode,btn){unitMode=mode;document.getElementById('degBtn').classList.toggle('active',mode==='deg');document.getElementById('milBtn').classList.toggle('active',mode==='mils');updateCompassUI();}
+function getDecl(){let v=parseFloat(document.getElementById('declInput').value);return isNaN(v)?0:v;}
+function toTrueNorth(mag){let t=(mag+getDecl())%360; if(t<0) t+=360; return Math.round(t);}
+function degToMils(d){return Math.round(d*6400/360);}
+function startCompassReal(){
+  if(window.DeviceOrientationEvent){
+    window.addEventListener('deviceorientation',e=>{
+      let h=e.alpha||0; let raw=Math.round((360-h)%360);
+      if(e.beta!==null){ curSlope=Math.round(Math.abs(e.beta-90)); if(curSlope>90) curSlope=180-curSlope; document.getElementById('cSlope').textContent=curSlope+"°"; }
+      if(curSpeed < 1){ staticCount++; if(lockedDeg===null) lockedDeg=raw; if(staticCount>3){ curDeg=lockedDeg; updateCompassUI(); return; } } else { staticCount=0; lockedDeg=null; }
+      curDeg=raw; updateCompassUI();
+    });
+  }
+  if(navigator.geolocation){
+    navigator.geolocation.watchPosition(p=>{
+      curLat=p.coords.latitude.toFixed(6); curLng=p.coords.longitude.toFixed(6);
+      curAcc=p.coords.accuracy?Math.round(p.coords.accuracy):0;
+      let rawAlt=p.coords.altitude?Math.round(p.coords.altitude):0;
+      altHistory.push(rawAlt); if(altHistory.length>5) altHistory.shift();
+      let avgAlt=Math.round(altHistory.reduce((a,b)=>a+b,0)/altHistory.length);
+      if(avgAlt<0) avgAlt=0; curAlt=avgAlt;
+      curSpeed=p.coords.speed?Math.round(p.coords.speed*3.6):0; if(curSpeed<1) curSpeed=0;
+      document.getElementById('cLat').textContent=curLat; document.getElementById('cLng').textContent=curLng;
+      document.getElementById('gpsLatTxt').textContent=curLat; document.getElementById('gpsLngTxt').textContent=curLng;
+      document.getElementById('cAlt').textContent=curAlt+" m"; document.getElementById('cSpeed').textContent=curSpeed+" km/h";
+      document.getElementById('cAcc').textContent=curAcc+" m"; document.getElementById('cMapLink').textContent="https://maps.google.com/?q="+curLat+","+curLng;
+    },err=>{document.getElementById('compassRes').textContent="GPS error: "+err.message;}, {enableHighAccuracy:true, maximumAge:0, timeout:10000});
+  }
+  document.getElementById('compassRes').textContent="Compass started. High accuracy GPS on.";
+}
+function updateCompassUI(){
+  degHistory.push(curDeg); if(degHistory.length>5) degHistory.shift();
+  let avg=degHistory.reduce((a,b)=>a+b,0)/degHistory.length;
+  if(lastShownDeg!==-1){ let diff=Math.abs(avg-lastShownDeg); if(diff>180) diff=360-diff; if(diff<2 && curSpeed<1) return; }
+  smoothDeg=avg; lastShownDeg=Math.round(smoothDeg);
+  let trueDeg=toTrueNorth(Math.round(smoothDeg));
+  let dirs=["North","Northeast","East","Southeast","South","Southwest","West","Northwest"];
+  let idx=Math.round(trueDeg/45)%8;
+  if(unitMode==='deg'){ document.getElementById('cHeading').textContent=trueDeg+"°"; document.getElementById('cMils').textContent=degToMils(trueDeg)+" mils"; }
+  else { document.getElementById('cHeading').textContent=degToMils(trueDeg)+" mils"; document.getElementById('cMils').textContent=trueDeg+"°"; }
+  document.getElementById('cDir').textContent=dirs[idx];
+  document.getElementById('trueNorthTxt').textContent=trueDeg+"° True (Mag "+Math.round(smoothDeg)+"° + Decl "+getDecl()+"°)";
+  document.getElementById('sightHeading').textContent=trueDeg+"°"; document.getElementById('sightDir').textContent=dirs[idx]; document.getElementById('sightLoc').textContent=curLat+", "+curLng;
+  document.getElementById('dialRotate').style.transform=`rotate(${-smoothDeg}deg)`;
+}
+function openSighting(){document.getElementById('sightOverlay').style.display="flex";}
+function closeSighting(){document.getElementById('sightOverlay').style.display="none";}
+function exactLocText(){return "Lat: "+curLat+", Long: "+curLng+" | Maps: https://maps.google.com/?q="+curLat+","+curLng+" | Accuracy: "+curAcc+" m | Heading: "+toTrueNorth(Math.round(smoothDeg))+"° True";}
+function copyLocation(){navigator.clipboard.writeText(exactLocText());document.getElementById('compassRes').textContent="Exact location copied.";}
+function shareLocationWA(){window.open("https://wa.me/?text="+encodeURIComponent("I am here. "+exactLocText()+" — KavachVerse V8.0"),"_blank");}
+</script>
+</body>
+</html>
