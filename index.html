@@ -174,7 +174,7 @@ function updateCompassUI(){
   document.getElementById('cDir').textContent=dirs[idx];
   let n=document.getElementById('needleWrap');
   n.style.transition="transform 0.4s ease-out";
-  n.style.transform=`rotate(${smoothDeg}deg)`;
+  n.style.transform=`rotate(${-smoothDeg}deg)`;
 }
 function copyLocation(){navigator.clipboard.writeText(`${curLat}, ${curLng} — https://maps.google.com/?q=${curLat},${curLng}`);document.getElementById('compassRes').textContent="Location copied.";}
 function shareLocationWA(){window.open("https://wa.me/?text="+encodeURIComponent(`Location: ${curLat}, ${curLng} https://maps.google.com/?q=${curLat},${curLng} Heading: ${curDeg}° Altitude: ${curAlt}m Speed: ${curSpeed} km/h — KavachVerse V8.0`),"_blank");}
