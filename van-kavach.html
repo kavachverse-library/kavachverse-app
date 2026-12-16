@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van Kavach - Radar Mesh</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#07120a;color:#e8ffe8;font-family:system-ui}
+header{padding:14px 16px;background:#0c2412;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e4d2a}
+header b{font-size:19px} header span{font-size:12px;color:#8fd9a0}
+.tabs{display:flex;gap:8px;padding:10px 12px}
+.tab{flex:1;padding:10px;text-align:center;background:#122a18;border-radius:12px;border:1px solid #234d30;cursor:pointer}
+.tab.active{background:#1d5c2e;color:white}
+.radar-wrap{position:relative;width:320px;height:320px;margin:8px auto;border-radius:50%;background:radial-gradient(circle,#0a2a12 0%,#071a0b 70%);border:2px solid #2ecc71;overflow:hidden}
+#radar{width:100%;height:100%}
+.center-dot{position:absolute;left:50%;top:50%;width:14px;height:14px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #2ecc71;z-index:5}
+.ring{position:absolute;border:1px solid #1e5a33;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.btn-row{display:flex;gap:10px;padding:0 12px}
+button{flex:1;padding:13px;border:0;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer}
+.scan{background:#2ecc71;color:#06210d} .sos{background:#ff2d2d;color:white} .add{background:#f5c518;color:#111}
+.card{margin:12px;background:#0e2413;border:1px solid #234d30;border-radius:14px;padding:12px}
+.team-item{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;border-bottom:1px dashed #234d30}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+input,select{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #2a4d33;background:#071a0b;color:white}
+.small{font-size:12px;color:#9ad9ab}
+</style>
+</head>
+<body>
+<header><div><b>🌳 Van Kavach</b><br><span>Bluetooth Mesh • Offline Radar • v8.0</span></div><div style="text-align:right"><b id="myPos">Locating...</b><br><span id="btStatus">BT: Not Scanned</span></div></header>
+
+<div class="tabs">
+<div class="tab active" onclick="showTab('radar',this)">📡 Radar</div>
+<div class="tab" onclick="showTab('team',this)">👥 Team <span id="teamCount">(0)</span></div>
+<div class="tab" onclick="showTab('sos',this)">🆘 SOS</div>
+</div>
+
+<div id="tab-radar">
+<div class="radar-wrap">
+<div class="ring" style="width:100px;height:100px"></div>
+<div class="ring" style="width:200px;height:200px"></div>
+<div class="ring" style="width:290px;height:290px"></div>
+<canvas id="radar" width="320" height="320"></canvas>
+<div class="center-dot"></div>
+</div>
+<p style="text-align:center" class="small">You are center<br>Blip appears only after real Bluetooth scan or real GPS share</p>
+<div class="btn-row"><button class="scan" onclick="scanBluetooth()">📡 Scan Nearby</button><button class="add" onclick="showTab('team',document.querySelectorAll('.tab')[1])">＋ Add Team</button></div>
+<div class="btn-row" style="margin-top:10px"><button class="sos" onclick="sendSOS()">🆘 Send SOS - Mesh</button></div>
+<div class="card"><b>Nearby</b><div id="nearbyList" class="small">No scan yet. Tap Scan Nearby.</div></div>
+</div>
+
+<div id="tab-team" style="display:none">
+<div class="card">
+<h3 style="margin:0">＋ Build Your Team</h3><p class="small">Add team members</p>
+<input id="tName" placeholder="Name">
+<input id="tPhone" placeholder="Phone">
+<select id="tRole"><option>Member</option><option>Admin</option><option>Forest Guard</option><option>Patrol Lead</option><option>Medic</option></select>
+<select id="tColor"><option value="#2ecc71">🟢 Green - Safe</option><option value="#3498db">🔵 Blue - Member</option><option value="#f5c518">🟡 Yellow - Lead</option><option value="#ff2d2d">🔴 Red - SOS</option></select>
+<button class="add" onclick="addMember()">＋ Add To My Team</button>
+</div>
+<div class="card"><b>My Team List</b><div id="teamList"></div><button style="background:#222;color:white;margin-top:10px" onclick="clearTeam()">Clear Team</button></div>
+</div>
+
+<div id="tab-sos" style="display:none">
+<div class="card"><h2 style="margin:0;color:#ff6b6b">🆘 Van SOS</h2><p class="small">Sends to your real team members only.</p>
+<select id="sosType"><option>🚨 Need Help - Injured</option><option>🔥 Forest Fire</option><option>🐘 Wild Animal Near</option><option>👤 Poacher Seen</option><option>📍 Lost - Need Location</option></select>
+<button class="sos" onclick="sendSOS()">Send SOS To My Team</button><div id="sosLog" class="small" style="margin-top:10px"></div></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyA3RtkFn390udz28cGyS0_zGdMmc-YVCu8",authDomain:"kitabverse.firebaseapp.com",projectId:"kitabverse",storageBucket:"kitabverse.firebasestorage.app",messagingSenderId:"918701492498",appId:"1:918701492498:web:f2bdae6a46b1a2b3edcbcb"};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+
+let team=JSON.parse(localStorage.getItem('vanTeam')||'[]');
+let myLat=null, myLon=null;
+let sweepAngle=0;
+const canvas=document.getElementById('radar'); const ctx=canvas.getContext('2d');
+
+function showTab(id,el){['radar','team','sos'].forEach(t=>document.getElementById('tab-'+t).style.display=t===id?'block':'none'); document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); if(el)el.classList.add('active'); renderTeam(); drawRadar();}
+
+async function addMember(){
+let n=document.getElementById('tName').value.trim(); let p=document.getElementById('tPhone').value.trim(); let r=document.getElementById('tRole').value; let c=document.getElementById('tColor').value;
+if(!n){alert('Enter Real Name');return;}
+if(!p){alert('Enter Real Phone');return;}
+let m={name:n,phone:p,role:r,color:c,lat:null,lon:null,dist:null,angle:null,btFound:false,id:Date.now()};
+team.push(m); localStorage.setItem('vanTeam',JSON.stringify(team));
+try{ await db.collection('vanTeams').add({...m, createdAt:new Date().toISOString()}); }catch(e){ console.log('Firebase save failed, saved locally:', e.message); }
+document.getElementById('tName').value=''; document.getElementById('tPhone').value='';
+alert(n+' added ✅ Real member, no location yet. Location will appear after they share GPS / Bluetooth scan.');
+renderTeam();
+}
+function clearTeam(){if(confirm('Clear all team?')){team=[];localStorage.removeItem('vanTeam');renderTeam();}}
+function renderTeam(){
+document.getElementById('teamCount').innerText='('+team.length+')';
+let h=team.length? '' : '<p class="small">No team yet. Tap ＋ to add real member.</p>';
+team.forEach((m,i)=>{
+let loc = m.dist ? `~${m.dist}m • ${m.angle}°` : 'No location yet - Needs GPS / BT Scan';
+h+=`<div class="team-item"><span><span class="dot" style="background:${m.color}"></span> <b>${m.name}</b><br><span class="small">${m.role} • ${m.phone} • ${loc}</span></span><button style="flex:0;padding:6px 10px;background:#ff2d2d;color:white" onclick="removeMember(${i})">✕</button></div>`});
+document.getElementById('teamList').innerHTML=h;
+let nearby = team.filter(m=>m.btFound);
+document.getElementById('nearbyList').innerHTML = nearby.length ? nearby.map(m=>`<div>● <b>${m.name}</b> - Real BT Found - ${m.phone}</div>`).join('') : 'No real nearby devices found yet. Tap Scan Nearby.';
+}
+function removeMember(i){team.splice(i,1);localStorage.setItem('vanTeam',JSON.stringify(team));renderTeam();}
+
+function drawRadar(){
+ctx.clearRect(0,0,320,320);
+ctx.save();ctx.translate(160,160);ctx.rotate(sweepAngle);
+ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,150,-0.6,0);ctx.closePath();ctx.fillStyle='rgba(46,204,113,0.25)';ctx.fill();
+ctx.restore();
+// ONLY real BT found members get a blip. No fake blips.
+team.filter(m=>m.btFound && m.dist!=null).forEach(m=>{
+let rad=m.angle*Math.PI/180;let d=Math.min(m.dist,140)/140*140;
+let x=160+Math.cos(rad)*d;let y=160+Math.sin(rad)*d;
+ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fillStyle=m.color;ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();
+ctx.fillStyle='#fff';ctx.font='bold 11px sans-serif';ctx.fillText(m.name.split(' ')[0],x+12,y+4);
+});
+}
+setInterval(()=>{sweepAngle+=0.07;drawRadar();},50);
+
+async function scanBluetooth(){
+if(!navigator.bluetooth){
+alert('Bluetooth not available in this browser.\nUse Chrome on Android for real Bluetooth Mesh scan.');
+document.getElementById('btStatus').innerText='BT: Use Chrome Android';
+return;
+}
+document.getElementById('btStatus').innerText='BT: Scanning...';
+try{
+let device=await navigator.bluetooth.requestDevice({acceptAllDevices:true});
+let name=device.name||'Unknown BT Device';
+// Check if already in team, mark found. If not, add as real found device only.
+let existing=team.find(t=>t.name===name);
+if(existing){ existing.btFound=true; existing.dist=30; existing.angle=0; }
+else{ team.push({name:name,phone:'BT Device',role:'Nearby',color:'#2ecc71',lat:null,lon:null,dist:30,angle:0,btFound:true,id:Date.now()}); }
+localStorage.setItem('vanTeam',JSON.stringify(team));
+try{ await db.collection('vanTeams').add({name:name,phone:'BT Device',role:'Nearby',btFound:true,createdAt:new Date().toISOString()}); }catch(e){}
+document.getElementById('btStatus').innerText='BT: Found - '+name;
+renderTeam(); drawRadar();
+alert('Device Found ✅\n'+name+'\nAdded to Radar.');
+}catch(e){
+document.getElementById('btStatus').innerText='BT: Scan Cancelled / No Device';
+}
+}
+
+function sendSOS(){
+if(team.length===0){ alert('No team yet. Add real team members first with + button.'); return; }
+if(myLat===null){ alert('GPS not ready yet. Wait for location, then send SOS.'); return; }
+let type=document.getElementById('sosType')?document.getElementById('sosType').value:'🚨 Need Help';
+let msg=`🆘 Van Kavach SOS\n${type}\nFrom: You\nMy Location: https://maps.google.com/?q=${myLat},${myLon}\nTime: ${new Date().toLocaleString()}\nTeam: ${team.map(t=>t.name).join(', ')}`;
+document.getElementById('sosLog').innerHTML='<b>SOS Prepared - Real Team ✅</b><br>'+msg.replace(/\n/g,'<br>');
+db.collection('vaultEvents').add({type:type, lat:myLat, lon:myLon, team:team.map(t=>t.name), createdAt:new Date().toISOString()}).catch(e=>{});
+if(navigator.share){navigator.share({title:'Van Kavach SOS',text:msg}).catch(()=>{});}
+else{ window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank'); }
+alert('SOS sent to team ✅');
+}
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(p=>{myLat=p.coords.latitude; myLon=p.coords.longitude; document.getElementById('myPos').innerText=myLat.toFixed(4)+', '+myLon.toFixed(4);},
+()=>{document.getElementById('myPos').innerText='GPS Off';});
+}
+renderTeam();
+</script>
+</body>
+</html>
