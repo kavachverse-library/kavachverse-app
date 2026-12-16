@@ -70,9 +70,9 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 </div>
 
 <div class="top"><div class="logo">KavachVerse<span><br>V8.0 Ultimate</span></div><button class="plus" onclick="showSection('addAdminSec')">+</button></div>
-<div class="tabs"><button class="tab active" onclick="switchTab('adminLoginSec',this)">Admin Login</button><button class="tab" onclick="switchTab('memberSec',this)">Member</button><button class="tab" onclick="switchTab('appSec',this)">App</button></div>
-<p class="center small" id="authStatus">Not Logged In</p>
-
+<button class="tab active" onclick="switchTab('appSec', this)">App</button>
+<button class="tab" onclick="switchTab('adminLoginSec', this)">Admin Login</button>
+<button class="tab" onclick="switchTab('memberSec', this)">Member</button>
 <div class="card" id="adminLoginSec"><h2>Admin Login</h2><p></p><label>Admin Email</label><input id="aLoginId" type="email" placeholder="Email"><label>Password</label><input id="aPass" type="password" placeholder="Password"><button class="btn" onclick="loginStep1('admin')">Login / Send OTP</button><div id="aOtpBox" class="hidden" style="border:1px dashed #D4AF37;padding:12px;border-radius:10px;margin-top:12px;text-align:center"><p>Enter OTP</p><input id="aOtp" placeholder="OTP" maxlength="6" style="text-align:center;letter-spacing:5px"><button class="btn" onclick="verifyOtpReal('admin')">Verify OTP</button><input id="aRecovery" placeholder="Recovery code"><button class="btn out" onclick="verifyRecovery('admin')">Use Recovery Code</button></div><p id="aLoginRes" class="center"></p><button class="btn out" onclick="showSection('addAdminSec')">Create Admin Account</button></div>
 
 <div class="card hidden" id="addAdminSec"><h2>Add Admin</h2><p></p><label>Admin ID</label><input id="newAdminId" value="KVA8-2026-0001" readonly><label>Registration Date</label><input id="regDateAdmin" readonly><label>Role</label><input value="System Administrator" readonly><label>Status</label><input value="Active" readonly><label>Full Name *</label><input id="nName" placeholder="Full name"><label>Email *</label><input id="nEmail" type="email" placeholder="Email"><label>WhatsApp *</label><input id="nPhone" placeholder="+91"><label>City</label><input id="mCityAdmin" placeholder="City"><label>State</label><input id="nState" placeholder="State"><label>Country</label><input id="nCountry" placeholder="Country"><label>Admin Login ID *</label><input id="nLoginId" placeholder="Login ID"><label>Password *</label><input id="nPass" type="password"><label>Confirm Password *</label><input id="nPass2" type="password"><label>Gender *</label><div class="row"><button onclick="setGender(this,'Male','admin')">Male</button><button onclick="setGender(this,'Female','admin')">Female</button><button onclick="setGender(this,'Transgender','admin')">Transgender</button></div><label>Avatar</label><div class="avatar" id="adminAvatarPreview">👤</div><button class="btn out" onclick="openBuilder('admin')">Create Avatar</button><label><input type="checkbox" id="aDecl" style="width:auto"> Confirm details are correct.</label><label>Signature *</label><input id="nSign" placeholder="Full name as signature"><button class="btn" onclick="registerAdminReal()">Register Admin</button><button class="btn out" onclick="showSection('adminLoginSec')">Back to Login</button><p id="addAdminRes" class="center"></p></div>
@@ -95,7 +95,7 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 </div>
 
 <!-- KAVACH SPEEDOMETER - BIG GAUGE -->
-<div id="kvSpeedBox" style="text-align:center; padding:16px; background:#0f172a; border-radius:18px; color:#fff; display:none;">
+<div id="kvSpeedBox" style="text-align:center; padding:16px; background:#0f172a; border-radius:18px; color:#fff;">
   <div style="font-size:14px; letter-spacing:2px; opacity:.8;">KAVACH SPEEDOMETER</div>
   <div style="font-size:64px; font-weight:800; line-height:1; margin:10px 0;">
     <span id="kvSpeed">0</span><span style="font-size:22px;"> km/h</span>
@@ -113,17 +113,6 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 
 <script>
 // Show Speedometer ONLY in App tab
-function kvCheckTab(){
-  let appActive = document.querySelector('[data-tab="app"]')?.classList.contains('active')
-    || document.getElementById('appTab')?.style.display !== 'none';
-  // Fallback: check which tab button is yellow
-  let btns = document.querySelectorAll('button');
-  let appBtnActive = false;
-  btns.forEach(b=>{ if(b.textContent.trim()==='App' && b.style.background.includes('212') ) appBtnActive=true; });
-  document.getElementById('kvSpeedBox').style.display = (appActive || appBtnActive) ? 'block' : 'none';
-}
-setInterval(kvCheckTab, 500);
-  
 let topS=0, sum=0, n=0;
 function kvUpdateSpeed(kmh){
   kmh=Math.round(kmh); topS=Math.max(topS,kmh); sum+=kmh; n++;
