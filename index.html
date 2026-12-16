@@ -79,6 +79,45 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 <!-- SIGHTING OVERLAY -->
 <div class="sightOverlay" id="sightOverlay"><div class="sightLine"></div><div class="sightCross"></div><div style="text-align:center;z-index:10"><div style="font-size:36px;font-weight:bold" id="sightHeading">0°</div><div style="color:#D4AF37" id="sightDir">North</div><div style="font-size:12px;color:#aaa" id="sightLoc">--</div><p style="font-size:12px;color:#aaa">Align line with distant tree / landmark.<br>Read heading at same time.</p><button class="btn" style="width:200px" onclick="closeSighting()">Close Sighting</button></div></div>
 
+</div>
+</div>
+
+<!-- KAVACH SPEEDOMETER - BIG GAUGE -->
+<div style="text-align:center; padding:16px; background:#0f172a; border-radius:18px; color:#fff;">
+  <div style="font-size:14px; letter-spacing:2px; opacity:.8;">KAVACH SPEEDOMETER</div>
+  <div style="font-size:64px; font-weight:800; line-height:1; margin:10px 0;">
+    <span id="kvSpeed">0</span><span style="font-size:22px;"> km/h</span>
+  </div>
+  <div style="height:10px; background:#1e293b; border-radius:20px; overflow:hidden;">
+    <div id="kvSpeedBar" style="height:100%; width:0%; background:linear-gradient(90deg,#22c55e,#eab308,#ef4444); transition:width .3s;"></div>
+  </div>
+  <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:10px; opacity:.85;">
+    <span>Avg: <b id="kvAvg">0</b> km/h</span>
+    <span>Top: <b id="kvTop">0</b> km/h</span>
+    <span>Limit: <b>60</b> km/h</span>
+  </div>
+  <div id="kvAlert" style="margin-top:10px; font-weight:700; color:#22c55e;">● SAFE SPEED</div>
+</div>
+
+<script>
+let topS=0, sum=0, n=0;
+function kvUpdateSpeed(kmh){
+  kmh=Math.round(kmh); topS=Math.max(topS,kmh); sum+=kmh; n++;
+  document.getElementById('kvSpeed').textContent=kmh;
+  document.getElementById('kvTop').textContent=topS;
+  document.getElementById('kvAvg').textContent=n?Math.round(sum/n):0;
+  document.getElementById('kvSpeedBar').style.width=Math.min(100,kmh)+'%';
+  let a=document.getElementById('kvAlert');
+  if(kmh>60){a.textContent='⚠ OVERSPEED — SLOW DOWN'; a.style.color='#ef4444';}
+  else{a.textContent='● SAFE SPEED'; a.style.color='#22c55e';}
+}
+if(navigator.geolocation){
+  navigator.geolocation.watchPosition(p=>{
+    let s=p.coords.speed||0; kvUpdateSpeed(s*3.6);
+  },()=>{}, {enableHighAccuracy:true});
+}
+</script>
+
 <div class="card"><h2>2. Journal</h2><p>Auto date, time, location + note + photo + voice</p><label>Date & Time</label><input id="jDate" readonly><label>Location</label><input id="jLoc" placeholder="Get location" readonly><button class="btn out" onclick="getJournalLoc()">Get Location</button><label>Title *</label><input id="jTitle" placeholder="Title"><label>Note *</label><textarea id="jNote" rows="3" placeholder="Note"></textarea><label>Mood</label><div class="center"><span class="chip sel" onclick="setMood(this,'Safe')">Safe</span><span class="chip" onclick="setMood(this,'Scared')">Scared</span><span class="chip" onclick="setMood(this,'Help Needed')">Help Needed</span></div><label>Photo</label><input type="file" id="jPhoto" accept="image/*"><label>Voice Note</label><button class="btn out" onclick="toggleVoice()">Start / Stop Voice</button><p class="small" id="voiceStatus">Voice: Not recorded</p><button class="btn" onclick="saveJournalReal()">Save Journal</button><button class="btn out" onclick="loadJournalsReal()">Load Journals</button><div id="journalList"></div><p id="jRes" class="center"></p></div>
 
 <div class="card"><h2>3. Emergency Details</h2><p>ICE card</p><label>Full Name</label><input id="eName" placeholder="Full name"><label>Age</label><input id="eAge" type="number" placeholder="Age"><label>Blood Group *</label><select id="eBlood"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select><label>Allergies</label><input id="eAllergy" placeholder="Allergies"><label>Medicines</label><input id="eMed" placeholder="Medicines"><label>Medical Condition</label><input id="eCond" placeholder="Condition"><label>Contact 1 - Name</label><input id="eC1Name" placeholder="Name"><label>Contact 1 - Relation</label><input id="eC1Rel" placeholder="Relation"><label>Contact 1 - Phone *</label><input id="eC1Phone" placeholder="+91"><label>Contact 2 - Name</label><input id="eC2Name" placeholder="Name"><label>Contact 2 - Phone</label><input id="eC2Phone" placeholder="+91"><label>Doctor</label><input id="eDoc" placeholder="Doctor"><label>Hospital</label><input id="eHosp" placeholder="Hospital"><button class="btn" onclick="saveEmergencyReal()">Save Emergency</button><button class="btn out" onclick="loadEmergencyReal()">Load Emergency</button><button class="btn out" onclick="showICE()">Show ICE Card</button><div id="iceCard" class="hidden" style="background:#000;border:1px dashed #D4AF37;padding:12px;border-radius:10px;margin-top:10px"></div><p id="eRes" class="center"></p></div>
