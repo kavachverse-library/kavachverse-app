@@ -95,7 +95,7 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 </div>
 
 <!-- KAVACH SPEEDOMETER - BIG GAUGE -->
-<div style="text-align:center; padding:16px; background:#0f172a; border-radius:18px; color:#fff;">
+<div id="kvSpeedBox" style="text-align:center; padding:16px; background:#0f172a; border-radius:18px; color:#fff; display:none;">
   <div style="font-size:14px; letter-spacing:2px; opacity:.8;">KAVACH SPEEDOMETER</div>
   <div style="font-size:64px; font-weight:800; line-height:1; margin:10px 0;">
     <span id="kvSpeed">0</span><span style="font-size:22px;"> km/h</span>
@@ -112,6 +112,18 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 </div>
 
 <script>
+// Show Speedometer ONLY in App tab
+function kvCheckTab(){
+  let appActive = document.querySelector('[data-tab="app"]')?.classList.contains('active')
+    || document.getElementById('appTab')?.style.display !== 'none';
+  // Fallback: check which tab button is yellow
+  let btns = document.querySelectorAll('button');
+  let appBtnActive = false;
+  btns.forEach(b=>{ if(b.textContent.trim()==='App' && b.style.background.includes('212') ) appBtnActive=true; });
+  document.getElementById('kvSpeedBox').style.display = (appActive || appBtnActive) ? 'block' : 'none';
+}
+setInterval(kvCheckTab, 500);
+  
 let topS=0, sum=0, n=0;
 function kvUpdateSpeed(kmh){
   kmh=Math.round(kmh); topS=Math.max(topS,kmh); sum+=kmh; n++;
