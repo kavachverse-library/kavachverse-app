@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KavachVerse V8.0 - Republic Day Launch</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;text-align:center}
+.tricolor{height:4px;background:linear-gradient(to right,#FF9933 33%,#fff 33%,#fff 66%,#138808 66%)}
+.top{padding:14px 12px 0}.top h1{margin:4px 0;font-size:23px}.top small{color:#bbb}
+.count-pill{position:fixed;top:10px;right:10px;z-index:50;background:rgba(0,0,0,.85);border:1px solid #f5c518;color:#f5c518;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:900}
+/* BLEND - Black + Mandala - No hard edge */
+.stage{position:relative;width:320px;height:320px;margin:16px auto}
+.mandala-blend{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;mix-blend-mode:screen;opacity:.85;-webkit-mask-image:radial-gradient(circle, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 72%);mask-image:radial-gradient(circle, rgba(0,0,0,1) 55%, rgba(0,0,0,0) 72%);filter:brightness(1.1) saturate(1.2);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow-ring{position:absolute;inset:22px;border-radius:50%;box-shadow:0 0 40px rgba(212,175,55,.45), inset 0 0 40px rgba(0,0,0,.9);border:1px solid rgba(212,175,55,.5)}
+.center-shield{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:230px;object-fit:contain;z-index:5;background:transparent;border:0;
+-webkit-mask-image:radial-gradient(ellipse at center, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 78%);
+mask-image:radial-gradient(ellipse at center, rgba(0,0,0,1) 62%, rgba(0,0,0,0) 78%);
+filter:drop-shadow(0 0 10px rgba(212,175,55,.5));}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.dot{width:52px;height:52px;border-radius:50%;border:2px solid #333;overflow:hidden;cursor:pointer;opacity:.5;background:#111}
+.dot.active{border-color:#f5c518;opacity:1;transform:scale(1.1)}
+.dot img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;background:transparent}
+.dot{background:#000}
+.name{font-size:19px;font-weight:900;color:#f5c518;margin-top:10px}
+.tag{color:#ccc;font-size:13px;padding:0 20px}
+.btn{display:inline-block;margin:12px 6px 4px;padding:14px 22px;border-radius:14px;font-weight:800;text-decoration:none}
+.enter{background:#f5c518;color:#000}.logos{background:#111;color:#fff;border:1px solid #444}
+.footer{font-size:12px;color:#888;padding:10px;line-height:1.7;border-top:1px solid #222;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="countPill" class="count-pill">🇮🇳 41d : 00h : 00m : 00s</div>
+<div class="top"><small>Welcome To</small><h1>KavachVerse V8.0 Ultimate</h1><small>Har Yatra Surakshit, Har Kitab Saath</small></div>
+</div>
+
+<div class="stage">
+<img class="mandala-blend" src="assets/logos/mandala.png">
+<div class="glow-ring"></div>
+<img class="center-shield" id="mainLogo" src="assets/logos/kavachverse.png">
+</div>
+
+<div><span class="logo-text" id="logoText">KavachVerse</span></div>
+<div><span class="sub" id="logoTag">Har Yatra Surakshit, Har Kitab Saath</span></div>
+<br>
+<a class="btn enter" id="enterBtn" href="index.html">Enter App</a>
+<a class="btn logos" href="munazza-logos.html">🎨 Munazza's Logo Page</a>
+<div class="footer">Founder & Developer: © Satish Puthran<br>Logo Designed & Copyrighted By: © Munazza Khan<br>🇮🇳 Made In India 🇮🇳<br>Launch: 26 Jan — Republic Day</div>
+
+<script>
+const launch=new Date('2027-01-26T00:00:00');
+function tick(){
+let d=launch-new Date(); if(d<0) d=0;
+let days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+let el=document.getElementById('countPill');
+if(el) el.innerHTML=`🇮🇳 <b style="color:#fff">${days}d : ${String(h).padStart(2,'0')}h : ${String(m).padStart(2,'0')}m : ${String(s).padStart(2,'0')}s</b>`;
+}
+tick(); setInterval(tick,1000);
+
+// Pop logos - dots
+const items=[
+{name:"KavachVerse",tag:"Har Yatra Surakshit, Har Kitab Saath",img:"assets/logos/kavachverse.png"},
+{name:"Sense Shield",tag:"Your Body Can Speak, Even When You Cannot",img:"assets/logos/senseshield.png"},
+{name:"Van Kavach",tag:"Jungle Mein Bhi Kavach Saath",img:"assets/logos/vankavach.png"},
+];
+let idx=0;
+setInterval(()=>{
+idx=(idx+1)%3;
+document.getElementById('mainLogo').src=items[idx].img;
+document.getElementById('logoText').innerText=items[idx].name;
+document.getElementById('logoTag').innerText=items[idx].tag;
+document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+},3000);
+function pick(n,el){
+document.querySelectorAll('.dot').forEach(d=>d.classList.remove('active')); el.classList.add('active');
+document.getElementById('mainLogo').src=items[n].img;
+document.getElementById('logoText').innerText=items[n].name;
+document.getElementById('logoTag').innerText=items[n].tag;
+}
+</script>
+</body>
+</html>
