@@ -154,7 +154,13 @@ if(navigator.geolocation){
 const firebaseConfig={apiKey:"AIzaSyA3RTkFn39Qudz28cBy59_zDdMnc-YVCu8",authDomain:"kitabverse.firebaseapp.com",projectId:"kitabverse",storageBucket:"kitabverse.firebasestorage.app",messagingSenderId:"918701492498",appId:"1:918701492498:web:f2bdaea6a461a2b3dcbcb"};
 firebase.initializeApp(firebaseConfig); const auth=firebase.auth(); const db=firebase.firestore();
 document.getElementById('regDateAdmin').value=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); document.getElementById('regDateMember').value=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); document.getElementById('jDate').value=new Date().toLocaleString();
-function switchTab(id,btn){document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');showSection(id);}
+function switchTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  showSection(id);
+  let sp=document.getElementById('kvSpeedBox');
+  if(sp) sp.style.display = (id==='appSec' ? 'block' : 'none');
+}
 function showSection(id){['adminLoginSec','addAdminSec','memberSec','builderSec','adminDash','appSec'].forEach(s=>{let el=document.getElementById(s);if(el)el.classList.add('hidden');});document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
 function memberMode(mode,btn){document.querySelectorAll('#memberSec .row button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('memberSignup').classList.toggle('hidden',mode!=='signup');document.getElementById('memberLogin').classList.toggle('hidden',mode!=='login');}
 function toggleChip(el){el.classList.toggle('sel');}
