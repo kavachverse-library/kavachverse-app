@@ -49,6 +49,14 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 </style>
 </head>
 <body>
+
+<div style="height:4px;background:linear-gradient(to right,#FF9933 33%,#fff 33%,#fff 66%,#138808 66%)"></div>
+<div id="countPill" style="position:fixed;top:10px;right:10px;z-index:99;background:rgba(0,0,0,.9);border:1px solid #f5c518;color:#f5c518;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:900">🇮🇳 41d : 00h : 00m : 00s</div>
+<div style="text-align:center;padding:10px">
+<img src="assets/logos/kavachverse.png" style="width:90px;height:105px;object-fit:contain;border:2px solid #d4af37;border-radius:12px;background:#000">
+<br><a href="splash.html" style="color:#f5c518;font-size:12px">← Back to Splash</a> • <a href="munazza-logos.html" style="color:#f5c518;font-size:12px">🎨 Munazza's Logos</a> • <a href="van-kavach.html" style="color:#f5c518;font-size:12px">🌳 Van Kavach</a>
+</div>
+
 <div class="top"><div class="logo">KavachVerse<span><br>V8.0 Ultimate</span></div><button class="plus" onclick="showSection('addAdminSec')">+</button></div>
 <div class="tabs"><button class="tab active" onclick="switchTab('adminLoginSec',this)">Admin Login</button><button class="tab" onclick="switchTab('memberSec',this)">Member</button><button class="tab" onclick="switchTab('appSec',this)">App</button></div>
 <p class="center small" id="authStatus">Not Logged In</p>
@@ -220,5 +228,15 @@ async function saveAudioReal(){try{let u=auth.currentUser;if(!u)throw new Error(
 async function summary9pmReal(){try{let u=auth.currentUser;if(!u)throw new Error("Login first");let snap=await db.collection("vaultEvents").where("userId","==",u.uid).orderBy("createdAt","desc").limit(50).get();let j=0,s=0,a=0; snap.forEach(d=>{let t=d.data().type;if(t==="Journal")j++;if(t==="SOS Alarm")s++;if(t==="SOS Audio")a++;});let txt=`9 PM Summary — ${new Date().toLocaleDateString('en-GB')}\nJournals: ${j}, SOS: ${s}, Audios: ${a}, Total: ${snap.size}\nBattery: ${document.getElementById('battBig').textContent}\nLocation: ${curLat}, ${curLng} Accuracy: ${curAcc} m\nKavachVerse V8.0`;let box=document.getElementById('summaryBox');box.classList.remove('hidden');box.innerHTML=txt.replace(/\n/g,"<br>");document.getElementById('audioRes').textContent="Summary generated.";window._summaryTxt=txt;}catch(e){document.getElementById('audioRes').textContent=e.message;}}
 function sendSummaryWA(){if(window._summaryTxt)window.open("https://wa.me/?text="+encodeURIComponent(window._summaryTxt),"_blank");}
 </script>
+
+<script>
+const launch=new Date('2027-01-26T00:00:00');
+function tick(){let d=launch-new Date();if(d<0)d=0;let days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);let el=document.getElementById('countPill');if(el)el.innerHTML=`🇮🇳 <b style="color:#fff">${days}d : ${String(h).padStart(2,'0')}h : ${String(m).padStart(2,'0')}m : ${String(s).padStart(2,'0')}s</b>`;}
+tick();setInterval(tick,1000);
+</script>
+
+<div style="text-align:center;font-size:12px;color:#888;padding:14px;line-height:1.7;border-top:1px solid #222">
+Founder & Developer: © Satish Puthran<br>Logo Designed & Copyrighted By: © Munazza Khan<br>🇮🇳 Made In India 🇮🇳<br>Launch: 26 Jan — Republic Day
+</div>
 </body>
 </html>
