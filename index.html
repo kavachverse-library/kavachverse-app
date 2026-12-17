@@ -173,7 +173,7 @@ if(navigator.geolocation){
 <div class="card"><h2>9. SOS Audio + 9 PM Summary</h2><p>Record audio, daily summary</p><label>Audio Title</label><input id="audioTitle" placeholder="Title"><button class="btn" onclick="recordSOSReal()">Record SOS Audio</button><p class="small" id="audioStatus">Audio: Not recorded</p><button class="btn out" onclick="saveAudioReal()">Save Audio to Vault</button><div id="audioList"></div><hr style="border-color:#D4AF37"><label>9 PM Summary</label><button class="btn" onclick="summary9pmReal()">Generate Summary</button><button class="btn out" onclick="sendSummaryWA()">Send Summary on WhatsApp</button><div id="summaryBox" class="item hidden"></div><p id="audioRes" class="center"></p></div>
 </div>
   
-<div class="card"><h2>10. Earth Lite</h2><p>Satellite / Hybrid view — no 3D, low battery</p>
+<div class="card" id="earthCard"><h2>10. Earth Lite</h2>
 <div style="display:flex; gap:6px; flex-wrap:wrap;">
 <button class="btn" onclick="earthMode('street')">🗺️ Street</button>
 <button class="btn" onclick="earthMode('sat')">🛰️ Satellite</button>
@@ -198,6 +198,8 @@ function switchTab(id,btn){
   if(sp) sp.style.display = (id==='appSec' ? 'block' : 'none');
   let ex=document.getElementById('appExtra');
 if(ex) ex.style.display = (id==='appSec' ? 'block' : 'none');
+var ec=document.getElementById('earthCard'); if(ec) ec.style.display = id==='appSec'?'block':'none';
+var ef=document.getElementById('earthFrame'); if(ef && id!=='appSec') ef.src='about:blank';
 }
 function showSection(id){['adminLoginSec','addAdminSec','memberSec','builderSec','adminDash','appSec'].forEach(s=>{let el=document.getElementById(s);if(el)el.classList.add('hidden');});document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
 function memberMode(mode,btn){document.querySelectorAll('#memberSec .row button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('memberSignup').classList.toggle('hidden',mode!=='signup');document.getElementById('memberLogin').classList.toggle('hidden',mode!=='login');}
