@@ -87,8 +87,8 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
   <div class="kvBrand">
     <img src="assets/logos/kavachverse.png" alt="KavachVerse">
     <div>
-      <b>KAVACHVERSE</b>
-      <span>Unified Safety &amp; Command</span>
+      <b>KavachVerse V8.0 Ultimate</b>
+      <span>Har Yatra Surakshit, Har Kitab Saath</span>
     </div>
   </div>
   <div id="countPill"></div>
@@ -155,8 +155,7 @@ if(navigator.geolocation){
   },()=>{}, {enableHighAccuracy:true});
 }
 </script>
-  
-<div id="appExtra">
+<div id="appExtra" style="display:none">
 <div class="card"><h2>2. Journal</h2><p>Auto date, time, location + note + photo + voice</p><label>Date & Time</label><input id="jDate" readonly><label>Location</label><input id="jLoc" placeholder="Get location" readonly><button class="btn out" onclick="getJournalLoc()">Get Location</button><label>Title *</label><input id="jTitle" placeholder="Title"><label>Note *</label><textarea id="jNote" rows="3" placeholder="Note"></textarea><label>Mood</label><div class="center"><span class="chip sel" onclick="setMood(this,'Safe')">Safe</span><span class="chip" onclick="setMood(this,'Scared')">Scared</span><span class="chip" onclick="setMood(this,'Help Needed')">Help Needed</span></div><label>Photo</label><input type="file" id="jPhoto" accept="image/*"><label>Voice Note</label><button class="btn out" onclick="toggleVoice()">Start / Stop Voice</button><p class="small" id="voiceStatus">Voice: Not recorded</p><button class="btn" onclick="saveJournalReal()">Save Journal</button><button class="btn out" onclick="loadJournalsReal()">Load Journals</button><div id="journalList"></div><p id="jRes" class="center"></p></div>
 
 <div class="card"><h2>3. Emergency Details</h2><p>ICE card</p><label>Full Name</label><input id="eName" placeholder="Full name"><label>Age</label><input id="eAge" type="number" placeholder="Age"><label>Blood Group *</label><select id="eBlood"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select><label>Allergies</label><input id="eAllergy" placeholder="Allergies"><label>Medicines</label><input id="eMed" placeholder="Medicines"><label>Medical Condition</label><input id="eCond" placeholder="Condition"><label>Contact 1 - Name</label><input id="eC1Name" placeholder="Name"><label>Contact 1 - Relation</label><input id="eC1Rel" placeholder="Relation"><label>Contact 1 - Phone *</label><input id="eC1Phone" placeholder="+91"><label>Contact 2 - Name</label><input id="eC2Name" placeholder="Name"><label>Contact 2 - Phone</label><input id="eC2Phone" placeholder="+91"><label>Doctor</label><input id="eDoc" placeholder="Doctor"><label>Hospital</label><input id="eHosp" placeholder="Hospital"><button class="btn" onclick="saveEmergencyReal()">Save Emergency</button><button class="btn out" onclick="loadEmergencyReal()">Load Emergency</button><button class="btn out" onclick="showICE()">Show ICE Card</button><div id="iceCard" class="hidden" style="background:#000;border:1px dashed #D4AF37;padding:12px;border-radius:10px;margin-top:10px"></div><p id="eRes" class="center"></p></div>
@@ -323,8 +322,8 @@ tick();setInterval(tick,1000);
 </script>
 
 <footer class="kvFooter">
-  <b>KAVACHVERSE</b>
-  <span>Unified Safety &amp; Command</span>
+  <b>KavachVerse V8.0 Ultimate</b>
+  <span>Har Yatra Surakshit, Har Kitab Saath</span>
   <p>Founder &amp; Developer — Satish Puthran<br>
   Logo Designed &amp; Copyrighted By — Munazza Khan<br>
   Made In 🇮🇳 With ❤️ Across The World<br>
