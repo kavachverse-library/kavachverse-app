@@ -8,17 +8,37 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 <style>
-/* KAVACH - STATIC HEADER & FOOTER */
-header, .header, .topbar {
-  background: #0f172a !important;
-  animation: none !important;
-  background-image: none !important;
+.kvHeader{
+  position:sticky; top:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:10px 14px;
+  background:#0B1D3A; color:#fff;
+  border-bottom:2px solid #C9A227;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
 }
-footer, .footer {
-  background: #0f172a !important;
-  color: #ffffff !important;
-  animation: none !important;
-  background-image: none !important;
+.kvBrand{ display:flex; align-items:center; gap:10px; line-height:1.15; }
+.kvBrand img{ width:38px; height:38px; object-fit:contain; border-radius:8px; background:#fff; padding:2px; }
+.kvBrand b{ font-size:20px; letter-spacing:1px; display:block; }
+.kvBrand span{ font-size:11px; color:#C9A227; letter-spacing:.5px; text-transform:uppercase; }
+.kvTabs{ display:flex; gap:6px; }
+.kvTabs .tab{ border:1px solid rgba(255,255,255,.3); background:transparent; color:#fff; padding:8px 12px; border-radius:20px; font-size:13px; cursor:pointer; }
+.kvTabs .tab.active{ background:#C9A227; color:#0B1D3A; border-color:#C9A227; font-weight:700; }
+#countPill{ font-size:11px; background:rgba(255,255,255,.12); padding:4px 8px; border-radius:12px; white-space:nowrap; }
+@media(max-width:600px){
+  .kvHeader{ flex-wrap:wrap; padding:8px 10px; }
+  .kvBrand b{ font-size:17px; }
+  .kvTabs{ width:100%; }
+  .kvTabs .tab{ flex:1; padding:8px 4px; font-size:12px; }
+}
+  .kvFooter{
+  margin-top:24px; padding:16px 14px 18px; text-align:center;
+  background:#0B1D3A; color:#fff;
+  border-top:2px solid #C9A227;
+}
+.kvFooter b{ font-size:15px; letter-spacing:1px; }
+.kvFooter span{ color:#C9A227; font-size:12px; letter-spacing:.5px; text-transform:uppercase; display:block; margin-top:2px; }
+.kvFooter p{ font-size:12px; color:rgba(255,255,255,.7); margin:10px 0 0; line-height:1.6; }
+.kvFooter a{ color:#C9A227; text-decoration:none; }
 }
 *{box-sizing:border-box} body{margin:0;font-family:Arial;background:#000;color:#fff;padding:14px}
 .top{display:flex;justify-content:space-between;align-items:center} .logo{color:#D4AF37;font-weight:bold;font-size:22px;line-height:1} .logo span{color:#fff;font-size:11px;letter-spacing:1px}
@@ -63,17 +83,21 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 </head>
 <body>
 
-<div style="height:4px;background:linear-gradient(to right,#FF9933 33%,#fff 33%,#fff 66%,#138808 66%)"></div>
-<div id="countPill" style="position:fixed;top:10px;right:10px;z-index:99;background:rgba(0,0,0,.9);border:1px solid #f5c518;color:#f5c518;padding:7px 11px;border-radius:20px;font-size:12px;font-weight:900">🇮🇳 41d : 00h : 00m : 00s</div>
-<div style="text-align:center;padding:10px">
-<img src="assets/logos/kavachverse.png" style="width:90px;height:105px;object-fit:contain;border:2px solid #d4af37;border-radius:12px;background:#000">
-<br><a href="splash.html" style="color:#f5c518;font-size:12px">← Back to Splash</a> • <a href="munazza-logos.html" style="color:#f5c518;font-size:12px">🎨 Munazza's Logos</a> • <a href="van-kavach.html" style="color:#f5c518;font-size:12px">🌳 Van Kavach</a>
-</div>
-
-<div class="top"><div class="logo">KavachVerse<span><br>V8.0 Ultimate</span></div><button class="plus" onclick="showSection('addAdminSec')">+</button></div>
-<button class="tab active" onclick="switchTab('adminLoginSec',this)">Admin Login</button>
-<button class="tab" onclick="switchTab('memberSec',this)">Member Login</button>
-<button class="tab" onclick="switchTab('appSec',this)">App</button>
+<header class="kvHeader">
+  <div class="kvBrand">
+    <img src="assets/logos/kavachverse.png" alt="KavachVerse">
+    <div>
+      <b>KAVACHVERSE</b>
+      <span>Unified Safety &amp; Command</span>
+    </div>
+  </div>
+  <div id="countPill"></div>
+  <nav class="kvTabs">
+    <button class="tab active" onclick="switchTab('adminLoginSec',this)">Admin Login</button>
+    <button class="tab" onclick="switchTab('memberSec',this)">Member Login</button>
+    <button class="tab" onclick="switchTab('appSec',this)">App</button>
+  </nav>
+</header>
 <div class="card" id="adminLoginSec"><h2>Admin Login</h2><p></p><label>Admin Email</label><input id="aLoginId" type="email" placeholder="Email"><label>Password</label><input id="aPass" type="password" placeholder="Password"><button class="btn" onclick="loginStep1('admin')">Login / Send OTP</button><div id="aOtpBox" class="hidden" style="border:1px dashed #D4AF37;padding:12px;border-radius:10px;margin-top:12px;text-align:center"><p>Enter OTP</p><input id="aOtp" placeholder="OTP" maxlength="6" style="text-align:center;letter-spacing:5px"><button class="btn" onclick="verifyOtpReal('admin')">Verify OTP</button><input id="aRecovery" placeholder="Recovery code"><button class="btn out" onclick="verifyRecovery('admin')">Use Recovery Code</button></div><p id="aLoginRes" class="center"></p><button class="btn out" onclick="showSection('addAdminSec')">Create Admin Account</button></div>
 
 <div class="card hidden" id="addAdminSec"><h2>Add Admin</h2><p></p><label>Admin ID</label><input id="newAdminId" value="KVA8-2026-0001" readonly><label>Registration Date</label><input id="regDateAdmin" readonly><label>Role</label><input value="System Administrator" readonly><label>Status</label><input value="Active" readonly><label>Full Name *</label><input id="nName" placeholder="Full name"><label>Email *</label><input id="nEmail" type="email" placeholder="Email"><label>WhatsApp *</label><input id="nPhone" placeholder="+91"><label>City</label><input id="mCityAdmin" placeholder="City"><label>State</label><input id="nState" placeholder="State"><label>Country</label><input id="nCountry" placeholder="Country"><label>Admin Login ID *</label><input id="nLoginId" placeholder="Login ID"><label>Password *</label><input id="nPass" type="password"><label>Confirm Password *</label><input id="nPass2" type="password"><label>Gender *</label><div class="row"><button onclick="setGender(this,'Male','admin')">Male</button><button onclick="setGender(this,'Female','admin')">Female</button><button onclick="setGender(this,'Transgender','admin')">Transgender</button></div><label>Avatar</label><div class="avatar" id="adminAvatarPreview">👤</div><button class="btn out" onclick="openBuilder('admin')">Create Avatar</button><label><input type="checkbox" id="aDecl" style="width:auto"> Confirm details are correct.</label><label>Signature *</label><input id="nSign" placeholder="Full name as signature"><button class="btn" onclick="registerAdminReal()">Register Admin</button><button class="btn out" onclick="showSection('adminLoginSec')">Back to Login</button><p id="addAdminRes" class="center"></p></div>
@@ -298,8 +322,14 @@ function tick(){let d=launch-new Date();if(d<0)d=0;let days=Math.floor(d/8640000
 tick();setInterval(tick,1000);
 </script>
 
-<div style="text-align:center;font-size:12px;color:#888;padding:14px;line-height:1.7;border-top:1px solid #222">
-Founder & Developer: © Satish Puthran<br>Logo Designed & Copyrighted By: © Munazza Khan<br>Made In 🇮🇳 With ❤️ Across The 🌍<br>Launch: 26 Jan — Republic Day
-</div>
+<footer class="kvFooter">
+  <b>KAVACHVERSE</b>
+  <span>Unified Safety &amp; Command</span>
+  <p>Founder &amp; Developer — Satish Puthran<br>
+  Logo Designed &amp; Copyrighted By — Munazza Khan<br>
+  Made In 🇮🇳 With ❤️ Across The World<br>
+  © 2026 KavachVerse. All Rights Reserved.<br>
+  <a href="splash.html">Back to Splash</a> • <a href="munazza-logos.html">Logos</a></p>
+</footer>
 </body>
 </html>
