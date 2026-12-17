@@ -172,6 +172,17 @@ if(navigator.geolocation){
 
 <div class="card"><h2>9. SOS Audio + 9 PM Summary</h2><p>Record audio, daily summary</p><label>Audio Title</label><input id="audioTitle" placeholder="Title"><button class="btn" onclick="recordSOSReal()">Record SOS Audio</button><p class="small" id="audioStatus">Audio: Not recorded</p><button class="btn out" onclick="saveAudioReal()">Save Audio to Vault</button><div id="audioList"></div><hr style="border-color:#D4AF37"><label>9 PM Summary</label><button class="btn" onclick="summary9pmReal()">Generate Summary</button><button class="btn out" onclick="sendSummaryWA()">Send Summary on WhatsApp</button><div id="summaryBox" class="item hidden"></div><p id="audioRes" class="center"></p></div>
 </div>
+  
+<div class="card"><h2>10. Earth Lite</h2><p>Satellite / Hybrid view — no 3D, low battery</p>
+<div style="display:flex; gap:6px; flex-wrap:wrap;">
+<button class="btn" onclick="earthMode('street')">🗺️ Street</button>
+<button class="btn" onclick="earthMode('sat')">🛰️ Satellite</button>
+<button class="btn" onclick="earthMode('hybrid')">🌍 Hybrid</button>
+<button class="btn" onclick="openGoogleEarth()">↗️ Open in Google Earth</button>
+</div>
+<iframe id="earthFrame" style="width:100%; height:260px; border:0; border-radius:12px; margin-top:10px;" src="https://www.openstreetmap.org/export/embed.html?bbox=72.8,19.0,72.95,19.15&layer=mapnik"></iframe>
+<p id="earthTxt" class="center">Tap Start in Compass first to lock your location</p>
+</div>  
 
 </div>
 
@@ -313,8 +324,23 @@ function recordSOSReal(){audioRec="Recorded 1 min";document.getElementById('audi
 async function saveAudioReal(){try{let u=auth.currentUser;if(!u)throw new Error("Login first");await db.collection("vaultEvents").add({type:"SOS Audio",title:document.getElementById('audioTitle').value||"SOS Audio",audio:audioRec,lat:curLat,lng:curLng,userId:u.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});document.getElementById('audioRes').textContent="Audio saved to vault.";}catch(e){document.getElementById('audioRes').textContent=e.message;}}
 async function summary9pmReal(){try{let u=auth.currentUser;if(!u)throw new Error("Login first");let snap=await db.collection("vaultEvents").where("userId","==",u.uid).orderBy("createdAt","desc").limit(50).get();let j=0,s=0,a=0; snap.forEach(d=>{let t=d.data().type;if(t==="Journal")j++;if(t==="SOS Alarm")s++;if(t==="SOS Audio")a++;});let txt=`9 PM Summary — ${new Date().toLocaleDateString('en-GB')}\nJournals: ${j}, SOS: ${s}, Audios: ${a}, Total: ${snap.size}\nBattery: ${document.getElementById('battBig').textContent}\nLocation: ${curLat}, ${curLng} Accuracy: ${curAcc} m\nKavachVerse V8.0`;let box=document.getElementById('summaryBox');box.classList.remove('hidden');box.innerHTML=txt.replace(/\n/g,"<br>");document.getElementById('audioRes').textContent="Summary generated.";window._summaryTxt=txt;}catch(e){document.getElementById('audioRes').textContent=e.message;}}
 function sendSummaryWA(){if(window._summaryTxt)window.open("https://wa.me/?text="+encodeURIComponent(window._summaryTxt),"_blank");}
+  function earthMode(mode){
+  let lat=document.getElementById('cLat').textContent||'19.076';
+  let lng=document.getElementById('cLng').textContent||'72.8777';
+  let d=0.04, f=document.getElementById('earthFrame');
+  let box=(parseFloat(lng)-d)+','+(parseFloat(lat)-d)+','+(parseFloat(lng)+d)+','+(parseFloat(lat)+d);
+  if(mode==='street') f.src='https://www.openstreetmap.org/export/embed.html?bbox='+box+'&layer=mapnik';
+  if(mode==='sat') f.src='https://www.openstreetmap.org/export/embed.html?bbox='+box+'&layer=cyclemap';
+  if(mode==='hybrid') f.src='https://www.google.com/maps?q='+lat+','+lng+'&z=15&output=embed';
+  document.getElementById('earthTxt').textContent='Mode: '+mode+' | Lat: '+lat+' Lng: '+lng;
+}
+function openGoogleEarth(){
+  let lat=document.getElementById('cLat').textContent||'19.076';
+  let lng=document.getElementById('cLng').textContent||'72.8777';
+  window.open('https://earth.google.com/web/@'+lat+','+lng+',500a,35y,0h,0t,0r','_blank');
+}
 </script>
-
+  
 <script>
 const launch=new Date('2027-01-26T00:00:00');
 function tick(){let d=launch-new Date();if(d<0)d=0;let days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);let el=document.getElementById('countPill');if(el)el.innerHTML=`🇮🇳 <b style="color:#fff">${days}d : ${String(h).padStart(2,'0')}h : ${String(m).padStart(2,'0')}m : ${String(s).padStart(2,'0')}s</b>`;}
