@@ -166,7 +166,6 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 </div>
 <p style="font-size:12px;color:#666;margin-top:8px;">Husband can sit near, hold hand, think same intention. Phone on silent. Breathe together.</p>
 <div id="reikiShow" style="margin-top:8px;font-size:13px;line-height:1.7;"></div>
-</div>
 <div style="background:#F5F3FF;padding:10px;border-radius:10px;margin-top:10px;overflow-wrap:break-word;">
 <p style="font-size:13px;line-height:1.7;margin:0;">
 ✨ <b>Reiki Tradition — Mikao Usui:</b><br>
@@ -178,7 +177,64 @@ Distance Reiki Healing & Distance Telepathy works, even from far away.<br>
 🐾 Reiki & Telepathy works even on animals & birds. All living beings can receive calm, love & protection.
 </p>
 </div>
+</div>
+<script>
+ // --- Rescue Status Fix - Never Hang, Always Show Truth ---
+function updateRescueStatus(){
+  var el=document.getElementById('statusLine')||document.getElementById('rescueStatus')||document.getElementById('status');
+  // If no id found, find the element with "Checking network" text
+  if(!el){
+    var all=document.querySelectorAll('p,div,span');
+    for(var i=0;i<all.length;i++){ if(all[i].innerText && all[i].innerText.includes('Checking network')){ el=all[i]; break; } }
+  }
+  if(!el) return;
 
+  var net = navigator.onLine ? 'Online' : 'Offline';
+  var batTxt = 'Not available';
+  var gpsTxt = 'Waiting...';
+
+  // 1. Battery - with timeout
+  if(navigator.getBattery){
+    navigator.getBattery().then(function(b){
+      batTxt = Math.round(b.level*100)+'%'+(b.charging?' (Charging)':'');
+      renderStatus();
+    }).catch(function(){ batTxt='Not available'; renderStatus(); });
+  } else { renderStatus(); }
+
+  // 2. GPS - with 4 sec timeout, never hang
+  var gpsDone=false;
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      if(gpsDone) return; gpsDone=true;
+      gpsTxt='Ready ('+pos.coords.latitude.toFixed(4)+', '+pos.coords.longitude.toFixed(4)+')';
+      renderStatus();
+    }, function(err){
+      if(gpsDone) return; gpsDone=true;
+      if(err.code===1) gpsTxt='Permission Denied - Tap Allow Location in browser';
+      else if(err.code===2) gpsTxt='Not available - Turn on Location / GPS';
+      else gpsTxt='Timeout - Check GPS / Move near window';
+      renderStatus();
+    }, {timeout:4000, maximumAge:60000});
+    // Safety timeout
+    setTimeout(function(){
+      if(!gpsDone){ gpsDone=true; gpsTxt='Not available - Allow Location to enable'; renderStatus(); }
+    },4500);
+  } else { gpsTxt='Not supported on this device'; }
+
+  function renderStatus(){
+    el.innerText='Network: '+net+' | Battery: '+batTxt+' | GPS: '+gpsTxt;
+    // Also show last check time
+    el.innerText+=' | Checked: '+new Date().toLocaleTimeString();
+  }
+  // Show immediately, then update as results come
+  renderStatus();
+}
+// Run on load
+updateRescueStatus();
+// Re-run every 30 sec, and when network changes
+setInterval(updateRescueStatus,30000);
+window.addEventListener('online',updateRescueStatus);
+window.addEventListener('offline',updateRescueStatus);
 <script>
 // --- SECURE VAULT ---
 var KV_PIN = localStorage.getItem('kv_pin') || '';
