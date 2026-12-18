@@ -173,19 +173,6 @@ if(navigator.geolocation){
 <div class="card"><h2>SOS Audio + 9 PM Summary</h2><p>Record audio, daily summary</p><label>Audio Title</label><input id="audioTitle" placeholder="Title"><button class="btn" onclick="recordSOSReal()">Record SOS Audio</button><p class="small" id="audioStatus">Audio: Not recorded</p><button class="btn out" onclick="saveAudioReal()">Save Audio to Vault</button><div id="audioList"></div><hr style="border-color:#D4AF37"><label>9 PM Summary</label><button class="btn" onclick="summary9pmReal()">Generate Summary</button><button class="btn out" onclick="sendSummaryWA()">Send Summary on WhatsApp</button><div id="summaryBox" class="item hidden"></div><p id="audioRes" class="center"></p></div>
 </div>
   
-<div class="card" id="earthCard"><h2>Earth Lite</h2>
-<div style="display:flex; gap:6px; flex-wrap:wrap;">
-<button class="btn" onclick="earthMode('street')">🗺️ Street</button>
-<button class="btn" onclick="earthMode('sat')">🛰️ Satellite</button>
-<button class="btn" onclick="earthMode('hybrid')">🌍 Hybrid</button>
-<button class="btn" onclick="openGoogleEarth()">↗️ Open in Google Earth</button>
-</div>
-<iframe id="earthFrame" style="width:100%; height:260px; border:0; border-radius:12px; margin-top:10px;" src="about:blank"></iframe>
-<p id="earthTxt" class="center">Tap Start in Compass first to lock your location</p>
-</div>  
-
-</div>
-
 <script>
 const APPS_LINKED = false; // false = unlink all, true = link all once done
 const firebaseConfig={apiKey:"AIzaSyA3RTkFn39Qudz28cBy59_zDdMnc-YVCu8",authDomain:"kitabverse.firebaseapp.com",projectId:"kitabverse",storageBucket:"kitabverse.firebasestorage.app",messagingSenderId:"918701492498",appId:"1:918701492498:web:f2bdaea6a461a2b3dcbcb"};
@@ -199,8 +186,6 @@ function switchTab(id,btn){
   if(sp) sp.style.display = (id==='appSec' ? 'block' : 'none');
   let ex=document.getElementById('appExtra');
 if(ex) ex.style.display = (id==='appSec' ? 'block' : 'none');
-var ec=document.getElementById('earthCard'); if(ec) ec.style.display = id==='appSec'?'block':'none';
-var ef=document.getElementById('earthFrame'); if(ef && id!=='appSec') ef.src='about:blank';
 }
 function showSection(id){['adminLoginSec','addAdminSec','memberSec','builderSec','adminDash','appSec'].forEach(s=>{let el=document.getElementById(s);if(el)el.classList.add('hidden');});document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
 function memberMode(mode,btn){document.querySelectorAll('#memberSec .row button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('memberSignup').classList.toggle('hidden',mode!=='signup');document.getElementById('memberLogin').classList.toggle('hidden',mode!=='login');}
@@ -338,12 +323,7 @@ function sendSummaryWA(){if(window._summaryTxt)window.open("https://wa.me/?text=
   if(mode==='hybrid') f.src='https://www.google.com/maps?q='+lat+','+lng+'&z=15&output=embed';
   document.getElementById('earthTxt').textContent='Mode: '+mode+' | Lat: '+lat+' Lng: '+lng;
 }
-  function openGoogleEarth(){
-  if(!APPS_LINKED){ alert('Apps unlinked — linking once all done'); return; }
-  let lat=document.getElementById('cLat').textContent||'19.076';
-  let lng=document.getElementById('cLng').textContent||'72.8777';
-  window.open('https://earth.google.com/web/@'+lat+','+lng+',500a,35y,0h,0t,0r','_blank');
-}
+
 </script>
   
 <script>
