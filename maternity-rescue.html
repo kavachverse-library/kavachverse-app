@@ -150,6 +150,33 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 <button class="btn red" onclick="cruiseSOS()">🚨 CRUISE SOS — SHOW TO CREW / MEDICAL</button>
 <div id="cruiseSOSBox" style="display:none;margin-top:8px;padding:12px;background:#FEE2E2;border-radius:10px;font-size:13px;line-height:1.7;"></div>
 </div>
+<div class="card" id="reikiCard" style="border:2px solid #a78bfa;">
+<h2>✨ Telepathy / Reiki Shield — Calm Space</h2>
+<p style="font-size:13px;">Not medical. Only calm, breath, intention. For mother + baby peace. Works offline.</p>
+<label>Set Intention:</label>
+<input id="reikiIntent" placeholder="e.g. Safe, calm, protected — mother & baby">
+<label>From (Sender):</label><input id="reikiFrom" placeholder="e.g. Husband">
+<label>To (Receiver):</label><input id="reikiTo" placeholder="e.g. Wife + Baby">
+<button class="btn dark" style="background:#7c3aed;" onclick="saveReiki()">💾 SAVE INTENTION (Locked)</button>
+<button class="btn dark" style="background:#7c3aed;margin-top:6px;" onclick="startReiki()">🕊️ START 1-MIN CALM SHIELD</button>
+<div id="reikiBox" style="display:none;text-align:center;margin-top:12px;">
+<div id="reikiBreath" style="font-size:42px;">🌸</div>
+<div id="reikiText" style="font-size:15px;margin-top:6px;line-height:1.6;"></div>
+<div id="reikiTimer" style="font-size:12px;color:#666;margin-top:4px;"></div>
+</div>
+<p style="font-size:12px;color:#666;margin-top:8px;">Husband can sit near, hold hand, think same intention. Phone on silent. Breathe together.</p>
+<div id="reikiShow" style="margin-top:8px;font-size:13px;line-height:1.7;"></div>
+</div>
+<p style="font-size:13px;line-height:1.7;background:#F5F3FF;padding:10px;border-radius:10px;">
+✨ <b>Reiki Tradition — Mikao Usui:</b><br>
+If Reiki is done with pure intention for the complete 9 months, nothing will happen to anyone — mother & child will be safe.<br>
+Distance Reiki Healing & Distance Telepathy works, even from far away.<br>
+<span style="font-size:12px;color:#555;">This shield is intention + calm + breath. Doctor + hospital care stays as medical safety. Rest is up to God.</span>
+</p>
+<p style="font-size:12px;line-height:1.6;color:#4c1d95;">
+🐾 Reiki & Telepathy works even on animals & birds.<br>
+All living beings can receive calm, love & protection.
+</p>
 
 <script>
 // --- SECURE VAULT ---
@@ -305,6 +332,32 @@ function cruiseSOS(){
 }
 // call on load
 var _oldShow4=showCard; showCard=function(d){_oldShow4(d); showCruise(); showCruiseCare();};
+// --- Telepathy / Reiki Shield ---
+function saveReiki(){
+ var d={intent:document.getElementById('reikiIntent').value, from:document.getElementById('reikiFrom').value, to:document.getElementById('reikiTo').value};
+ localStorage.setItem('kv_reiki',lockScramble(JSON.stringify(d),KV_PIN)); showReiki();
+}
+function showReiki(){
+ try{var d=JSON.parse(unScramble(localStorage.getItem('kv_reiki')||'',KV_PIN));
+ document.getElementById('reikiShow').innerHTML='<b>Intention:</b> '+d.intent+'<br><b>From:</b> '+d.from+' → <b>To:</b> '+d.to;
+ }catch(e){}
+}
+function startReiki(){
+ var intent=document.getElementById('reikiIntent').value||'Safe, calm, protected — mother & baby';
+ var from=document.getElementById('reikiFrom').value||'Husband';
+ var to=document.getElementById('reikiTo').value||'Wife + Baby';
+ document.getElementById('reikiBox').style.display='block';
+ var steps=['Breathe In... calm in','Hold... peace','Breathe Out... fear out','Hold... love stays'];
+ var n=0, t=60;
+ var iv=setInterval(()=>{
+  document.getElementById('reikiBreath').innerText=n%2==0?'🌸':'🌿';
+  document.getElementById('reikiText').innerHTML='<b>'+steps[n%4]+'</b><br>'+intent+'<br><span style="font-size:12px;">'+from+' → '+to+'</span>';
+  document.getElementById('reikiTimer').innerText='Shield active — '+t+'s left';
+  n++; t--; if(t<0){clearInterval(iv); document.getElementById('reikiText').innerHTML='<b>Shield complete.</b><br>'+intent+'<br>Rest now. You are not alone.';}
+ },1000);
+}
+// call on load
+var _oldShow5=showCard; showCard=function(d){_oldShow5(d); showReiki();};
  function importBackup(){
  var f=document.getElementById('importFile').files[0];
  if(!f){alert('First pick kv-safe.txt from Safe Folder');return;}
