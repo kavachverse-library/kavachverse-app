@@ -113,6 +113,26 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 <div id="bagList" style="font-size:13px;line-height:2;"></div>
 <button class="btn grey" onclick="resetBag()">Reset Bag</button>
 </div>
+<div class="card" id="flightCard">
+<h2>✈️ Flight Shield — Sky Shield</h2>
+<p style="font-size:13px;">Fill before flight. Works in Flight Mode. Show to cabin crew if needed.</p>
+<label>Flight No:</label><input id="flNo" placeholder="e.g. AI-202">
+<label>From → To:</label><input id="flRoute" placeholder="e.g. BOM → DEL">
+<label>Date + Time:</label><input id="flTime" placeholder="e.g. 20 Dec, 9:30 AM">
+<label>Seat:</label><input id="flSeat" placeholder="e.g. 12A Window">
+<label>Doctor Clearance:</label>
+<select id="flClear" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;">
+<option>Doctor said OK to fly</option><option>Doctor said NO — Do NOT fly</option><option>Not asked yet</option>
+</select>
+<button class="btn gold" onclick="saveFlight()">💾 SAVE FLIGHT (Locked)</button>
+<div id="flShow" style="margin-top:8px;font-size:13px;line-height:1.7;"></div>
+
+<h3 style="margin-top:14px;">🛫 In-Flight Care — Tap when done</h3>
+<div id="flightCare" style="font-size:13px;line-height:2.2;"></div>
+<p style="font-size:12px;color:#666;">Walk every 45 min if crew allows. Water sip every 30 min. Do not lift heavy bag.</p>
+<button class="btn red" onclick="flightSOS()">🚨 FLIGHT SOS — SHOW TO CREW</button>
+<div id="flightSOSBox" style="display:none;margin-top:8px;padding:12px;background:#FEE2E2;border-radius:10px;font-size:13px;line-height:1.7;"></div>
+</div>
 
 <script>
 // --- SECURE VAULT ---
@@ -139,7 +159,8 @@ window.onload=function(){
  if(!askPIN()) return;
  var s=localStorage.getItem('kv_maternity_enc');
  if(s){var d=JSON.parse(unScramble(s,KV_PIN));for(var k in d){var el=document.getElementById('f_'+k);if(el)el.value=d[k];}showCard(d);}
- // ... keep rest of your net/battery code same
+ var netEl=document.getElementById('netStatus'); if(netEl) netEl.innerHTML=navigator.onLine?'🟢 Online':'🔴 Offline — Card works offline';
+if(navigator.getBattery) navigator.getBattery().then(b=>{var be=document.getElementById('batStatus'); if(be) be.innerText='🔋 '+Math.round(b.level*100)+'%';});
 };
 var sosTimer=null, sosLeft=10;
 function startSOS(){
@@ -219,6 +240,30 @@ function showBag(){
 function toggleBag(i){var d=JSON.parse(localStorage.getItem('kv_bag')||'[]'); d=d.includes(i)?d.filter(x=>x!==i):[...d,i]; localStorage.setItem('kv_bag',JSON.stringify(d)); showBag();}
 function resetBag(){localStorage.removeItem('kv_bag'); showBag();}
 var _oldShow2 = showCard;showCard = function(d){ _oldShow2(d); showBirth(); showBag(); };
+// --- Flight Shield ---
+function saveFlight(){
+ var d={no:document.getElementById('flNo').value, route:document.getElementById('flRoute').value, time:document.getElementById('flTime').value, seat:document.getElementById('flSeat').value, clear:document.getElementById('flClear').value};
+ localStorage.setItem('kv_flight',lockScramble(JSON.stringify(d),KV_PIN)); showFlight();
+}
+function showFlight(){
+ try{var d=JSON.parse(unScramble(localStorage.getItem('kv_flight')||'',KV_PIN));
+ document.getElementById('flShow').innerHTML='<b>Flight:</b> '+d.no+'<br><b>Route:</b> '+d.route+'<br><b>When:</b> '+d.time+'<br><b>Seat:</b> '+d.seat+'<br><b>Clearance:</b> '+d.clear;
+ }catch(e){}
+}
+var CARE=['Water — Sip taken','Walked aisle — 2 min','Seat belt on — Turbulence','Snack eaten','Washroom visit','Feeling OK'];
+function showCare(){
+ var done=JSON.parse(localStorage.getItem('kv_flightcare')||'[]');
+ document.getElementById('flightCare').innerHTML=CARE.map((c,i)=>'<label><input type="checkbox" onchange="toggleCare('+i+')" '+(done.includes(i)?'checked':'')+'> '+c+'</label><br>').join('');
+}
+function toggleCare(i){var d=JSON.parse(localStorage.getItem('kv_flightcare')||'[]'); d=d.includes(i)?d.filter(x=>x!==i):[...d,i]; localStorage.setItem('kv_flightcare',JSON.stringify(d)); showCare();}
+function flightSOS(){
+ var m={}; try{m=JSON.parse(unScramble(localStorage.getItem('kv_maternity_enc')||'',KV_PIN));}catch(e){}
+ var f={}; try{f=JSON.parse(unScramble(localStorage.getItem('kv_flight')||'',KV_PIN));}catch(e){}
+ var b=document.getElementById('flightSOSBox'); b.style.display='block';
+ b.innerHTML='✈️ <b>PREGNANT PASSENGER — NEED HELP</b><br><b>Name:</b> '+(m.name||'')+'<br><b>Weeks:</b> '+(m.weeks||'')+'<br><b>Blood:</b> '+(m.blood||'')+'<br><b>Allergy:</b> '+(m.allergy||'')+'<br><b>Flight:</b> '+(f.no||'')+' '+(f.route||'')+' Seat: '+(f.seat||'')+'<br><b>Doctor:</b> '+(m.doc||'')+'<br>Please inform captain + medical help on landing.';
+}
+// call on load
+var _oldShow3=showCard; showCard=function(d){_oldShow3(d); showFlight(); showCare();};
  function importBackup(){
  var f=document.getElementById('importFile').files[0];
  if(!f){alert('First pick kv-safe.txt from Safe Folder');return;}
