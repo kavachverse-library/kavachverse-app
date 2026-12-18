@@ -312,16 +312,6 @@ function recordSOSReal(){audioRec="Recorded 1 min";document.getElementById('audi
 async function saveAudioReal(){try{let u=auth.currentUser;if(!u)throw new Error("Login first");await db.collection("vaultEvents").add({type:"SOS Audio",title:document.getElementById('audioTitle').value||"SOS Audio",audio:audioRec,lat:curLat,lng:curLng,userId:u.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});document.getElementById('audioRes').textContent="Audio saved to vault.";}catch(e){document.getElementById('audioRes').textContent=e.message;}}
 async function summary9pmReal(){try{let u=auth.currentUser;if(!u)throw new Error("Login first");let snap=await db.collection("vaultEvents").where("userId","==",u.uid).orderBy("createdAt","desc").limit(50).get();let j=0,s=0,a=0; snap.forEach(d=>{let t=d.data().type;if(t==="Journal")j++;if(t==="SOS Alarm")s++;if(t==="SOS Audio")a++;});let txt=`9 PM Summary — ${new Date().toLocaleDateString('en-GB')}\nJournals: ${j}, SOS: ${s}, Audios: ${a}, Total: ${snap.size}\nBattery: ${document.getElementById('battBig').textContent}\nLocation: ${curLat}, ${curLng} Accuracy: ${curAcc} m\nKavachVerse V8.0`;let box=document.getElementById('summaryBox');box.classList.remove('hidden');box.innerHTML=txt.replace(/\n/g,"<br>");document.getElementById('audioRes').textContent="Summary generated.";window._summaryTxt=txt;}catch(e){document.getElementById('audioRes').textContent=e.message;}}
 function sendSummaryWA(){if(window._summaryTxt)window.open("https://wa.me/?text="+encodeURIComponent(window._summaryTxt),"_blank");}
-  function earthMode(mode){
-  if(!APPS_LINKED){ alert('Apps unlinked — linking once all done'); return; }
-  let lat=document.getElementById('cLat').textContent||'19.076';
-  let lng=document.getElementById('cLng').textContent||'72.8777';
-  let d=0.04, f=document.getElementById('earthFrame');
-  let box=(parseFloat(lng)-d)+','+(parseFloat(lat)-d)+','+(parseFloat(lng)+d)+','+(parseFloat(lat)+d);
-  if(mode==='street') f.src='https://www.openstreetmap.org/export/embed.html?bbox='+box+'&layer=mapnik';
-  if(mode==='sat') f.src='https://www.openstreetmap.org/export/embed.html?bbox='+box+'&layer=cyclemap';
-  if(mode==='hybrid') f.src='https://www.google.com/maps?q='+lat+','+lng+'&z=15&output=embed';
-  document.getElementById('earthTxt').textContent='Mode: '+mode+' | Lat: '+lat+' Lng: '+lng;
 }
 
 </script>
