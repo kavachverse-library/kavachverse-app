@@ -133,6 +133,23 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 <button class="btn red" onclick="flightSOS()">🚨 FLIGHT SOS — SHOW TO CREW</button>
 <div id="flightSOSBox" style="display:none;margin-top:8px;padding:12px;background:#FEE2E2;border-radius:10px;font-size:13px;line-height:1.7;"></div>
 </div>
+<div class="card" id="cruiseCard">
+<h2>🛳️ Cruise Shield — Deck Shield</h2>
+<p style="font-size:13px;">Ships have weak net. This works fully offline. Show to ship medical team if needed.</p>
+<label>Ship / Cruise Name:</label><input id="crShip" placeholder="e.g. Cordelia Cruises">
+<label>Cabin No:</label><input id="crCabin" placeholder="e.g. Deck 7, Cabin 712">
+<label>Route / Ports:</label><input id="crRoute" placeholder="e.g. Mumbai → Goa → Mumbai">
+<label>Sailing Dates:</label><input id="crDates" placeholder="e.g. 22 Dec - 25 Dec">
+<label>Ship Medical / Emergency No:</label><input id="crMed" placeholder="e.g. Dial 911 on ship / Reception">
+<button class="btn gold" onclick="saveCruise()">💾 SAVE CRUISE (Locked)</button>
+<div id="crShow" style="margin-top:8px;font-size:13px;line-height:1.7;"></div>
+
+<h3 style="margin-top:14px;">🌊 On-Board Care — Tap when done</h3>
+<div id="cruiseCare" style="font-size:13px;line-height:2.2;"></div>
+<p style="font-size:12px;color:#666;">Stay on lower deck if dizzy. Avoid railing alone. Sip water. Rest if waves strong.</p>
+<button class="btn red" onclick="cruiseSOS()">🚨 CRUISE SOS — SHOW TO CREW / MEDICAL</button>
+<div id="cruiseSOSBox" style="display:none;margin-top:8px;padding:12px;background:#FEE2E2;border-radius:10px;font-size:13px;line-height:1.7;"></div>
+</div>
 
 <script>
 // --- SECURE VAULT ---
@@ -264,6 +281,30 @@ function flightSOS(){
 }
 // call on load
 var _oldShow3=showCard; showCard=function(d){_oldShow3(d); showFlight(); showCare();};
+// --- Cruise Shield ---
+function saveCruise(){
+ var d={ship:document.getElementById('crShip').value, cabin:document.getElementById('crCabin').value, route:document.getElementById('crRoute').value, dates:document.getElementById('crDates').value, med:document.getElementById('crMed').value};
+ localStorage.setItem('kv_cruise',lockScramble(JSON.stringify(d),KV_PIN)); showCruise();
+}
+function showCruise(){
+ try{var d=JSON.parse(unScramble(localStorage.getItem('kv_cruise')||'',KV_PIN));
+ document.getElementById('crShow').innerHTML='<b>Ship:</b> '+d.ship+'<br><b>Cabin:</b> '+d.cabin+'<br><b>Route:</b> '+d.route+'<br><b>Dates:</b> '+d.dates+'<br><b>Medical:</b> '+d.med;
+ }catch(e){}
+}
+var CRCARE=['Water — Sip taken','Rested — 30 min','Light meal eaten','Sea-sickness — Feeling OK','Walked deck with husband','Feeling OK'];
+function showCruiseCare(){
+ var done=JSON.parse(localStorage.getItem('kv_cruisecare')||'[]');
+ document.getElementById('cruiseCare').innerHTML=CRCARE.map((c,i)=>'<label><input type="checkbox" onchange="toggleCruiseCare('+i+')" '+(done.includes(i)?'checked':'')+'> '+c+'</label><br>').join('');
+}
+function toggleCruiseCare(i){var d=JSON.parse(localStorage.getItem('kv_cruisecare')||'[]'); d=d.includes(i)?d.filter(x=>x!==i):[...d,i]; localStorage.setItem('kv_cruisecare',JSON.stringify(d)); showCruiseCare();}
+function cruiseSOS(){
+ var m={}; try{m=JSON.parse(unScramble(localStorage.getItem('kv_maternity_enc')||'',KV_PIN));}catch(e){}
+ var c={}; try{c=JSON.parse(unScramble(localStorage.getItem('kv_cruise')||'',KV_PIN));}catch(e){}
+ var b=document.getElementById('cruiseSOSBox'); b.style.display='block';
+ b.innerHTML='🛳️ <b>PREGNANT PASSENGER — NEED SHIP MEDICAL</b><br><b>Name:</b> '+(m.name||'')+'<br><b>Weeks:</b> '+(m.weeks||'')+'<br><b>Blood:</b> '+(m.blood||'')+'<br><b>Allergy:</b> '+(m.allergy||'')+'<br><b>Ship:</b> '+(c.ship||'')+' Cabin: '+(c.cabin||'')+'<br><b>Route:</b> '+(c.route||'')+'<br><b>Doctor:</b> '+(m.doc||'')+'<br>Please take to ship medical bay + inform captain.';
+}
+// call on load
+var _oldShow4=showCard; showCard=function(d){_oldShow4(d); showCruise(); showCruiseCare();};
  function importBackup(){
  var f=document.getElementById('importFile').files[0];
  if(!f){alert('First pick kv-safe.txt from Safe Folder');return;}
