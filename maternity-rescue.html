@@ -78,6 +78,26 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 <button class="btn red" onclick="checkRed()">CHECK NOW</button>
 <div id="rfResult" style="display:none;padding:12px;border-radius:10px;margin-top:8px;font-size:14px;line-height:1.6;"></div>
 </div>
+<div class="card" id="logCard">
+<h2>📝 Contraction + Movement + Symptom Log</h2>
+<p style="font-size:13px;">Tap, don't type. Every entry gets time automatically. Saved locked + encrypted.</p>
+<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<button class="btn red" style="flex:1;" onclick="addLog('Contraction')">🤰 Contraction</button>
+<button class="btn gold" style="flex:1;" onclick="addLog('Baby Moved')">👶 Baby Moved</button>
+<button class="btn dark" style="flex:1;" onclick="addLog('Pain / Cramp')">⚡ Pain / Cramp</button>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<button class="btn grey" style="flex:1;" onclick="addLog('Water Break')">💧 Water Break</button>
+<button class="btn grey" style="flex:1;" onclick="addLog('Bleeding')">🩸 Bleeding</button>
+<button class="btn grey" style="flex:1;" onclick="addLog('Dizziness')">😵 Dizziness</button>
+</div>
+<input id="logNote" placeholder="Optional note — e.g. 30 sec, strong, after walk" style="margin-top:8px;">
+<button class="btn dark" onclick="addLog('Note: '+document.getElementById('logNote').value)">➕ Add Note</button>
+<div id="logList" style="margin-top:10px;font-size:13px;line-height:1.7;"></div>
+<p style="font-size:12px;color:#666;">Last 10 entries shown. Full log stays in phone. Show this list to doctor.</p>
+<button class="btn grey" onclick="exportLog()">📄 EXPORT LOG AS TEXT (Encrypted)</button>
+<button class="btn grey" onclick="clearLog()">🗑️ Clear Log (Asks PIN)</button>
+</div>
 
 <script>
 // --- SECURE VAULT ---
@@ -138,6 +158,26 @@ function checkRed(){
  if(c.length==0){r.style.background='#DCFCE7';r.innerHTML='✅ No red-flag ticked.<br>Keep monitoring. If anything changes, check again or call doctor.';return;}
  r.style.background='#FEE2E2'; r.innerHTML='🚨 <b>SEEK CARE NOW</b> — Call Doctor / 112 immediately.<br>Do not wait. Show Rescue Card to doctor.<br>Ticked: '+c.length+' red-flag(s).<br><span style="font-size:12px;">Tracking aid only, not diagnosis.</span>';
 }
+function getLogs(){try{return JSON.parse(unScramble(localStorage.getItem('kv_logs')||'',KV_PIN))||[];}catch(e){return [];}}
+function saveLogs(l){localStorage.setItem('kv_logs',lockScramble(JSON.stringify(l),KV_PIN));showLogs();}
+function addLog(t){
+ if(!t||t.startsWith('Note: ')&&!document.getElementById('logNote').value) return;
+ var l=getLogs(); l.unshift({t:t, time:new Date().toLocaleString('en-IN')});
+ l=l.slice(0,100); saveLogs(l); document.getElementById('logNote').value='';
+}
+function showLogs(){
+ var l=getLogs(); var el=document.getElementById('logList');
+ if(!l.length){el.innerHTML='<i>No entries yet. Tap a button when it happens.</i>';return;}
+ el.innerHTML=l.slice(0,10).map(x=>'<div>• <b>'+x.t+'</b> — '+x.time+'</div>').join('');
+}
+function exportLog(){
+ var l=getLogs(); if(!l.length){alert('No log to export');return;}
+ var txt='KAVACHVERSE MATERNITY LOG\n'+l.map(x=>x.time+' — '+x.t).join('\n');
+ var a=document.createElement('a'); a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(txt); a.download='kv-log.txt'; a.click();
+}
+function clearLog(){ var p=prompt('Enter PIN to clear log:'); if(p!==KV_PIN){alert('Wrong PIN — Log protected.');return;} localStorage.removeItem('kv_logs'); showLogs(); }
+// call showLogs on load
+var _oldShow=showCard; showCard=function(d){_oldShow(d); showLogs();};
 function exportBackup(){
  var enc = localStorage.getItem('kv_maternity_enc');
  if(!enc){alert('Save card first, then export.');return;}
