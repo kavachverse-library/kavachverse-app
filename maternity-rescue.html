@@ -110,9 +110,16 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 <div id="bpShow" style="margin-top:8px;font-size:13px;line-height:1.7;"></div>
 
 <h3 style="margin-top:14px;">🎒 Hospital Bag — Tap to tick</h3>
-<div id="bagList" style="font-size:13px;line-height:2;"></div>
-<button class="btn grey" onclick="resetBag()">Reset Bag</button>
+<div id="bagList" style="font-size:13px;line-height:2;">
+<label><input type="checkbox"> ID + Insurance + Reports</label><br>
+<label><input type="checkbox"> Doctor number + Hospital address</label><br>
+<label><input type="checkbox"> 2 Nightdress + Slippers + Towel</label><br>
+<label><input type="checkbox"> Baby clothes + Blanket + Diapers</label><br>
+<label><input type="checkbox"> Water + Snacks + Charger</label><br>
+<label><input type="checkbox"> Medicines + Prenatal file</label><br>
 </div>
+<button class="btn grey" onclick="resetBag()">RESET BAG</button>
+
 <div class="card" id="flightCard">
 <h2>✈️ Flight Shield — Sky Shield</h2>
 <p style="font-size:13px;">Fill before flight. Works in Flight Mode. Show to cabin crew if needed.</p>
@@ -128,11 +135,16 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 <div id="flShow" style="margin-top:8px;font-size:13px;line-height:1.7;"></div>
 
 <h3 style="margin-top:14px;">🛫 In-Flight Care — Tap when done</h3>
-<div id="flightCare" style="font-size:13px;line-height:2.2;"></div>
-<p style="font-size:12px;color:#666;">Walk every 45 min if crew allows. Water sip every 30 min. Do not lift heavy bag.</p>
+<div id="flightCare" style="font-size:13px;line-height:2.2;">
+<label><input type="checkbox"> Walked every 45 min</label><br>
+<label><input type="checkbox"> Water sip every 30 min</label><br>
+<label><input type="checkbox"> Seat belt below belly</label><br>
+<label><input type="checkbox"> No heavy bag lift</label><br>
+<label><input type="checkbox"> Told crew I am pregnant</label><br>
 <button class="btn red" onclick="flightSOS()">🚨 FLIGHT SOS — SHOW TO CREW</button>
 <div id="flightSOSBox" style="display:none;margin-top:8px;padding:12px;background:#FEE2E2;border-radius:10px;font-size:13px;line-height:1.7;"></div>
 </div>
+<button class="btn grey" onclick="resetFlight()">RESET FLIGHT CARE</button>
 <div class="card" id="cruiseCard">
 <h2>🛳️ Cruise Shield — Deck Shield</h2>
 <p style="font-size:13px;">Ships have weak net. This works fully offline. Show to ship medical team if needed.</p>
@@ -145,11 +157,16 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 <div id="crShow" style="margin-top:8px;font-size:13px;line-height:1.7;"></div>
 
 <h3 style="margin-top:14px;">🌊 On-Board Care — Tap when done</h3>
-<div id="cruiseCare" style="font-size:13px;line-height:2.2;"></div>
-<p style="font-size:12px;color:#666;">Stay on lower deck if dizzy. Avoid railing alone. Sip water. Rest if waves strong.</p>
+<div id="cruiseCare" style="font-size:13px;line-height:2.2;">
+<label><input type="checkbox"> Stayed on lower deck if dizzy</label><br>
+<label><input type="checkbox"> Avoided railing alone</label><br>
+<label><input type="checkbox"> Sip water, rested</label><br>
+<label><input type="checkbox"> Know ship medical / reception number</label><br>
+<label><input type="checkbox"> Cabin number saved</label><br>
 <button class="btn red" onclick="cruiseSOS()">🚨 CRUISE SOS — SHOW TO CREW / MEDICAL</button>
 <div id="cruiseSOSBox" style="display:none;margin-top:8px;padding:12px;background:#FEE2E2;border-radius:10px;font-size:13px;line-height:1.7;"></div>
 </div>
+<button class="btn grey" onclick="resetCruise()">RESET CRUISE CARE</button>
 <div class="card" id="reikiCard" style="border:2px solid #a78bfa;">
 <h2>✨ Telepathy / Reiki Shield — Calm Space</h2>
 <p style="font-size:13px;">Not medical. Only calm, breath, intention. For mother + baby peace. Works offline.</p>
@@ -340,6 +357,8 @@ function showBag(){
 }
 function toggleBag(i){var d=JSON.parse(localStorage.getItem('kv_bag')||'[]'); d=d.includes(i)?d.filter(x=>x!==i):[...d,i]; localStorage.setItem('kv_bag',JSON.stringify(d)); showBag();}
 function resetBag(){localStorage.removeItem('kv_bag'); showBag();}
+function resetFlight(){localStorage.removeItem('kv_flightcare'); showCare();}
+function resetCruise(){localStorage.removeItem('kv_cruisecare'); showCruiseCare();}
 var _oldShow2 = showCard;showCard = function(d){ _oldShow2(d); showBirth(); showBag(); };
 // --- Flight Shield ---
 function saveFlight(){
