@@ -34,6 +34,26 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 
 <div class="card" id="viewCard" style="display:none;">
 <p class="center" style="text-align:center;color:#E11D48;font-weight:800;">🚨 SHOW THIS TO DOCTOR / HELPER</p>
+<div style="background:#FEE2E2;border:2px solid #E11D48;border-radius:12px;padding:12px;margin:10px 0;text-align:center;">
+<b style="font-size:18px;">🚨 EMERGENCY?</b>
+<p style="font-size:13px;margin:6px 0;">Press only if wife needs urgent help</p>
+<button class="btn red" id="sosBtn" onclick="startSOS()">🚨 HELP MY WIFE</button>
+<div id="sosCancel" style="display:none;">
+<p>⏳ SOS sending in <b id="sosCount">10</b> sec…<br>Tap Cancel if pressed by mistake</p>
+<button class="btn grey" onclick="cancelSOS()">❌ CANCEL — False Alarm</button>
+</div>
+<div id="sosHelp" style="display:none;text-align:left;background:#fff;padding:12px;border-radius:10px;font-size:14px;line-height:1.7;">
+<b>✅ SOS Activated — Do this NOW:</b><br>
+1. Stay calm. Stay with her. Don't leave her alone.<br>
+2. Call Doctor / 112 — buttons below.<br>
+3. Keep her lying on LEFT side. Don't give food / water if drowsy.<br>
+4. Note time: Bleeding? Pain? Baby movement? Water break?<br>
+5. Keep Rescue Card open — show to doctor / helper.<br>
+6. If SMS ready below, press Send.<br>
+<button class="btn red" onclick="sendSOSsms()">📩 SEND SOS SMS NOW</button>
+<button class="btn grey" onclick="cancelSOS()">SOS Over — Reset</button>
+</div>
+</div>
 <div class="big" id="v_name"></div>
 <div style="margin:8px 0;"><b>Blood:</b> <span id="v_blood"></span> • <b>Weeks:</b> <span id="v_weeks"></span><br><b>EDD:</b> <span id="v_edd"></span><br><b>Allergy:</b> <span id="v_allergy"></span><br><b>Risk:</b> <span id="v_risk"></span></div>
 <div><b>Doctor:</b> <span id="v_doc"></span><br><b>Hospital:</b> <span id="v_hosp"></span><br><b>Contact 1:</b> <span id="v_ec1"></span><br><b>Contact 2:</b> <span id="v_ec2"></span></div>
@@ -52,4 +72,27 @@ function showCard(d){document.getElementById('formCard').style.display='none';do
 function editCard(){document.getElementById('formCard').style.display='block';document.getElementById('viewCard').style.display='none';}
 function shareSMS(){var d=JSON.parse(localStorage.getItem('kv_maternity')||'{}');var txt='MATERNITY RESCUE: '+(d.name||'')+' Blood:'+(d.blood||'')+' Weeks:'+(d.weeks||'')+' EDD:'+(d.edd||'')+' Allergy:'+(d.allergy||'')+' Doctor:'+(d.doc||'')+' Hospital:'+(d.hosp||'');window.location.href='sms:?body='+encodeURIComponent(txt);}
 window.onload=function(){var s=localStorage.getItem('kv_maternity');if(s){var d=JSON.parse(s);for(var k in d){var el=document.getElementById('f_'+k);if(el)el.value=d[k];}showCard(d);}document.getElementById('net').textContent=(navigator.onLine?'Online':'Offline')+' • Last synced: '+new Date().toLocaleString('en-IN')+' • Works in Flight Mode ✅';if(navigator.getBattery)navigator.getBattery().then(b=>document.getElementById('net').textContent+=' • Battery: '+Math.round(b.level*100)+'%');};
+var sosTimer=null, sosLeft=10;
+function startSOS(){
+ document.getElementById('sosBtn').style.display='none';
+ document.getElementById('sosCancel').style.display='block';
+ sosLeft=10; document.getElementById('sosCount').textContent=sosLeft;
+ sosTimer=setInterval(function(){
+  sosLeft--; document.getElementById('sosCount').textContent=sosLeft;
+  if(sosLeft<=0){clearInterval(sosTimer);document.getElementById('sosCancel').style.display='none';document.getElementById('sosHelp').style.display='block';}
+ },1000);
+}
+function cancelSOS(){
+ clearInterval(sosTimer);
+ document.getElementById('sosCancel').style.display='none';
+ document.getElementById('sosHelp').style.display='none';
+ document.getElementById('sosBtn').style.display='block';
+}
+function sendSOSsms(){
+ var d=JSON.parse(localStorage.getItem('kv_maternity')||'{}');
+ var txt='🚨 SOS — HELP MY WIFE: '+(d.name||'')+' Blood:'+(d.blood||'')+' Weeks:'+(d.weeks||'')+' Risk:'+(d.risk||'None')+' Hospital:'+(d.hosp||'')+' Doctor:'+(d.doc||'')+' Please call back NOW. — KavachVerse';
+ if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){txt+=' Location: https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude; window.location.href='sms:?body='+encodeURIComponent(txt);},function(){window.location.href='sms:?body='+encodeURIComponent(txt);});}
+ else{window.location.href='sms:?body='+encodeURIComponent(txt);}
+}
+
 </script></body></html>
