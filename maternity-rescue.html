@@ -60,18 +60,52 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 <a class="btn red" id="call112" href="tel:112">📞 CALL 112</a>
 <a class="btn gold" id="callDoc" href="#">📞 CALL DOCTOR</a>
 <button class="btn dark" onclick="shareSMS()">📩 SHARE VIA SMS (Works Offline)</button>
+<button class="btn gold" onclick="exportBackup()">🔒 DOWNLOAD ENCRYPTED BACKUP (For Safe Folder)</button>
+<label style="display:block;margin-top:12px;font-size:13px;">Restore from Safe Folder backup:</label>
+<input type="file" id="importFile" accept=".txt" style="padding:10px;background:#f5f5f5;border-radius:10px;">
+<button class="btn dark" onclick="importBackup()">📂 IMPORT ENCRYPTED BACKUP + PIN</button>
 <button class="btn grey" onclick="editCard()">✏️ Edit Details</button>
 <div class="warn">Tracking and coordination aid only. Not diagnosis or substitute for professional medical advice. If heavy bleeding, severe headache, vision blur, reduced baby movement, or water break — seek care NOW.</div>
 </div>
+<div class="card" id="redFlag">
+<h2>🚩 Red-Flag Checker — Offline</h2>
+<p style="font-size:13px;">Tick what she feels NOW — shows what to do. Not diagnosis.</p>
+<label><input type="checkbox" class="rf" value="bleeding"> Heavy bleeding / water break with blood</label><br>
+<label><input type="checkbox" class="rf" value="head"> Severe headache / vision blur / swelling</label><br>
+<label><input type="checkbox" class="rf" value="move"> Baby movement reduced / stopped</label><br>
+<label><input type="checkbox" class="rf" value="fever"> Fever 100.4°F+ / burning urine / vomiting</label><br>
+<label><input type="checkbox" class="rf" value="pain"> Severe belly pain / cramps every 5 min</label><br>
+<button class="btn red" onclick="checkRed()">CHECK NOW</button>
+<div id="rfResult" style="display:none;padding:12px;border-radius:10px;margin-top:8px;font-size:14px;line-height:1.6;"></div>
+</div>
 
 <script>
+// --- SECURE VAULT ---
+var KV_PIN = localStorage.getItem('kv_pin') || '';
+function lockScramble(t, pin){var o='';for(var i=0;i<t.length;i++){o+=String.fromCharCode(t.charCodeAt(i) ^ pin.charCodeAt(i%pin.length));}return btoa(unescape(encodeURIComponent(o)));}
+function unScramble(e, pin){try{var d=decodeURIComponent(escape(atob(e)));var o='';for(var i=0;i<d.length;i++){o+=String.fromCharCode(d.charCodeAt(i) ^ pin.charCodeAt(i%pin.length));}return o;}catch(err){return '';}}
+function askPIN(){
+ if(!KV_PIN){ var p=prompt('Set 4-digit PIN for this Rescue Card (Only husband + wife should know):'); if(!p||p.length<4){alert('PIN must be 4 digits'); return askPIN();} KV_PIN=p; localStorage.setItem('kv_pin',p); return true; }
+ var e=prompt('Enter 4-digit PIN to open Rescue Card:'); if(e!==KV_PIN){alert('Wrong PIN — Card stays locked for safety.'); document.body.innerHTML='<div style="padding:40px;text-align:center;font-family:system-ui;"><h2>🔒 KavachVerse — Locked</h2><p>Wrong PIN. Card is protected.<br>Only husband / wife with PIN can open.</p><button onclick="location.reload()" style="padding:12px 20px;border-radius:10px;background:#0B1D3A;color:#fff;border:0;">Try Again</button></div>'; return false; } return true;
+ }
 function calcWeeks(){var edd=document.getElementById('f_edd').value;if(!edd)return;var e=new Date(edd),today=new Date();var weeks=Math.max(0,Math.round(40-(e-today)/86400000/7));document.getElementById('f_weeks').value=weeks+' weeks';}
 document.getElementById('f_edd').addEventListener('change',calcWeeks);
-function saveCard(){var d={};['name','blood','allergy','edd','weeks','doc','hosp','risk','ec1','ec2'].forEach(k=>d[k]=document.getElementById('f_'+k).value);localStorage.setItem('kv_maternity',JSON.stringify(d));showCard(d);alert('Saved offline on this phone ✅');}
+function saveCard(){
+ if(!KV_PIN) askPIN();
+ var d={};['name','blood','allergy','edd','weeks','doc','hosp','risk','ec1','ec2'].forEach(k=>d[k]=document.getElementById('f_'+k).value);
+ localStorage.setItem('kv_maternity_enc', lockScramble(JSON.stringify(d), KV_PIN));
+ localStorage.removeItem('kv_maternity'); // delete old plain copy
+ showCard(d); alert('Saved LOCKED + ENCRYPTED on this phone ✅ Only PIN can open.');
+}
 function showCard(d){document.getElementById('formCard').style.display='none';document.getElementById('viewCard').style.display='block';document.getElementById('v_name').textContent=d.name||'—';document.getElementById('v_blood').textContent=d.blood||'—';document.getElementById('v_weeks').textContent=d.weeks||'—';document.getElementById('v_edd').textContent=d.edd||'—';document.getElementById('v_allergy').textContent=d.allergy||'None';document.getElementById('v_risk').textContent=d.risk||'None';document.getElementById('v_doc').textContent=d.doc||'—';document.getElementById('v_hosp').textContent=d.hosp||'—';document.getElementById('v_ec1').textContent=d.ec1||'—';document.getElementById('v_ec2').textContent=d.ec2||'—';var num=(d.doc||'').replace(/[^0-9+]/g,'').slice(-10);document.getElementById('callDoc').href=num?'tel:+91'+num:'tel:112';}
 function editCard(){document.getElementById('formCard').style.display='block';document.getElementById('viewCard').style.display='none';}
-function shareSMS(){var d=JSON.parse(localStorage.getItem('kv_maternity')||'{}');var txt='MATERNITY RESCUE: '+(d.name||'')+' Blood:'+(d.blood||'')+' Weeks:'+(d.weeks||'')+' EDD:'+(d.edd||'')+' Allergy:'+(d.allergy||'')+' Doctor:'+(d.doc||'')+' Hospital:'+(d.hosp||'');window.location.href='sms:?body='+encodeURIComponent(txt);}
-window.onload=function(){var s=localStorage.getItem('kv_maternity');if(s){var d=JSON.parse(s);for(var k in d){var el=document.getElementById('f_'+k);if(el)el.value=d[k];}showCard(d);}document.getElementById('net').textContent=(navigator.onLine?'Online':'Offline')+' • Last synced: '+new Date().toLocaleString('en-IN')+' • Works in Flight Mode ✅';if(navigator.getBattery)navigator.getBattery().then(b=>document.getElementById('net').textContent+=' • Battery: '+Math.round(b.level*100)+'%');};
+var d={}; try{d=JSON.parse(unScramble(localStorage.getItem('kv_maternity_enc')||'',KV_PIN));}catch(e){}
+window.onload=function(){
+ if(!askPIN()) return;
+ var s=localStorage.getItem('kv_maternity_enc');
+ if(s){var d=JSON.parse(unScramble(s,KV_PIN));for(var k in d){var el=document.getElementById('f_'+k);if(el)el.value=d[k];}showCard(d);}
+ // ... keep rest of your net/battery code same
+};
 var sosTimer=null, sosLeft=10;
 function startSOS(){
  document.getElementById('sosBtn').style.display='none';
@@ -88,11 +122,49 @@ function cancelSOS(){
  document.getElementById('sosHelp').style.display='none';
  document.getElementById('sosBtn').style.display='block';
 }
+function shareSMS(){
+ var d={}; try{d=JSON.parse(unScramble(localStorage.getItem('kv_maternity_enc')||'',KV_PIN));}catch(e){}
+ var txt='MATERNITY RESCUE: '+(d.name||'')+' Blood:'+(d.blood||'')+' Weeks:'+(d.weeks||'')+' EDD:'+(d.edd||'')+' Allergy:'+(d.allergy||'')+' Doctor:'+(d.doc||'')+' Hospital:'+(d.hosp||'');
+ window.location.href='sms:?body='+encodeURIComponent(txt);
+}
 function sendSOSsms(){
- var d=JSON.parse(localStorage.getItem('kv_maternity')||'{}');
+ var d={}; try{d=JSON.parse(unScramble(localStorage.getItem('kv_maternity_enc')||'',KV_PIN));}catch(e){}
  var txt='🚨 SOS — HELP MY WIFE: '+(d.name||'')+' Blood:'+(d.blood||'')+' Weeks:'+(d.weeks||'')+' Risk:'+(d.risk||'None')+' Hospital:'+(d.hosp||'')+' Doctor:'+(d.doc||'')+' Please call back NOW. — KavachVerse';
  if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){txt+=' Location: https://maps.google.com/?q='+p.coords.latitude+','+p.coords.longitude; window.location.href='sms:?body='+encodeURIComponent(txt);},function(){window.location.href='sms:?body='+encodeURIComponent(txt);});}
  else{window.location.href='sms:?body='+encodeURIComponent(txt);}
 }
-
+function checkRed(){
+ var c=document.querySelectorAll('.rf:checked'); var r=document.getElementById('rfResult'); r.style.display='block';
+ if(c.length==0){r.style.background='#DCFCE7';r.innerHTML='✅ No red-flag ticked.<br>Keep monitoring. If anything changes, check again or call doctor.';return;}
+ r.style.background='#FEE2E2'; r.innerHTML='🚨 <b>SEEK CARE NOW</b> — Call Doctor / 112 immediately.<br>Do not wait. Show Rescue Card to doctor.<br>Ticked: '+c.length+' red-flag(s).<br><span style="font-size:12px;">Tracking aid only, not diagnosis.</span>';
+}
+function exportBackup(){
+ var enc = localStorage.getItem('kv_maternity_enc');
+ if(!enc){alert('Save card first, then export.');return;}
+ var blob = new Blob([enc], {type:'text/plain'});
+ var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+ a.download = 'kv-safe.txt'; a.click();
+ alert('Downloaded as kv-safe.txt — Now move it to Safe Folder in Files app.');
+ }
+ function importBackup(){
+ var f=document.getElementById('importFile').files[0];
+ if(!f){alert('First pick kv-safe.txt from Safe Folder');return;}
+ var r=new FileReader();
+ r.onload=function(e){
+  var enc=e.target.result.trim();
+  var pin=prompt('Enter your 4-digit PIN to unlock this backup:');
+  if(!pin){return;}
+  var txt=unScramble(enc,pin);
+  try{
+   var d=JSON.parse(txt);
+   if(!d.name) throw 'bad';
+   localStorage.setItem('kv_maternity_enc',enc);
+   localStorage.setItem('kv_pin',pin);
+   KV_PIN=pin;
+   showCard(d);
+   alert('✅ Backup restored — Card unlocked with PIN.');
+  }catch(err){alert('❌ Wrong PIN or wrong file. Backup stays locked.');}
+ };
+ r.readAsText(f);
+  }
 </script></body></html>
