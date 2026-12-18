@@ -98,6 +98,21 @@ input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid
 <button class="btn grey" onclick="exportLog()">📄 EXPORT LOG AS TEXT (Encrypted)</button>
 <button class="btn grey" onclick="clearLog()">🗑️ Clear Log (Asks PIN)</button>
 </div>
+<div class="card" id="birthCard">
+<h2>🤱 Birth Plan + Hospital Bag</h2>
+<p style="font-size:13px;">Show this to nurse in 10 seconds. Tick bag as you pack.</p>
+<label>Birth Plan (short):</label>
+<input id="bpPlan" placeholder="e.g. Normal delivery preferred, husband inside, no...">
+<label>Hospital:</label><input id="bpHosp" placeholder="Hospital name">
+<label>Doctor Phone:</label><input id="bpDocPhone" placeholder="Doctor number">
+<label>Backup Person:</label><input id="bpBackup" placeholder="Name + phone">
+<button class="btn gold" onclick="saveBirth()">💾 SAVE BIRTH PLAN (Locked)</button>
+<div id="bpShow" style="margin-top:8px;font-size:13px;line-height:1.7;"></div>
+
+<h3 style="margin-top:14px;">🎒 Hospital Bag — Tap to tick</h3>
+<div id="bagList" style="font-size:13px;line-height:2;"></div>
+<button class="btn grey" onclick="resetBag()">Reset Bag</button>
+</div>
 
 <script>
 // --- SECURE VAULT ---
@@ -186,6 +201,24 @@ function exportBackup(){
  a.download = 'kv-safe.txt'; a.click();
  alert('Downloaded as kv-safe.txt — Now move it to Safe Folder in Files app.');
  }
+ // --- Birth Plan + Bag ---
+function saveBirth(){
+ var d={plan:document.getElementById('bpPlan').value, hosp:document.getElementById('bpHosp').value, doc:document.getElementById('bpDocPhone').value, back:document.getElementById('bpBackup').value};
+ localStorage.setItem('kv_birth',lockScramble(JSON.stringify(d),KV_PIN)); showBirth();
+}
+function showBirth(){
+ try{var d=JSON.parse(unScramble(localStorage.getItem('kv_birth')||'',KV_PIN));
+ document.getElementById('bpShow').innerHTML='<b>Plan:</b> '+d.plan+'<br><b>Hospital:</b> '+d.hosp+'<br><b>Doctor:</b> '+d.doc+'<br><b>Backup:</b> '+d.back;
+ }catch(e){}
+}
+var BAG=['ID + Aadhaar','Hospital file + Reports','2 Nightdress','Baby clothes x3','Diapers','Feeding bottle','Sanitizer','Charger + Power Bank','Cash + Card','Water bottle'];
+function showBag(){
+ var done=JSON.parse(localStorage.getItem('kv_bag')||'[]');
+ document.getElementById('bagList').innerHTML=BAG.map((b,i)=>'<label><input type="checkbox" onchange="toggleBag('+i+')" '+(done.includes(i)?'checked':'')+'> '+b+'</label><br>').join('');
+}
+function toggleBag(i){var d=JSON.parse(localStorage.getItem('kv_bag')||'[]'); d=d.includes(i)?d.filter(x=>x!==i):[...d,i]; localStorage.setItem('kv_bag',JSON.stringify(d)); showBag();}
+function resetBag(){localStorage.removeItem('kv_bag'); showBag();}
+var _oldShow2 = showCard;showCard = function(d){ _oldShow2(d); showBirth(); showBag(); };
  function importBackup(){
  var f=document.getElementById('importFile').files[0];
  if(!f){alert('First pick kv-safe.txt from Safe Folder');return;}
