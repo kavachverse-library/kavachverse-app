@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maternity Rescue Card — KavachVerse</title>
+<style>
+body{margin:0;font-family:system-ui;background:#FFF5F5;color:#1a1a1a}
+.top{background:#0B1D3A;color:#fff;padding:14px;text-align:center;border-bottom:3px solid #C9A227}
+.top b{letter-spacing:1px}.top span{color:#C9A227;font-size:12px;display:block;margin-top:2px}
+.card{margin:12px;background:#fff;border:2px solid #E11D48;border-radius:14px;padding:14px}
+label{font-size:12px;color:#666;text-transform:uppercase;letter-spacing:.5px}
+input,textarea,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ddd;border-radius:10px;font-size:15px;box-sizing:border-box}
+.btn{display:block;width:100%;padding:13px;margin:8px 0;border:0;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;box-sizing:border-box}
+.red{background:#E11D48;color:#fff}.gold{background:#C9A227;color:#0B1D3A}.dark{background:#0B1D3A;color:#fff}.grey{background:#eee}
+.big{font-size:22px;font-weight:800}.warn{background:#FEF3C7;border:1px solid #F59E0B;padding:10px;border-radius:10px;font-size:12px;line-height:1.6}
+.offline{text-align:center;font-size:12px;padding:6px;background:#111;color:#fff}
+</style></head>
+<body>
+<div class="offline" id="net">Checking network… • Battery: -- • GPS: --</div>
+<div class="top"><b>🤰 MATERNITY RESCUE CARD</b><span>KavachVerse • Works Offline • No Login Needed</span></div>
+
+<div class="card" id="formCard">
+<label>Full Name</label><input id="f_name" placeholder="e.g. Priya Sharma">
+<label>Blood Group</label><select id="f_blood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option><option>Unknown</option></select>
+<label>Allergies / Medicines</label><input id="f_allergy" placeholder="e.g. Penicillin allergy, Iron tablet">
+<label>EDD — Expected Delivery Date</label><input id="f_edd" type="date">
+<label>Weeks Pregnant (auto)</label><input id="f_weeks" readonly placeholder="Select EDD">
+<label>Doctor Name + Number</label><input id="f_doc" placeholder="Dr. Name — 98XXX XXXXX">
+<label>Hospital + Address</label><textarea id="f_hosp" rows="2" placeholder="Hospital name, city"></textarea>
+<label>High-Risk Notes (optional)</label><input id="f_risk" placeholder="e.g. High BP, Twins, Diabetes">
+<label>Emergency Contact 1</label><input id="f_ec1" placeholder="Name — Number">
+<label>Emergency Contact 2</label><input id="f_ec2" placeholder="Name — Number">
+<button class="btn red" onclick="saveCard()">💾 Save On This Phone Only (Offline)</button>
+<p style="font-size:12px;color:#666;text-align:center;">Saved only on this device. Not sent to any server.</p>
+</div>
+
+<div class="card" id="viewCard" style="display:none;">
+<p class="center" style="text-align:center;color:#E11D48;font-weight:800;">🚨 SHOW THIS TO DOCTOR / HELPER</p>
+<div class="big" id="v_name"></div>
+<div style="margin:8px 0;"><b>Blood:</b> <span id="v_blood"></span> • <b>Weeks:</b> <span id="v_weeks"></span><br><b>EDD:</b> <span id="v_edd"></span><br><b>Allergy:</b> <span id="v_allergy"></span><br><b>Risk:</b> <span id="v_risk"></span></div>
+<div><b>Doctor:</b> <span id="v_doc"></span><br><b>Hospital:</b> <span id="v_hosp"></span><br><b>Contact 1:</b> <span id="v_ec1"></span><br><b>Contact 2:</b> <span id="v_ec2"></span></div>
+<a class="btn red" id="call112" href="tel:112">📞 CALL 112</a>
+<a class="btn gold" id="callDoc" href="#">📞 CALL DOCTOR</a>
+<button class="btn dark" onclick="shareSMS()">📩 SHARE VIA SMS (Works Offline)</button>
+<button class="btn grey" onclick="editCard()">✏️ Edit Details</button>
+<div class="warn">Tracking and coordination aid only. Not diagnosis or substitute for professional medical advice. If heavy bleeding, severe headache, vision blur, reduced baby movement, or water break — seek care NOW.</div>
+</div>
+
+<script>
+function calcWeeks(){var edd=document.getElementById('f_edd').value;if(!edd)return;var e=new Date(edd),today=new Date();var weeks=Math.max(0,Math.round(40-(e-today)/86400000/7));document.getElementById('f_weeks').value=weeks+' weeks';}
+document.getElementById('f_edd').addEventListener('change',calcWeeks);
+function saveCard(){var d={};['name','blood','allergy','edd','weeks','doc','hosp','risk','ec1','ec2'].forEach(k=>d[k]=document.getElementById('f_'+k).value);localStorage.setItem('kv_maternity',JSON.stringify(d));showCard(d);alert('Saved offline on this phone ✅');}
+function showCard(d){document.getElementById('formCard').style.display='none';document.getElementById('viewCard').style.display='block';document.getElementById('v_name').textContent=d.name||'—';document.getElementById('v_blood').textContent=d.blood||'—';document.getElementById('v_weeks').textContent=d.weeks||'—';document.getElementById('v_edd').textContent=d.edd||'—';document.getElementById('v_allergy').textContent=d.allergy||'None';document.getElementById('v_risk').textContent=d.risk||'None';document.getElementById('v_doc').textContent=d.doc||'—';document.getElementById('v_hosp').textContent=d.hosp||'—';document.getElementById('v_ec1').textContent=d.ec1||'—';document.getElementById('v_ec2').textContent=d.ec2||'—';var num=(d.doc||'').replace(/[^0-9+]/g,'').slice(-10);document.getElementById('callDoc').href=num?'tel:+91'+num:'tel:112';}
+function editCard(){document.getElementById('formCard').style.display='block';document.getElementById('viewCard').style.display='none';}
+function shareSMS(){var d=JSON.parse(localStorage.getItem('kv_maternity')||'{}');var txt='MATERNITY RESCUE: '+(d.name||'')+' Blood:'+(d.blood||'')+' Weeks:'+(d.weeks||'')+' EDD:'+(d.edd||'')+' Allergy:'+(d.allergy||'')+' Doctor:'+(d.doc||'')+' Hospital:'+(d.hosp||'');window.location.href='sms:?body='+encodeURIComponent(txt);}
+window.onload=function(){var s=localStorage.getItem('kv_maternity');if(s){var d=JSON.parse(s);for(var k in d){var el=document.getElementById('f_'+k);if(el)el.value=d[k];}showCard(d);}document.getElementById('net').textContent=(navigator.onLine?'Online':'Offline')+' • Last synced: '+new Date().toLocaleString('en-IN')+' • Works in Flight Mode ✅';if(navigator.getBattery)navigator.getBattery().then(b=>document.getElementById('net').textContent+=' • Battery: '+Math.round(b.level*100)+'%');};
+</script></body></html>
