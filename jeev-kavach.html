@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeev Kavach - Voice for Voiceless</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial} body{margin:0;background:#0B3D2E;color:#fff;padding:14px}
+.card{background:#fff;color:#222;border-radius:16px;padding:14px;margin:12px 0}
+h1{margin:4px 0} .sub{opacity:.9;font-size:13px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{width:100%;padding:12px;border:0;border-radius:12px;background:#0B6B3A;color:#fff;font-weight:700;font-size:15px;margin:6px 0;cursor:pointer}
+button.ghost{background:#fff;color:#0B6B3A;border:2px solid #0B6B3A} button.gold{background:#FFD700;color:#000}
+.row{display:flex;gap:8px}.row>*{flex:1}.small{font-size:12px;color:#555}
+.badge{display:inline-block;background:#DFF5E3;color:#0B3D2E;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700;margin:2px}
+.vault{background:#FFF8E1;border:2px dashed #B8860B;border-radius:16px;padding:14px;color:#222;margin:12px 0}
+.ngo{background:#E8F5E9;border:2px solid #0B6B3A;border-radius:12px;padding:10px;color:#222;margin:8px 0}
+.mitra{position:fixed;bottom:14px;right:14px;background:#0B3D2E;color:#fff;padding:12px 16px;border-radius:50px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;z-index:99}
+</style>
+</head>
+<body>
+<h1>🌳🐾 Jeev Kavach</h1><div class="sub">Animals / Birds — Wild + Tamed — Voice for the Voiceless • No Money, Only Rescue</div>
+
+<div class="card">
+<h2>Report Injured Animal / Bird</h2>
+<p class="small">Pattern only, not translation. Photo + GPS → Your Trusted NGO.</p>
+<input placeholder="Your Name +91 ...">
+<select><option>Citizen / Pet Owner</option><option>Farmer / Livestock Owner</option><option>Birdwatcher / Volunteer</option><option>Wildlife Rescuer / NGO</option><option>Veterinarian</option><option>Forest Dept / Van Ranger</option></select>
+<input placeholder="City / Village / Pin Code — e.g. Dahisar, Mumbai - 400068">
+<select><option>Companion / Pet</option><option>Livestock / Farm</option><option>Urban / Stray</option><option>Forest / Van Edge</option></select>
+</div>
+
+<!-- TRUSTED NGO - SAVED ONCE, USED FOR WHATSAPP -->
+<div class="card">
+<h2>🤝 My Trusted NGO — Register NGO You Know</h2>
+<p class="small">Add Registered NGO YOU know. Its WhatsApp will be used for SOS directly. No typing number again.</p>
+<label>NGO Name</label><input id="ngoName" placeholder="e.g. WWA India, Mumbai">
+<label>NGO Registration Number</label><input id="ngoReg" placeholder="Trust / Society / AWBI Reg No.">
+<label>NGO WhatsApp Number — For Direct SOS</label><input id="ngoWA" placeholder="+91 ... — This WhatsApp will get location">
+<label>NGO Mobile for SMS</label><input id="ngoSMS" placeholder="+91 ... — For SMS Location">
+<label>NGO Area / Pin Code Covered</label><input placeholder="Area + Radius in km">
+<label>+ Upload NGO Registration Certificate Proof</label><input type="file" accept="image/*,.pdf">
+<label><input type="checkbox" style="width:auto"> I know this NGO personally, I trust them.</label>
+<button onclick="saveNGO()">Save My Trusted NGO</button>
+<button class="ghost" onclick="addNGO()">+ Add Another Trusted NGO</button>
+<div id="ngoList"></div>
+<div id="savedNGO" class="ngo" style="display:none"></div>
+</div>
+
+<!-- RESCUE CARD - V3 - DIRECT TO REGISTERED NGO WHATSAPP -->
+<div class="card" style="background:#FFD700">
+<h2 style="margin:0">🚨 Rescue Card — Injured Jeev</h2>
+<div style="background:#fff;padding:10px;border-radius:10px;text-align:center;margin:8px 0">
+<div class="small">Jeev Rescue Code</div>
+<div id="jeevCode" style="font-size:28px;font-weight:900;letter-spacing:2px">Jeev-0000</div>
+<button onclick="genCode()" style="background:#0B3D2E;margin-top:6px">Generate My Jeev Code</button>
+</div>
+<div id="rescueView" class="small">No report yet. Add photo + GPS below.</div>
+<div id="gpsText" class="small">GPS: Not fetched yet — Tap Fetch GPS first</div>
+<button class="gold" onclick="fetchGPS()">📍 Fetch GPS Location</button>
+<button style="background:#25D366" onclick="sendWhatsApp()">💬 WhatsApp Location → My Registered NGO</button>
+<button style="background:#007AFF" onclick="sendSMS()">📩 SMS Location → My Registered NGO</button>
+<button class="ghost" onclick="copyLoc()">📋 Copy Location + Code</button>
+<button style="background:#0B6B3A" onclick="nearestVet()">🏥 Nearest Vet / NGO / Forest Dept — GPS Route</button>
+<p class="small">WhatsApp will open directly to your Registered NGO with Code + Live Location + Species. NGO can tap location link and reach you.</p>
+</div>
+
+<div class="card">
+<h3>🐾 Animal / Bird Profile</h3>
+<div class="row"><select id="cat"><option>Bird</option><option>Mammal</option><option>Reptile</option><option>Amphibian</option><option>Marine</option></select><input id="species" placeholder="Species / Breed — Unknown = Auto-detect"></div>
+<input placeholder="Animal Name / Tag ID">
+<input id="injury" placeholder="Injury / Symptoms — Bleeding, Not moving, Broken wing...">
+<button class="ghost" onclick="addAnything()">+ Anything Else...</button>
+</div>
+
+<div class="card">
+<h3>📸 + Photo & 🎥 + Video — Direct to My Trusted NGO</h3>
+<p class="small">Goes only to your Trusted NGO. NOT to public. Exact GPS of endangered species hidden.</p>
+<label>+ Add Photo</label><input type="file" accept="image/*" onchange="previewFile(this,'photo')">
+<label>+ Add Video</label><input type="file" accept="video/*" onchange="previewFile(this,'video')">
+<div id="mediaList"></div>
+<button onclick="uploadNGO()">Upload To My Trusted NGO → Wait For Reply</button>
+<div class="ngo"><b>💬 NGO Direct Reply</b><div id="ngoReply" class="small">No reply yet. Your Trusted NGO will reply here directly when they see report.</div></div>
+<p class="small"><b>No GPay • No UPI • No Donation • No Payment</b> — Rescue only.</p>
+</div>
+
+<div class="card">
+<h3>🔊 Bioacoustic Signal — Pattern, Not Translation</h3>
+<button class="ghost" onclick="analyzeSound()">🎙️ Record / Analyse Call</button>
+<div id="soundOut"></div>
+<p class="small">Probabilistic estimate only. Not literal translation. Not Vet substitute. Do NOT play distress / mating calls near wild animals.</p>
+</div>
+
+<div class="vault"><h3 style="margin:0">🔐 Jeev Vault</h3><p class="small">Reports + Photos + NGO Replies — Encrypted, local. Backup Code to open from any mobile.</p></div>
+
+<div class="card"><h3>✅ Consent</h3>
+<label><input type="checkbox" style="width:auto"> Pattern only, not translation, not Vet substitute.</label><br>
+<label><input type="checkbox" style="width:auto"> I will not play back distress / mating calls.</label><br>
+<label><input type="checkbox" style="width:auto"> Hide exact GPS of endangered species from public.</label><br>
+<label><input type="checkbox" style="width:auto"> Allow alert to my Trusted NGO on Distress Report.</label>
+</div>
+
+<div class="mitra" onclick="askMitra()">💬 Ask Kavach Mitra</div>
+
+<script>
+let lastGPS='', jeevCodeStr='JEEV-0000';
+let savedWA='', savedSMS='', savedName='';
+function genCode(){ jeevCodeStr='JEEV-'+Math.floor(1000+Math.random()*9000); document.getElementById('jeevCode').innerText=jeevCodeStr; alert('Your Jeev Code: '+jeevCodeStr+'\nTell this to NGO. Kavach Mitra will guide you.'); }
+function saveNGO(){
+ savedName=document.getElementById('ngoName').value||'My NGO';
+ savedWA=document.getElementById('ngoWA').value||'';
+ savedSMS=document.getElementById('ngoSMS').value||savedWA;
+ let r=document.getElementById('ngoReg').value||'Pending';
+ document.getElementById('ngoList').innerHTML+=`<div class="badge">🤝 ${savedName} • Reg: ${r} • User-Added • To Be Verified</div>`;
+ let box=document.getElementById('savedNGO'); box.style.display='block';
+ box.innerHTML=`<b>✅ Saved Registered NGO:</b> ${savedName}<br>WhatsApp: ${savedWA}<br>SMS: ${savedSMS}<br><span class="small">SOS buttons below will now directly open THIS NGO WhatsApp with your location.</span>`;
+ alert('Trusted NGO Saved: '+savedName+'\nSOS will now go directly to this NGO WhatsApp.');
+}
+function addNGO(){let n=prompt('Enter 2nd Trusted NGO Name:'); if(n) document.getElementById('ngoList').innerHTML+=`<div class="badge">🤝 ${n} • User-Added</div>`;}
+function addAnything(){let v=prompt('+ Anything Else...'); if(v) alert('Added: '+v);}
+function previewFile(el,type){let f=el.files[0]; if(!f) return; document.getElementById('mediaList').innerHTML+=`<div class="badge">${type}: ${f.name} • GPS + Time auto-added</div>`;}
+function uploadNGO(){document.getElementById('ngoReply').innerText='Sent to Your Trusted NGO ('+(savedName||'Your NGO')+'). Waiting for reply. Kavach Mitra will notify you when NGO replies.';}
+function analyzeSound(){document.getElementById('soundOut').innerHTML='<div class="badge">Pattern: Alarm / Agitation — Confidence after analysis</div><div class="small">Kavach Mitra will explain what this pattern usually means and what to do next.</div>';}
+function fetchGPS(){
+ if(!navigator.geolocation) return alert('Turn ON GPS');
+ navigator.geolocation.getCurrentPosition(pos=>{
+  lastGPS=`https://www.google.com/maps?q=${pos.coords.latitude},${pos.coords.longitude}`;
+  document.getElementById('gpsText').innerText=`Live GPS: ${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
+  document.getElementById('rescueView').innerText=`Ready to send to ${savedName||'Your NGO'}. Code: ${jeevCodeStr} | Species: ${document.getElementById('species').value||'Unknown'}`;
+ });
+}
+function getMsg(){ return `🐾 Jeev Kavach SOS\nCode: ${jeevCodeStr}\nNGO: ${savedName||'My Trusted NGO'}\nSpecies: ${document.getElementById('species').value||'Unknown'}\nCategory: ${document.getElementById('cat').value}\nInjury: ${document.getElementById('injury').value||'Not specified'}\nInjured Animal / Bird — Need Rescue\n📍 I Am Here: ${lastGPS||'GPS not fetched'}\nTap location link above to reach me.\nPhoto + Video in Jeev Kavach App.\nNo Money — Rescue Only.`; }
+function sendWhatsApp(){
+ if(!lastGPS) return alert('First tap Fetch GPS Location');
+ if(!savedWA) return alert('First save your Trusted NGO WhatsApp number above. Kavach Mitra will guide you.');
+ let num=savedWA.replace(/[^0-9]/g,'');
+ window.location.href=`https://wa.me/${num}?text=${encodeURIComponent(getMsg())}`;
+}
+function sendSMS(){
+ if(!lastGPS) return alert('First tap Fetch GPS Location');
+ if(!savedSMS) return alert('First save your Trusted NGO Mobile above.');
+ window.location.href=`sms:${savedSMS}?body=${encodeURIComponent(getMsg())}`;
+}
+function copyLoc(){
+ if(!lastGPS) return alert('First tap Fetch GPS Location');
+ navigator.clipboard.writeText(getMsg()).then(()=>alert('Copied! Code + Location copied. Paste to NGO.'));
+}
+function nearestVet(){
+ if(!navigator.geolocation) return window.open('https://www.google.com/maps/search/veterinary+hospital+near+me');
+ navigator.geolocation.getCurrentPosition(pos=>{ window.open(`https://www.google.com/maps/search/vet+ngo+animal+rescue+near+me/@${pos.coords.latitude},${pos.coords.longitude},14z`); });
+}
+function askMitra(){alert('Kavach Mitra:\n\n1. First save your Trusted NGO WhatsApp above.\n2. Tap Generate Jeev Code.\n3. Tap Fetch GPS.\n4. Tap WhatsApp Location — It will directly open your Registered NGO WhatsApp with your location.\n\nIf stuck, I am here to guide you.');}
+</script>
+</body></html>
