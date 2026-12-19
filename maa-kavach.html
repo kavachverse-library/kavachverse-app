@@ -80,6 +80,13 @@ details{background:#FFF5F5;border-radius:12px;padding:10px;margin:8px 0;color:#2
 <div class="card"><h3>🩸 Blood Bank</h3><input placeholder="Blood Bank Near Hospital + Donor + Last Donation"><button class="ghost" onclick="addAnything('Blood')">+ Anything Else...</button></div>
 
 <div class="vault"><h3 style="margin:0">📁 Maa Vault — Scanned Documents</h3><p class="small">USG / Lab / Prescription / Discharge — Saved in Document Vault, encrypted.</p>
+<label>Create Maa Vault Code — 4 Digit PIN</label>
+<label>Confirm Vault Code</label>
+<input id="vaultCode" type="password" maxlength="4" placeholder="e.g. 4821">
+<input id="vaultCode2" type="password" maxlength="4" placeholder="Same code again">
+<button onclick="saveVault()">🔒 Save To Maa Vault With Code</button>
+<input id="vaultUnlock" type="password" maxlength="4" placeholder="Enter Vault Code to Unlock">
+<button class="ghost" onclick="unlockVault()">🔓 Unlock My Maa Vault</button>
 <input type="file" id="docFile" accept="image/*,.pdf"><input id="docName" placeholder="Doc Name e.g. USG 20 Weeks - 19 Dec">
 <button onclick="saveDoc()">Save Document To Vault</button><div id="docList"></div>
 <button class="ghost" onclick="exportVault()">Export Full Vault Backup (Master Only)</button></div>
