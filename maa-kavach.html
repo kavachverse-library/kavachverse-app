@@ -87,6 +87,7 @@ details{background:#FFF5F5;border-radius:12px;padding:10px;margin:8px 0;color:#2
 <button onclick="saveVault()">🔒 Save To Maa Vault With Code</button>
 <input id="vaultUnlock" type="password" maxlength="4" placeholder="Enter Vault Code to Unlock">
 <button class="ghost" onclick="unlockVault()">🔓 Unlock My Maa Vault</button>
+<button class="ghost" onclick="lockVault()">🔒 Lock Vault</button>
 <hr>
 <h4>🔑 Change Vault PIN</h4>
 <input id="oldVaultPin" type="password" maxlength="4" placeholder="Old Vault PIN">
@@ -131,6 +132,13 @@ function unlockVault(){
  alert('✅ Maa Vault Unlocked: '+localStorage.getItem('maaVaultData'));
  document.getElementById('vaultData').innerText='✅ Unlocked: '+localStorage.getItem('maaVaultData');
 }
+ function lockVault(){
+ document.getElementById('vaultData').innerText='🔒 Vault Locked...'
+ document.getElementById('vaultUnlock').value='';
+ document.getElementById('vaultCode').value='';
+ document.getElementById('vaultCode2').value='';
+ alert('🔒 Vault Locked. Secure Now.');
+} ✅
 function changeVaultPin(){
  let o=document.getElementById('oldVaultPin').value;
  let n=document.getElementById('newVaultPin').value;
