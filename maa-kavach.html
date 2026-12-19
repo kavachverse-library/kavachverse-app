@@ -80,13 +80,19 @@ details{background:#FFF5F5;border-radius:12px;padding:10px;margin:8px 0;color:#2
 <div class="card"><h3>🩸 Blood Bank</h3><input placeholder="Blood Bank Near Hospital + Donor + Last Donation"><button class="ghost" onclick="addAnything('Blood')">+ Anything Else...</button></div>
 
 <div class="vault"><h3 style="margin:0">📁 Maa Vault — Scanned Documents</h3><p class="small">USG / Lab / Prescription / Discharge — Saved in Document Vault, encrypted.</p>
-<label>Create Maa Vault Code — 4 Digit PIN</label>
-<label>Confirm Vault Code</label>
+<label>Create Maa Vault Code - 4 Digit PIN</label>
 <input id="vaultCode" type="password" maxlength="4" placeholder="e.g. 4821">
+<label>Confirm Vault Code</label>
 <input id="vaultCode2" type="password" maxlength="4" placeholder="Same code again">
 <button onclick="saveVault()">🔒 Save To Maa Vault With Code</button>
 <input id="vaultUnlock" type="password" maxlength="4" placeholder="Enter Vault Code to Unlock">
 <button class="ghost" onclick="unlockVault()">🔓 Unlock My Maa Vault</button>
+<hr>
+<h4>🔑 Change Vault PIN</h4>
+<input id="oldVaultPin" type="password" maxlength="4" placeholder="Old Vault PIN">
+<input id="newVaultPin" type="password" maxlength="4" placeholder="New Vault PIN">
+<input id="newVaultPin2" type="password" maxlength="4" placeholder="Confirm New Vault PIN">
+<button class="ghost" onclick="changeVaultPin()">Change My Vault PIN</button>
 <input type="file" id="docFile" accept="image/*,.pdf"><input id="docName" placeholder="Doc Name e.g. USG 20 Weeks - 19 Dec">
 <button onclick="saveDoc()">Save Document To Vault</button><div id="docList"></div>
 <button class="ghost" onclick="exportVault()">Export Full Vault Backup (Master Only)</button></div>
@@ -110,6 +116,33 @@ function generateBackup(){let code=Math.floor(100000000000+Math.random()*8999999
 function restoreVault(){let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); if(restoreCode.value===v.backupCode && restoreCode.value!=='') alert('Vault Restored! Full Profile + Docs + Logs back.'); else alert('Wrong Backup Code');}
 function saveProfile(){let d={name:f_name.value,blood:f_blood.value,rh:f_rh.value,allergy:f_allergy.value,lmp:f_lmp.value,edd:f_edd.value,doctor:f_doctor.value,hospital:f_hospital.value,c1:f_c1.value,c2:f_c2.value,risk:f_risk.value}; let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); v.profile=d; localStorage.setItem('maa_vault',JSON.stringify(v)); updateRescue(); alert('Saved To Maa Vault');}
 function loadProfile(){let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); let d=v.profile||{}; for(let k in d){let el=document.getElementById('f_'+k); if(el) el.value=d[k];} updateRescue();}
+function saveVault(){
+ let c1=document.getElementById('vaultCode').value;
+ let c2=document.getElementById('vaultCode2').value;
+ if(!c1||c1.length<4) return alert('Create 4-digit Vault Code');
+ if(c1!==c2) return alert('Codes do not match');
+ localStorage.setItem('maaVaultCode',c1);
+ localStorage.setItem('maaVaultData',JSON.stringify({time:new Date().toLocaleString(), profile:localStorage.getItem('maa_vault')||''}));
+ alert('✅ Saved to Maa Vault! Vault Code: '+c1);
+}
+function unlockVault(){
+ let e=document.getElementById('vaultUnlock').value;
+ if(e!==localStorage.getItem('maaVaultCode')) return alert('Wrong Vault Code');
+ alert('✅ Maa Vault Unlocked: '+localStorage.getItem('maaVaultData'));
+ document.getElementById('vaultData').innerText='✅ Unlocked: '+localStorage.getItem('maaVaultData');
+}
+function changeVaultPin(){
+ let o=document.getElementById('oldVaultPin').value;
+ let n=document.getElementById('newVaultPin').value;
+ let n2=document.getElementById('newVaultPin2').value;
+ if(o!==localStorage.getItem('maaVaultCode')) return alert('❌ Wrong Old Vault PIN');
+ if(!n||n.length<4) return alert('New PIN must be 4 digits');
+ if(n!==n2) return alert('New PINs do not match');
+ localStorage.setItem('maaVaultCode',n);
+ document.getElementById('vaultPinStatus').innerText='✅ Vault PIN Changed! Old PIN will not work now.';
+ alert('✅ Vault PIN Changed! New PIN: '+n+' — Remember this.');
+ document.getElementById('oldVaultPin').value=''; document.getElementById('newVaultPin').value=''; document.getElementById('newVaultPin2').value='';
+}
 function calcWeeks(){let e=f_edd.value; if(!e) return '—'; let diff=Math.round((new Date(e)-new Date())/86400000); return Math.max(0,40-Math.ceil(diff/7))+'w';}
 function updateRescue(){let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); let d=v.profile||{}; let w=calcWeeks(); weeksOut.innerText='Weeks: '+w; rescueView.innerHTML=`<b>${d.name||'—'}</b> • Blood: ${d.blood||'—'} Rh:${d.rh||'—'}<br>Allergy: ${d.allergy||'—'}<br>Weeks: ${w} • EDD: ${d.edd||'—'}<br>Doctor: ${d.doctor||'—'}<br>Hospital: ${d.hospital||'—'}<br>C1: ${d.c1||'—'}<br>C2: ${d.c2||'—'}<br>Risk: ${d.risk||'—'}`;}
 function addAnything(s){let val=prompt('+ Anything Else... for '+s); if(!val) return; let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); v.anything=v.anything||[]; v.anything.push(s+': '+val); localStorage.setItem('maa_vault',JSON.stringify(v)); anythingList.innerHTML=v.anything.map(x=>'<span class="badge">'+x+'</span>').join(' ');}
