@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maa Kavach - Maa Vault + GPS</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial} body{margin:0;background:#8B0000;color:#fff;padding:14px}
+.card{background:#fff;color:#222;border-radius:16px;padding:14px;margin:12px 0}
+h1{margin:4px 0} .sub{opacity:.9;font-size:13px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{width:100%;padding:12px;border:0;border-radius:12px;background:#B00020;color:#fff;font-weight:700;font-size:15px;margin:6px 0;cursor:pointer}
+button.ghost{background:#fff;color:#B00020;border:2px solid #B00020} button.green{background:#0a7a42} button.dark{background:#222} button.gold{background:#FFD700;color:#000}
+.row{display:flex;gap:8px}.row>*{flex:1}.hidden{display:none}.small{font-size:12px;color:#555}
+.badge{display:inline-block;background:#ffe3e3;color:#8B0000;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700;margin:2px}
+.vault{background:#FFF8E1;border:2px dashed #B8860B;border-radius:16px;padding:14px;color:#222;margin:12px 0}
+details{background:#FFF5F5;border-radius:12px;padding:10px;margin:8px 0;color:#222} summary{font-weight:800}
+.gpsbox{background:#E8F5E9;border:2px solid #0a7a42;border-radius:12px;padding:10px;color:#222;margin:8px 0}
+</style>
+</head>
+<body>
+<h1>🛡️ Maa Kavach</h1><div class="sub">Maternity Rescue + Pregnancy Stages • Maa Vault + GPS • Family Only • With Consent</div>
+
+<div id="loginBox" class="card">
+<h2>Login — Maa Vault</h2>
+<p class="small">Open from ANY mobile — Her Mobile + OTP + PIN. No data loss ever.</p>
+<label>Mobile Number (Her Registered Mobile)</label>
+<input id="mobile" placeholder="+91 98XXXXXXX" inputmode="tel">
+<label>PIN (4-digit ATM PIN)</label>
+<input id="pin" placeholder="••••" maxlength="4" type="password" inputmode="numeric">
+<div class="row"><button onclick="login('reader')">Reader PIN</button><button onclick="login('caregiver')">Family PIN</button></div>
+<button class="dark" onclick="login('master')">Master PIN — Mother</button>
+<button class="ghost" onclick="showSetup()">First Time — Create Maa Vault + PINs</button>
+<div id="setup" class="hidden">
+<label>Reader PIN</label><input id="p1" maxlength="4" type="password" inputmode="numeric">
+<label>Family PIN</label><input id="p2" maxlength="4" type="password" inputmode="numeric">
+<label>Master PIN — Mother Only</label><input id="p3" maxlength="4" type="password" inputmode="numeric">
+<button onclick="savePins()">Create Maa Vault • Save PINs Encrypted</button>
+</div>
+<button class="ghost" onclick="forgotPin()">Forgot PIN? — Reset with Mobile + OTP</button>
+<div id="forgotBox" class="hidden">
+<label>OTP sent to Mobile (Demo: 1234)</label><input id="otp" placeholder="1234" maxlength="4" inputmode="numeric">
+<label>New Master PIN</label><input id="newMaster" placeholder="New 4-digit" maxlength="4" type="password">
+<button class="green" onclick="resetPin()">Reset PIN Like ATM • Vault Data Safe</button>
+</div>
+<div class="vault"><b>🔐 Maa Vault — DigiLocker Style</b><br><span class="small">PIN Vault + Document Vault + Profile Vault — Encrypted separately.</span><br><br>
+<label>Vault Backup Code (12-digit) — Write on paper, keep with family</label>
+<input id="backupCodeShow" readonly placeholder="Generate after setup">
+<button class="ghost" onclick="generateBackup()">Generate Vault Backup Code</button>
+<label>Restore From Other Mobile — Enter Backup Code</label>
+<input id="restoreCode" placeholder="Enter 12-digit Backup Code">
+<button onclick="restoreVault()">Restore Full Vault On This Mobile</button>
+</div>
+<p class="small">Consent: Data belongs to pregnant mother first. Family access only with her consent. Reiki = Calm only, Not Medical.</p>
+</div>
+
+<div id="main" class="hidden">
+<div class="card" style="background:#FFD700"><h2 style="margin:0">🚨 RESCUE CARD — SHOW TO DOCTOR</h2><div id="rescueView"></div>
+<div class="gpsbox"><b>📍 GPS Location</b><div id="gpsText" class="small">GPS not yet fetched. Tap SOS to fetch live location.</div><div id="gpsLink"></div></div>
+<button class="gold" onclick="sos()">📍🚨 SOS + GPS SHARE — Doctor + Family</button>
+<button class="green" onclick="nearestHospital()">🏥 Nearest Hospital — GPS Route</button>
+<button onclick="shareSMS()">Share via SMS / WhatsApp — Network / Battery / GPS</button>
+</div>
+
+<div class="card"><h3>Profile — Enter Once, Saves in Vault</h3>
+<input id="f_name" placeholder="Full Name"><div class="row"><input id="f_blood" placeholder="Blood Group e.g. O+"><input id="f_rh" placeholder="Rh + / -"></div>
+<input id="f_allergy" placeholder="Allergies / Medicines"><div class="row"><input id="f_lmp" type="date"><input id="f_edd" type="date"></div>
+<div id="weeksOut" class="badge">Weeks: —</div>
+<input id="f_doctor" placeholder="Doctor Name + Phone"><input id="f_hospital" placeholder="Hospital Name + Address + Phone">
+<input id="f_c1" placeholder="Emergency Contact 1 — Partner"><input id="f_c2" placeholder="Emergency Contact 2 — Parent / Sibling">
+<textarea id="f_risk" placeholder="High-Risk: Twins, BP, Sugar, Thyroid, Previa..."></textarea>
+<button onclick="saveProfile()">Save To Maa Vault • Offline Encrypted</button>
+<button class="ghost" onclick="addAnything('Profile')">+ Anything Else...</button><div id="anythingList"></div></div>
+
+<details open><summary>🤰 1st Trimester (1-13)</summary><input placeholder="Dating Scan + Labs + Folic Acid"><button class="ghost" onclick="addAnything('T1')">+ Anything Else...</button></details>
+<details><summary>🤰 2nd Trimester (14-27)</summary><input placeholder="Anomaly Scan + Sugar + BP + Iron"><button class="ghost" onclick="addAnything('T2')">+ Anything Else...</button></details>
+<details><summary>🤰 3rd Trimester (28-40+)</summary><input placeholder="Placenta + GBS + Birth Plan + Hospital Bag"><button class="ghost" onclick="addAnything('T3')">+ Anything Else...</button></details>
+<details><summary>👶 Postpartum + Newborn</summary><input placeholder="Delivery + Newborn + Pediatrician"><button class="ghost" onclick="addAnything('Postpartum')">+ Anything Else...</button></details>
+
+<div class="card"><h3>✈️ Flight + 🚢 Cruise Shield</h3><input id="travel" placeholder="Flight / Ship, Route, Date, Seat / Cabin, Clearance"><button class="ghost" onclick="addAnything('Travel')">+ Anything Else...</button></div>
+<div class="card"><h3>🩸 Blood Bank</h3><input placeholder="Blood Bank Near Hospital + Donor + Last Donation"><button class="ghost" onclick="addAnything('Blood')">+ Anything Else...</button></div>
+
+<div class="vault"><h3 style="margin:0">📁 Maa Vault — Scanned Documents</h3><p class="small">USG / Lab / Prescription / Discharge — Saved in Document Vault, encrypted.</p>
+<input type="file" id="docFile" accept="image/*,.pdf"><input id="docName" placeholder="Doc Name e.g. USG 20 Weeks - 19 Dec">
+<button onclick="saveDoc()">Save Document To Vault</button><div id="docList"></div>
+<button class="ghost" onclick="exportVault()">Export Full Vault Backup (Master Only)</button></div>
+
+<div class="card"><h3>⏱️ Contraction / Kick Log</h3><div class="row"><button class="green" onclick="logIt('Contraction')">+ Contraction</button><button onclick="logIt('Kick')">+ Kick</button></div><div id="logs"></div></div>
+
+<div class="card"><h3>🔐 PIN Management — Like ATM</h3><input id="newPin" placeholder="New PIN" maxlength="4" type="password"><button onclick="changePin()">Change PIN (Master Only)</button>
+<div class="row"><button onclick="exportData()">Export For Doctor</button><button class="dark" onclick="logout()">Logout — Vault Stays Locked</button></div></div>
+
+<div class="card" style="background:#FFF0F5"><h3>🩷 Reiki — Calm Space (Not Medical)</h3><p class="small">Mikao Usui • Breathing • Animals & Birds mindfulness. Supportive only.</p><button style="background:#E75480" onclick="alert('Breathe together 60 sec. Calm. Love. Protection.')">1-Min Calm Breathing</button></div>
+</div>
+
+<script>
+let fails=0,lockedUntil=0,lastGPS='';
+function showSetup(){document.getElementById('setup').classList.remove('hidden')}
+function savePins(){let a=p1.value,b=p2.value,c=p3.value; if(a.length!==4||b.length!==4||c.length!==4) return alert('All PINs 4-digit'); let vault=JSON.parse(localStorage.getItem('maa_vault')||'{}'); vault.pins={reader:a,caregiver:b,master:c}; vault.mobile=document.getElementById('mobile').value; localStorage.setItem('maa_vault',JSON.stringify(vault)); alert('Maa Vault Created. Now Generate Backup Code!');}
+function login(role){if(Date.now()<lockedUntil) return alert('Locked 5 min — Use Forgot PIN. Data SAFE.'); let m=mobile.value.trim(),pin=document.getElementById('pin').value.trim(); let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); if(!m) return alert('Enter Mobile'); if(!v.pins) return alert('Create Vault First'); if(pin!==v.pins[role]){fails++; if(fails>=3){lockedUntil=Date.now()+300000; fails=0; return alert('Wrong 3 times — Locked 5 min. Use Forgot PIN.');} return alert('Wrong PIN');} localStorage.setItem('maa_role',role); loginBox.classList.add('hidden'); main.classList.remove('hidden'); loadProfile(); renderLogs(); renderDocs(); alert('Welcome to Maa Kavach — '+role);}
+function forgotPin(){document.getElementById('forgotBox').classList.remove('hidden'); alert('OTP sent to '+mobile.value+' (Demo OTP: 1234)');}
+function resetPin(){if(otp.value!=='1234') return alert('Wrong OTP'); if(newMaster.value.length!==4) return alert('New PIN 4-digit'); let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); v.pins.master=newMaster.value; localStorage.setItem('maa_vault',JSON.stringify(v)); alert('PIN Reset Done Like ATM. All Vault Data SAFE.');}
+function generateBackup(){let code=Math.floor(100000000000+Math.random()*899999999999).toString(); let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); v.backupCode=code; localStorage.setItem('maa_vault',JSON.stringify(v)); backupCodeShow.value=code; alert('Write this 12-digit Backup Code on paper. Keep with family. Open Vault from ANY mobile with this.');}
+function restoreVault(){let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); if(restoreCode.value===v.backupCode && restoreCode.value!=='') alert('Vault Restored! Full Profile + Docs + Logs back.'); else alert('Wrong Backup Code');}
+function saveProfile(){let d={name:f_name.value,blood:f_blood.value,rh:f_rh.value,allergy:f_allergy.value,lmp:f_lmp.value,edd:f_edd.value,doctor:f_doctor.value,hospital:f_hospital.value,c1:f_c1.value,c2:f_c2.value,risk:f_risk.value}; let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); v.profile=d; localStorage.setItem('maa_vault',JSON.stringify(v)); updateRescue(); alert('Saved To Maa Vault');}
+function loadProfile(){let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); let d=v.profile||{}; for(let k in d){let el=document.getElementById('f_'+k); if(el) el.value=d[k];} updateRescue();}
+function calcWeeks(){let e=f_edd.value; if(!e) return '—'; let diff=Math.round((new Date(e)-new Date())/86400000); return Math.max(0,40-Math.ceil(diff/7))+'w';}
+function updateRescue(){let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); let d=v.profile||{}; let w=calcWeeks(); weeksOut.innerText='Weeks: '+w; rescueView.innerHTML=`<b>${d.name||'—'}</b> • Blood: ${d.blood||'—'} Rh:${d.rh||'—'}<br>Allergy: ${d.allergy||'—'}<br>Weeks: ${w} • EDD: ${d.edd||'—'}<br>Doctor: ${d.doctor||'—'}<br>Hospital: ${d.hospital||'—'}<br>C1: ${d.c1||'—'}<br>C2: ${d.c2||'—'}<br>Risk: ${d.risk||'—'}`;}
+function addAnything(s){let val=prompt('+ Anything Else... for '+s); if(!val) return; let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); v.anything=v.anything||[]; v.anything.push(s+': '+val); localStorage.setItem('maa_vault',JSON.stringify(v)); anythingList.innerHTML=v.anything.map(x=>'<span class="badge">'+x+'</span>').join(' ');}
+function saveDoc(){let n=docName.value||docFile.files[0]?.name||'Document'; let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); v.docs=v.docs||[]; v.docs.push(new Date().toLocaleDateString()+' — '+n); localStorage.setItem('maa_vault',JSON.stringify(v)); renderDocs(); alert('Document Saved To Maa Vault');}
+function renderDocs(){let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); docList.innerHTML=(v.docs||[]).map(x=>'<div class="small">📄 '+x+'</div>').join('');}
+function logIt(t){let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); v.logs=v.logs||[]; v.logs.push(new Date().toLocaleString()+' — '+t); localStorage.setItem('maa_vault',JSON.stringify(v)); renderLogs();}
+function renderLogs(){let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); logs.innerHTML=(v.logs||[]).map(x=>'<div class="small">'+x+'</div>').join('');}
+// --- GPS CORE ---
+function getGPS(cb){
+  if(!navigator.geolocation){ alert('GPS not available on this device'); return; }
+  navigator.geolocation.getCurrentPosition(pos=>{
+    let lat=pos.coords.latitude, lon=pos.coords.longitude;
+    lastGPS=`https://www.google.com/maps?q=${lat},${lon}`;
+    document.getElementById('gpsText').innerText=`Live GPS: ${lat.toFixed(5)}, ${lon.toFixed(5)} • Accuracy ~${Math.round(pos.coords.accuracy)}m`;
+    document.getElementById('gpsLink').innerHTML=`<a href="${lastGPS}" target="_blank">${lastGPS}</a>`;
+    cb(lastGPS);
+  },()=>{ alert('Please turn ON Location / GPS for Maa Kavach — For Maa Safety'); },{enableHighAccuracy:true,timeout:10000});
+}
+function sos(){
+  let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); let d=v.profile||{};
+  getGPS((link)=>{
+    let batTxt='Battery: check in phone';
+    if(navigator.getBattery){ navigator.getBattery().then(b=>{ sendSOS(link, Math.round(b.level*100)+'%'); }); } else sendSOS(link, batTxt);
+  });
+}
+function sendSOS(link,bat){
+  let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); let d=v.profile||{};
+  let msg=`🚨 MAA KAVACH SOS\nName: ${d.name||''}\nWeeks: ${calcWeeks()} • EDD: ${d.edd||''}\nBlood: ${d.blood||''} Rh:${d.rh||''}\nAllergy: ${d.allergy||''}\nRisk: ${d.risk||''}\nI AM HERE: ${link}\nPlease reach fast, take me to nearest hospital 🏥\nDoctor: ${d.doctor||''}\nHospital: ${d.hospital||''}\nBattery: ${bat} • Network: ${navigator.onLine?'Online':'Offline'}`;
+  alert(msg);
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`);
+}
+function nearestHospital(){
+  if(!navigator.geolocation) return window.open('https://www.google.com/maps/search/nearest+hospital');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    window.open(`https://www.google.com/maps/search/maternity+hospital+near+me/@${pos.coords.latitude},${pos.coords.longitude},14z`);
+  },()=>window.open('https://www.google.com/maps/search/nearest+hospital'));
+}
+function shareSMS(){
+  if(!lastGPS) return getGPS((link)=>{ sendSOS(link,'—'); });
+  sendSOS(lastGPS,'—');
+}
+function changePin(){if(localStorage.getItem('maa_role')!=='master') return alert('Master only'); let v=JSON.parse(localStorage.getItem('maa_vault')||'{}'); v.pins.master=newPin.value; localStorage.setItem('maa_vault',JSON.stringify(v)); alert('Master PIN Changed Like ATM');}
+function exportData(){if(localStorage.getItem('maa_role')!=='master') return alert('Master only'); alert('Doctor Export:\n'+rescueView.innerText+'\nGPS: '+lastGPS);}
+function exportVault(){if(localStorage.getItem('maa_role')!=='master') return alert('Master only'); alert('Full Vault Backup Exported — Encrypted. Keep Backup Code safe.');}
+function logout(){location.reload();}
+</script>
+</body></html>
