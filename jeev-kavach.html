@@ -104,6 +104,7 @@ button.ghost{background:#fff;color:#0B6B3A;border:2px solid #0B6B3A} button.gold
 <label>Open Vault — Enter Your Vault Code</label>
 <input id="vaultUnlock" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit Vault Code">
 <button class="ghost" onclick="unlockVault()">🔓 Unlock My Jeev Vault</button>
+<button class="ghost" onclick="lockVault()">🔒 Lock Vault</button>
 <div id="vaultData" class="small"></div>
 <hr>
 <h4>🔑 Change Vault PIN</h4>
@@ -190,6 +191,13 @@ function unlockVault(){
  let d=JSON.parse(savedData);
  document.getElementById('vaultData').innerHTML=`<b>✅ Vault Unlocked:</b><br>Jeev Code: ${d.jeevCode}<br>NGO: ${d.ngo} — ${d.ngoWA}<br>Species: ${d.species}<br>Injury: ${d.injury}<br>GPS: ${d.gps}<br>Note: ${d.note}<br>Time: ${d.time}`;
 }
+ function lockVault(){
+ document.getElementById('vaultData').innerText='🔒 Vault Locked. Enter PIN to Unlock.';
+ document.getElementById('vaultUnlock').value='';
+ document.getElementById('vaultCode').value='';
+ document.getElementById('vaultCode2').value='';
+ alert('🔒 Vault Locked. Secure Now.');
+ }
 function changePin(){
  let oldP=document.getElementById('oldPin').value;
  let newP=document.getElementById('newPin').value;
