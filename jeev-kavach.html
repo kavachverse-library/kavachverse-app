@@ -105,6 +105,16 @@ button.ghost{background:#fff;color:#0B6B3A;border:2px solid #0B6B3A} button.gold
 <input id="vaultUnlock" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit Vault Code">
 <button class="ghost" onclick="unlockVault()">🔓 Unlock My Jeev Vault</button>
 <div id="vaultData" class="small"></div>
+<hr>
+<h4>🔑 Change Vault PIN</h4>
+<label>Old Vault PIN</label>
+<input id="oldPin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter Old PIN - e.g. 4821">
+<label>New Vault PIN</label>
+<input id="newPin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter New PIN - e.g. 7777">
+<label>Confirm New Vault PIN</label>
+<input id="newPin2" type="password" inputmode="numeric" maxlength="4" placeholder="Same New PIN again">
+<button class="ghost" onclick="changePin()">Change My Vault PIN</button>
+<div id="pinChangeStatus" class="small"></div>
 <p class="small">If stuck, Kavach Mitra will guide you.</p>
 </div>
 
@@ -179,6 +189,20 @@ function unlockVault(){
  if(entered!==savedCode) return alert('Wrong Vault Code. Try again. Kavach Mitra will help if you forgot.');
  let d=JSON.parse(savedData);
  document.getElementById('vaultData').innerHTML=`<b>✅ Vault Unlocked:</b><br>Jeev Code: ${d.jeevCode}<br>NGO: ${d.ngo} — ${d.ngoWA}<br>Species: ${d.species}<br>Injury: ${d.injury}<br>GPS: ${d.gps}<br>Note: ${d.note}<br>Time: ${d.time}`;
+}
+function changePin(){
+ let oldP=document.getElementById('oldPin').value;
+ let newP=document.getElementById('newPin').value;
+ let newP2=document.getElementById('newPin2').value;
+ let savedCode=localStorage.getItem('jeevVaultCode');
+ if(!savedCode) return alert('No Vault saved yet. First Save Vault.');
+ if(oldP!==savedCode) return alert('❌ Wrong Old PIN. Try again.');
+ if(!newP || newP.length<4) return alert('New PIN must be 4 digits.');
+ if(newP!==newP2) return alert('New PINs do not match.');
+ localStorage.setItem('jeevVaultCode', newP);
+ document.getElementById('pinChangeStatus').innerText='✅ PIN Changed! Old PIN will not work now.';
+ alert('✅ PIN Changed! New PIN: '+newP+' — Remember this.');
+ document.getElementById('oldPin').value=''; document.getElementById('newPin').value=''; document.getElementById('newPin2').value='';
 }
 function askMitra(){alert('Kavach Mitra:\n\n1. Save Trusted NGO WhatsApp.\n2. Generate Jeev Code.\n3. Fetch GPS.\n4. WhatsApp Location — Direct to Registered NGO.\n5. Save to Jeev Vault with 4-digit code.\n\nIf stuck anywhere, I am here to guide you.');}
 </script>
