@@ -64,7 +64,7 @@
       if(t.length<40 && t.indexOf('Ask Kavach')!==-1 && el.id!=='mitraBtn'){ el.style.display='none'; }
     });
     var style=document.createElement('style');
-    style.textContent='#mitraBtn{position:fixed;bottom:20px;right:20px;background:#facc15;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:99999} #mitraBox{display:none;position:fixed;bottom:90px;right:15px;width:320px;max-width:92vw;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:99999;overflow:hidden;font-family:inherit} #mitraChat{height:260px;overflow-y:auto;padding:10px;font-size:14px} .mitra-q{background:#eef2ff;padding:8px;border-radius:10px;margin:5px 0} .mitra-btn{padding:7px 10px;border:1px solid #ddd;border-radius:20px;background:#fff;cursor:pointer;font-size:13px}';
+    style.textContent='#mitraBtn{position:fixed;bottom:20px;right:20px;background:#facc15;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:99999} #mitraBox{display:none;position:fixed;bottom:90px;right:15px;width:320px;max-width:92vw;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:99999;overflow:hidden;font-family:inherit} #mitraChat{height:260px;overflow-y:auto;padding:10px;font-size:14px} .mitra-q{background:#eef2ff;color:#111827;padding:8px;border-radius:10px;margin:5px 0}
     document.head.appendChild(style);
     var opts=''; LANGS.forEach(function(l){ opts+='<option value="'+l[0]+'">'+l[1]+'</option>'; });
     var btn=document.createElement('div'); btn.id='mitraBtn'; btn.textContent='🛡️';
