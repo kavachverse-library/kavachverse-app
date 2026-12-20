@@ -199,4 +199,18 @@ function logout(){location.reload();}
 </script>
 <div id="mitraBtn" onclick="document.getElementById('mitraBox').style.display=document.getElementById('mitraBox').style.display==='block'?'none':'block'" style="position:fixed;bottom:20px;right:20px;background:#1e3a8a;color:#fff;padding:12px 16px;border-radius:50px;cursor:pointer;z-index:9999;font-weight:bold">🛡️ Kavach Mitra</div>
 <div id="mitraBox" style="position:fixed;bottom:80px;right:20px;width:320px;max-width:90vw;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:9999;display:none;overflow:hidden"><div style="background:#1e3a8a;color:#fff;padding:12px;font-weight:bold">🛡️ Kavach Mitra <span onclick="document.getElementById('mitraBox').style.display='none'" style="float:right;cursor:pointer">X</span></div><div id="mitraChat" style="max-height:180px;overflow:auto;padding:10px"></div><div style="display:flex;padding:8px"><input id="mitraInput" style="flex:1;padding:10px" placeholder="Type your problem..."><button id="mitraSend" style="background:#1e3a8a;color:#fff;border:none;padding:8px 12px;margin-left:5px">Send</button></div></div>
+<div style="padding:8px"><select id="mitraLang" style="width:100%;padding:10px"></select></div>
+<script>
+try{
+var langs={en:'English',hi:'Hindi',kn:'Kannada',ta:'Tamil',te:'Telugu',mr:'Marathi',or:'Odia',bn:'Bengali',gu:'Gujarati',pa:'Punjabi',ml:'Malayalam',as:'Assamese',ur:'Urdu',sa:'Sanskrit',ne:'Nepali',es:'Spanish',fr:'French',de:'German',it:'Italian',pt:'Portuguese',ru:'Russian',ja:'Japanese',ko:'Korean',zh:'Chinese',ar:'Arabic'};
+var sel=document.getElementById('mitraLang');
+for(var c in langs){var o=document.createElement('option');o.value=c;o.textContent=langs[c];sel.appendChild(o);}
+sel.value=localStorage.getItem('mitraLang')||'en';
+function say(t){var ch=document.getElementById('mitraChat');ch.innerHTML+='<div style="margin:6px 0;padding:8px;background:#f3f4f6;border-radius:8px">'+t+'</div>';ch.scrollTop=ch.scrollHeight;}
+function reply(q){q=q.toLowerCase();if(q.includes('fear')||q.includes('dar')||q.includes('bhaya'))return 'You are safe. Take a deep breath. You are protected.';return 'I understand. I am Kavach Mitra. Type in Kannada / Hindi / English.';}
+function ask(){var i=document.getElementById('mitraInput');var q=i.value.trim();if(!q)return;say('You: '+q);i.value='';setTimeout(function(){say('Mitra: '+reply(q));},300);}
+document.getElementById('mitraSend').onclick=ask;
+document.getElementById('mitraInput').onkeydown=function(e){if(e.key==='Enter')ask();};
+}catch(e){console.log('Mitra lang safe');}
+</script>
 </body></html>
