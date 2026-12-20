@@ -5,7 +5,7 @@
   function initMitra(){
     // Hide OLD Ask Kavach Mitra pill - ONLY button, not div - Safe
     document.querySelectorAll('button').forEach(function(el){
-      if(el.textContent && el.textContent.trim() === '💬 Ask Kavach Mitra'){
+      if(el.textContent && el.textContent.includes('Ask Kavach')){
         el.style.display = 'none';
       }
     });
