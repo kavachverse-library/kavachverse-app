@@ -218,7 +218,7 @@ function reply(k){var a={login:'✅ Login Help:<br>1. Mobile + PIN → Login<br>
 function ask(k){say('🧑 You: '+k); setTimeout(function(){reply(k)},300);}
 btn.onclick=function(){var b=document.getElementById('mitraBox'); var open=b.style.display==='block'; b.style.display=open?'none':'block'; if(!open && !b.dataset.open){b.dataset.open=1; var ul=(navigator.language||'en').slice(0,2); if(!GREET[ul]) ul='en'; document.getElementById('mitraLang').value=ul; say(GREET[ul]);}};
 document.getElementById('mitraClose').onclick=function(){document.getElementById('mitraBox').style.display='none';};
-document.getElementById('mitraLang').onchange=function(){say(GREET[this.value]||'Namaste! May I help you? 🛡️');};
+document.getElementById('mitraLang').onchange=function(){document.getElementById('mitraChat').innerHTML=''; say(GREET[this.value]||'Namaste! May I help you? 🛡️');};
 document.getElementById('mitraSend').onclick=function(){var i=document.getElementById('mitraInput'); var v=i.value.trim(); if(!v) return; var low=v.toLowerCase(); say('🧑 You: '+v); i.value=''; var k='other'; if(low.indexOf('login')!==-1||low.indexOf('password')!==-1)k='login'; else if(low.indexOf('vault')!==-1)k='vault'; else if(low.indexOf('add')!==-1||low.indexOf('upload')!==-1)k='add book'; else if(low.indexOf('borrow')!==-1||low.indexOf('read')!==-1)k='borrow'; setTimeout(function(){reply(k)},300);};
 box.querySelectorAll('.mitra-btn').forEach(function(b){b.onclick=function(){ask(b.dataset.q);};});
 }catch(e){console.log('Mitra safe');}
