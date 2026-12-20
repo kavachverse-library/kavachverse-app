@@ -10,6 +10,7 @@
 <script>
 try{
 var langs={en:'English',hi:'Hindi',kn:'Kannada',ta:'Tamil',te:'Telugu',mr:'Marathi',bn:'Bengali',gu:'Gujarati',pa:'Punjabi',ml:'Malayalam',as:'Assamese',ur:'Urdu',sa:'Sanskrit',ne:'Nepali',or:'Odia',es:'Spanish',fr:'French',de:'German',it:'Italian',pt:'Portuguese',ru:'Russian',ja:'Japanese',ko:'Korean',zh:'Chinese',ar:'Arabic'};
+langs['tulu']='Tulu';langs['ks']='Kashmiri';langs['sd']='Sindhi';langs['kok']='Konkani';langs['mai']='Maithili';langs['brx']='Bodo';langs['doi']='Dogri';langs['mni']='Manipuri';langs['sat']='Santali';langs['my']='Burmese';langs['th']='Thai';langs['vi']='Vietnamese';langs['id']='Indonesian';langs['ms']='Malay';langs['tl']='Tagalog';langs['km']='Khmer';langs['lo']='Lao';langs['si']='Sinhala';langs['am']='Amharic';langs['so']='Somali';langs['sw']='Swahili';langs['yo']='Yoruba';langs['ig']='Igbo';langs['ha']='Hausa';langs['zu']='Zulu';langs['af']='Afrikaans';langs['sq']='Albanian';langs['hy']='Armenian';langs['az']='Azerbaijani';langs['eu']='Basque';
 var sel=document.getElementById('mitraLang');
 for(var c in langs){var o=document.createElement('option');o.value=c;o.textContent=langs[c];sel.appendChild(o);}
 sel.value='en';
