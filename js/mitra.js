@@ -3,12 +3,14 @@
   if(window.__mitraLoaded) return; window.__mitraLoaded = true;
 
   function initMitra(){
-    // Hide OLD Ask Kavach Mitra pill - ONLY button, not div - Safe
-    document.querySelectorAll('button').forEach(function(el){
-      if(el.textContent && el.textContent.includes('Ask Kavach')){
-        el.style.display = 'none';
-      }
-    });
+    // Hide OLD Ask Kavach pill - Safe - Only small pill, not big div
+document.querySelectorAll('button, div, a').forEach(function(el){
+  var t = (el.textContent || '').trim();
+  // Only if text is SHORT (pill) + contains Ask Kavach + no big children
+  if(t.length < 40 && t.includes('Ask Kavach') && el.id !== 'mitraBtn'){
+    el.style.display = 'none';
+  }
+});
 
     // 1. CSS - No clash
     var style = document.createElement('style');
