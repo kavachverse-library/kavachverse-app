@@ -18,7 +18,6 @@ details{background:#FFF5F5;border-radius:12px;padding:10px;margin:8px 0;color:#2
 </style>
 </head>
 <body>
-<div style="background:red;color:white;padding:12px;text-align:center;font-weight:bold">TEST MITRA V9999</div>
 <h1>🛡️ Maa Kavach</h1><div class="sub">Maternity Rescue + Pregnancy Stages • Maa Vault + GPS • Family Only • With Consent</div>
 
 <div id="loginBox" class="card">
@@ -198,33 +197,6 @@ function exportData(){if(localStorage.getItem('maa_role')!=='master') return ale
 function exportVault(){if(localStorage.getItem('maa_role')!=='master') return alert('Master only'); alert('Full Vault Backup Exported — Encrypted. Keep Backup Code safe.');}
 function logout(){location.reload();}
 </script>
-<script>
-try{
-var btn=document.createElement('div');
-btn.id='mitraBtn';
-btn.innerHTML='🛡️ Kavach Mitra';
-btn.style.cssText='position:fixed;bottom:20px;right:20px;background:#1e3a8a;color:#fff;padding:12px 16px;border-radius:50px;cursor:pointer;z-index:9999;font-weight:bold';document.body.appendChild(btn);
-
-var box=document.createElement('div');
-box.id='mitraBox';
-box.style.cssText='position:fixed;bottom:80px;right:20px;width:320px;max-width:90vw;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:9999;display:none;overflow:hidden';
-box.innerHTML='<div style="background:#1e3a8a;color:#ffffff;padding:12px;font-weight:bold">🛡️ Kavach Mitra <span style="float:right;cursor:pointer" id="mitraClose">X</span></div><div style="padding:10px"><select id="mitraLang" style="width:100%;padding:10px;font-size:14px;color:#111827"></select></div><div id="mitraChat" style="max-height:180px;overflow:auto;padding:10px"></div><div style="display:flex;padding:8px;border-top:1px solid #eee"><input id="mitraInput" style="flex:1;padding:10px;border:1px solid #ccc;border-radius:8px" placeholder="Type your problem..."><button id="mitraSend" style="background:#1e3a8a;color:#fff;border:none;padding:8px 12px;border-radius:8px;margin-left:5px">Send</button></div>';document.body.appendChild(box);
-
-var langs={en:'English',kn:'Kannada',hi:'Hindi',ta:'Tamil',te:'Telugu',ml:'Malayalam',mr:'Marathi',bn:'Bengali',gu:'Gujarati',pa:'Punjabi',or:'Odia',as:'Assamese',ur:'Urdu',sa:'Sanskrit',ne:'Nepali',si:'Sinhala',ks:'Kashmiri',sd:'Sindhi',kok:'Konkani',mai:'Maithili',doi:'Dogri',mni:'Manipuri',brx:'Bodo',sat:'Santali',tcy:'Tulu',gom:'Goan Konkani',bho:'Bhojpuri',mag:'Magahi',raj:'Rajasthani',hne:'Chhattisgarhi',awa:'Awadhi',bra:'Braj',bgc:'Haryanvi',mwr:'Marwari',new:'Newari',lep:'Lepcha',lus:'Mizo',kha:'Khasi',grt:'Garo',nag:'Nagamese',ao:'Ao Naga',njo:'Angami',es:'Spanish',fr:'French',de:'German',it:'Italian',pt:'Portuguese',ru:'Russian',ja:'Japanese',ko:'Korean',zh:'Chinese Simplified',zht:'Chinese Traditional',ar:'Arabic',fa:'Persian',tr:'Turkish',nl:'Dutch',sv:'Swedish',no:'Norwegian',da:'Danish',fi:'Finnish',pl:'Polish',cs:'Czech',sk:'Slovak',hu:'Hungarian',ro:'Romanian',bg:'Bulgarian',hr:'Croatian',sr:'Serbian',bs:'Bosnian',sl:'Slovenian',uk:'Ukrainian',be:'Belarusian',el:'Greek',he:'Hebrew',yi:'Yiddish',id:'Indonesian',ms:'Malay',vi:'Vietnamese',th:'Thai',lo:'Lao',km:'Khmer',my:'Myanmar',ka:'Georgian',hy:'Armenian',az:'Azerbaijani',kk:'Kazakh',ky:'Kyrgyz',uz:'Uzbek',tg:'Tajik',tk:'Turkmen',mn:'Mongolian',bo:'Tibetan',dz:'Dzongkha',am:'Amharic',ti:'Tigrinya',so:'Somali',sw:'Swahili',yo:'Yoruba',ig:'Igbo',ha:'Hausa',zu:'Zulu',xh:'Xhosa',af:'Afrikaans',sq:'Albanian',mk:'Macedonian',lt:'Lithuanian',lv:'Latvian'};
-var sel=document.getElementById('mitraLang');
-for(var code in langs){var o=document.createElement('option');o.value=code;o.textContent=langs[code];sel.appendChild(o);}
-sel.value=localStorage.getItem('mitraLang')||'en';
-sel.onchange=function(){localStorage.setItem('mitraLang',sel.value);document.getElementById('mitraChat').innerHTML='';say(greet());};
-
-function greet(){var t=localStorage.getItem('mitraLang')||'en';if(t==='kn')return 'Namaste! Naanu help maadbahuda? 🙂 Yelli stuck aagiddira? Nimma samasye type maadi.';if(t==='hi')return 'Namaste! Main madad kar sakta hoon? 🙂 Kahan atak gaye? Apni samasya type karein.';return 'Namaste! May I help you? 🙂 Stuck anywhere? Type your problem.';}
-function say(t){var c=document.getElementById('mitraChat');c.innerHTML+='<div style="margin:6px 0;padding:8px;background:#f1f5f9;border-radius:8px;color:#111827">'+t+'</div>';c.scrollTop=c.scrollHeight;}
-function reply(k){var t=localStorage.getItem('mitraLang')||'en';if(k.includes('login')){if(t==='kn')return 'Login: Mobile + PIN haki, PIN marthidre Forget PIN otthi.';if(t==='hi')return 'Login: Mobile + PIN daalein, PIN bhool gaye to Forget PIN dabayein.';return 'Login: Enter Mobile + PIN. If you forgot PIN, tap Forget PIN.';}if(k.includes('vault')||k.includes('pin'))return 'Vault PIN: Member Login ke baad Vault me PIN set karein.';if(k.includes('add')||k.includes('borrow')||k.includes('book'))return 'Books: Upload via Member Login. Borrow not available yet.';if(k.includes('access')||k.includes('code'))return 'Access Code: Member Login ke baad milega.';return 'I understand. Or type in Kannada / Hindi / English. Urgent? Tap Kavach Mitra button.';}
-function ask(k){say('<b>You:</b> '+k);setTimeout(function(){say(reply(k.toLowerCase()));},300);}
-
-btn.onclick=function(){var b=document.getElementById('mitraBox');b.style.display=(b.style.display==='none'||b.style.display==='')?'block':'none';if(b.style.display==='block'&&document.getElementById('mitraChat').innerHTML===''){say(greet());
-document.getElementById('mitraClose').onclick=function(){document.getElementById('mitraBox').style.display='none';};
-document.getElementById('mitraSend').onclick=function(){var i=document.getElementById('mitraInput');if(i.value.trim()){ask(i.value.trim());i.value='';}};
-document.getElementById('mitraInput').onkeypress=function(e){if(e.key==='Enter'){document.getElementById('mitraSend').click();}};
-}catch(e){console.log('Mitra safe');}
-</script>
+<div id="mitraBtn" onclick="document.getElementById('mitraBox').style.display=document.getElementById('mitraBox').style.display==='block'?'none':'block'" style="position:fixed;bottom:20px;right:20px;background:#1e3a8a;color:#fff;padding:12px 16px;border-radius:50px;cursor:pointer;z-index:9999;font-weight:bold">🛡️ Kavach Mitra</div>
+<div id="mitraBox" style="position:fixed;bottom:80px;right:20px;width:320px;max-width:90vw;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.3);z-index:9999;display:none;overflow:hidden"><div style="background:#1e3a8a;color:#fff;padding:12px;font-weight:bold">🛡️ Kavach Mitra <span onclick="document.getElementById('mitraBox').style.display='none'" style="float:right;cursor:pointer">X</span></div><div id="mitraChat" style="max-height:180px;overflow:auto;padding:10px"></div><div style="display:flex;padding:8px"><input id="mitraInput" style="flex:1;padding:10px" placeholder="Type your problem..."><button id="mitraSend" style="background:#1e3a8a;color:#fff;border:none;padding:8px 12px;margin-left:5px">Send</button></div></div>
 </body></html>
