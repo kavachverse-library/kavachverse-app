@@ -1,0 +1,4 @@
+[
+{"id":"M1","title":"ತುಳು — Followed on Foot","steps":["ಹತ್ತಿರದ ಅಂಗಡಿ / ಫಾರ್ಮಸಿ / ATM ಗೆ ಹೋಗಿ — ಖಾಲಿ ರಸ್ತೆಗೆ ಹೋಗಬೇಡಿ.","ಫೋನ್ ಕೈಯಲ್ಲಿ ಇಟ್ಟು GPS ಲಾಕ್ ಮಾಡಿ.","Trusted Contacts ಗೆ alert ಕಳುಹಿಸಿ ಅಥವಾ 112 ಗೆ ಕರೆ ಮಾಡಿ."],"action":"SOS + GPS ಕಳುಹಿಸಿ","helpline":"112"},
+{"id":"M2","title":"Cab / Auto Route Deviation","steps":["ವಾಹನ ನಂಬರ್ ಗಮನಿಸಿ, live GPS link ಕಳುಹಿಸಿ.","Trusted Contact ಗೆ speaker ನಲ್ಲಿ ಕರೆ ಮಾಡಿ, landmark + vehicle number ಹೇಳಿ.","ವಾಹನ ನಿಧಾನವಾದಾಗ ಬೆಳಕಿರುವ ಜಾಗದಲ್ಲಿ ಇಳಿಯಿರಿ."],"action":"Live GPS + Vehicle Note ಕಳುಹಿಸಿ","helpline":"112"}
+]
