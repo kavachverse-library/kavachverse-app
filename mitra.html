@@ -2,16 +2,12 @@
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kavach Mitra v2</title>
 <style>
-@font-face{font-family:'TuluTigalari';src:url('fonts/tulu-tigalari.woff2') format('woff2');unicode-range:U+11380-113FF;font-display:swap}
-body{font-family:system-ui;margin:0;padding:16px}
-.tutg{font-family:'TuluTigalari',sans-serif}
-#consentModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center}
-#consentBox{background:#fff;padding:20px;border-radius:12px;max-width:360px}
-button{padding:10px 14px;border-radius:8px;border:0;background:#111;color:#fff;margin:4px}
-select{padding:10px;width:100%}
-</style></head>
+<link rel="stylesheet" href="css/mitra.css">
+</style>
+</head>
 <body>
-<h2>🛡️ Kavach Mitra v2</h2>
+<header>🛡️ Kavach Mitra v2</header>
+<div class="wrap">
 <select id="lang">
 <option value="en">English</option>
 <option value="tcy-Knda">Tulu — Kannada Script (ತುಳು)</option>
@@ -50,4 +46,5 @@ document.getElementById('lang').onchange=function(){
   else {h.className='';h.innerText='Mitra ready — '+v;}
 };
 </script>
+</div>
 </body></html>
