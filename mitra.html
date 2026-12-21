@@ -47,4 +47,16 @@ document.getElementById('lang').onchange=function(){
 };
 </script>
 </div>
+<script>
+function showCards(type){
+  const maa=[
+    ["M1","Followed on Foot"],["M2","Cab / Auto Route Deviation"],["M3","Online Harassment"],["M4","Domestic Safety"],["M5","Workplace Safety"],["M6","Night Travel"],["M7","Stalking"],["M8","Medical Emergency"],["M9","Child Safety"],["M10","Elder Safety"]
+  ];
+  const jeev=[
+    ["J1","Road-Hit Dog / Cat"],["J2","Injury / Bleeding"],["J3","Stray Dog Bite"],["J4","Snake in Home"],["J5","Abandoned Puppy / Kitten"],["J6","Poisoning"],["J7","Heatstroke"],["J8","Trapped Animal"],["J9","Bird Fall"],["J10","Cattle / Large Animal"]
+  ];
+  const list = type==='maa' ? maa : jeev;
+  document.getElementById('cards').innerHTML = list.map(c=>`<div style="border:1px solid #ddd;border-radius:12px;padding:14px;margin:10px 0;background:#fff"><h3>${c[0]}: ${c[1]}</h3><button style="background:#075E54;color:#fff;border:none;padding:10px 16px;border-radius:8px">SOS + GPS</button></div>`).join('');
+}
+</script>
 </body></html>
