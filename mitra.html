@@ -21,7 +21,11 @@ select{padding:10px;width:100%}
 <p id="detectTest">Type test: <input id="testInput" placeholder="Type / paste Tulu here" oninput="document.getElementById('detectOut').innerText='Detected: '+detectScript(this.value)"></p>
 <p id="detectOut"></p>
 <button onclick="localStorage.removeItem('kavach_mitra_ai_consent_v1');location.reload()">Withdraw AI Consent (Test)</button>
-
+<br><br>
+<button onclick="showCards('maa')">Maa Kavach — 10 Cards</button>
+<button onclick="showCards('jeev')">Jeev Kavach — 10 Cards</button>
+<div id="cards"></div>
+<script src="js/mitra/playbooks-core.js"></script>
 <div id="consentModal"><div id="consentBox">
 <h3>Kavach Mitra — AI Service Privacy Consent</h3>
 <p>Your privacy matters. Mitra uses AI to understand questions in your language. Messages may be processed by selected AI provider. Do not share passwords / financial details. You can choose not to use AI. Basic safety tools remain accessible.</p>
