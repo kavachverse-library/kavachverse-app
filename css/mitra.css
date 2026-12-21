@@ -10,3 +10,7 @@ button.dark{background:#111;color:#fff}
 .card button{background:#075E54;color:#fff;width:100%}
 .card p{font-weight:700;color:#075E54}
 .tutg{font-family:'TuluTigalari',sans-serif}
+.wrap{padding:12px;max-width:480px;margin:0 auto}
+#consentModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
+#consentBox{background:#fff;padding:20px;border-radius:12px;max-width:360px}
+@font-face{font-family:'TuluTigalari';src:url('../fonts/tulu-tigalari.woff2') format('woff2');unicode-range:U+11380-113FF;font-display:swap}
