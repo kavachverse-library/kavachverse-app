@@ -45,7 +45,40 @@
   function select(id){ currentId=id; renderModule(); }
   function setLang(l){ lang=l; localStorage.setItem('kavach_first_aid_lang',l); renderModule(); }
   function sos(){ const note=document.querySelector('#faNote')?.value||''; alert(`🆘 SOS - First Aid: ${currentId}\nNote: ${note}\nCall 108 / 112 now!`); }
-  window.KavachFirstAid={load,select,setLang,startTimer,pauseTimer,resetTimer,sos};
+  // 107-Language Support for First Aid
+async function translateFirstAid(mod, targetLang){
+  // If verified language, return as-is
+  if(['en','kn','tul_knda','tul_tutg'].includes(targetLang)) return mod[targetLang] || mod.en;
+  // Try online translation
+  try{
+    const res = await fetch('/api/translate', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ text: mod.en.steps.join('\n'), from:'en', to: targetLang })
+    });
+    if(!res.ok) throw new Error('translate failed');
+    const j = await res.json();
+    // Expect j.translatedText - split back to steps
+    return { title: mod.en.title + ` [${targetLang}]`, steps: (j.translatedText||'').split('\n').filter(Boolean), do: mod.en.do, dont: mod.en.dont };
+  }catch(e){
+    // Offline fallback - NEVER blank
+    return { ...mod.en, title: mod.en.title + ' [English Fallback - Connect internet for your language]', fallback: true };
+  }
+}
+
+// Listen to 107 picker from lang-editor.js
+document.addEventListener('DOMContentLoaded', ()=>{
+  // lang-editor.js already builds picker - hook into it
+  const observer = new MutationObserver(()=>{
+    const label = document.querySelector('[data-lang-label]');
+    if(label && window.KavachEditor?.getCurrentLang){
+      const cur = window.KavachEditor.getCurrentLang();
+      if(cur && cur.id !== lang){ setLang(cur.id); }
+    }
+  });
+  observer.observe(document.body, {childList:true, subtree:true});
+});
+  window.KavachFirstAid={load,selec
+  window.KavachFirstAid={load,select,setLang,startTimer,pauseTimer,resetTimer,sos,translateFirstAid};
   document.addEventListener('DOMContentLoaded', load);
   if(document.readyState!=='loading') load();
 })();
