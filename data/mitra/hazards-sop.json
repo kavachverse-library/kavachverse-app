@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "disclaimer": "Automated feeds are informational with timestamps. Do NOT replace official NCS, NDMA, or local disaster authority orders.",
+  "fallbackNote": "If translation missing for your language, English + Kannada card is shown. All 107 languages fallback to English key.",
+  "earthquake": [
+    {
+      "id": "drop-cover-hold",
+      "key": "DROP_COVER_HOLD",
+      "en": "DROP, COVER, HOLD ON. Drop to ground, cover head under sturdy table, hold on till shaking stops.",
+      "kn": "ಬಗ್ಗಿ, ಮುಚ್ಚಿಕೊಳ್ಳಿ, ಹಿಡಿದುಕೊಳ್ಳಿ. ನೆಲಕ್ಕೆ ಬಗ್ಗಿ, ಗಟ್ಟಿ ಮೇಜಿನ ಕೆಳಗೆ ತಲೆ ಮುಚ್ಚಿಕೊಳ್ಳಿ, ಕಂಪನ ನಿಲ್ಲುವವರೆಗೆ ಹಿಡಿದುಕೊಳ್ಳಿ.",
+      "tul_knda": "ಬಗ್ಗ್, ಮುಚ್ಚೊನ್ಲೆ, ಪತ್ತ್‌ಲೆ. ನೆಲಕ್ಕ್ ಬಗ್ಗ್, ಗಟ್ಟಿ ಮೇಜಿದ ತಿರ್ತ್ ತರೆ ಮುಚ್ಚೊನ್ಲೆ, ಕಂಪನ ನಿಲ್ಪುನೆ ಮುಟ್ಟ ಪತ್ತ್‌ಲೆ.",
+      "tul_tutg_auto": "From knda-to-tigalari.js",
+      "category": "indoors"
+    },
+    {
+      "id": "open-ground",
+      "key": "OPEN_GROUND",
+      "en": "OUTDOORS: Move to open ground. Stay away from buildings, trees, wires, poles.",
+      "kn": "ಹೊರಗೆ ಇದ್ದರೆ: ತೆರೆದ ಮೈದಾನಕ್ಕೆ ಹೋಗಿ. ಕಟ್ಟಡ, ಮರ, ತಂತಿ, ಕಂಬಗಳಿಂದ ದೂರವಿರಿ.",
+      "tul_knda": "ಪಿದಾಯಿ ಉತ್ತ್ಂಡ: ತೆರಿದ ಮೈದಾನೊಗು ಪೋಲೆ. ಕಟ್ಟೊನು, ಮರ, ತಂತಿ, ಕಂಬಡ್ದ್ ದೂರ ಉಪ್ಪುಲೆ.",
+      "category": "outdoors"
+    },
+    {
+      "id": "coastal-tsunami",
+      "key": "COASTAL_TSUNAMI",
+      "en": "COASTAL: If shaking lasts long near shore (Mangaluru coast), move to high ground. Do not wait for official alert.",
+      "kn": "ಕರಾವಳಿ: ಕಂಪನ ಹೆಚ್ಚು ಹೊತ್ತು ಇದ್ದರೆ ಎತ್ತರದ ಸ್ಥಳಕ್ಕೆ ಹೋಗಿ. ಅಧಿಕೃತ ಎಚ್ಚರಿಕೆಗಾಗಿ ಕಾಯಬೇಡಿ.",
+      "tul_knda": "ಕರಾವಳಿ: ಕಂಪನ ಜಾಸ್ತಿ ಹೊತ್ತು ಇತ್ತ್ಂಡ ಎತ್ತರದ ಜಾಗೊಗು ಪೋಲೆ. ಅಧಿಕೃತ ಎಚ್ಚರಿಕೆಗ್ ಕಾಯೊಡ್ಚಿ.",
+      "category": "coastal"
+    },
+    {
+      "id": "post-quake",
+      "key": "POST_QUAKE",
+      "en": "AFTER QUAKE: Check LPG, water, elevator. Do NOT use lift. Expect aftershocks. Check family safe.",
+      "kn": "ಕಂಪನದ ನಂತರ: ಗ್ಯಾಸ್, ನೀರು, ಲಿಫ್ಟ್ ಪರಿಶೀಲಿಸಿ. ಲಿಫ್ಟ್ ಬಳಸಬೇಡಿ. ಪುನಃ ಕಂಪನ ಬರಬಹುದು.",
+      "tul_knda": "ಕಂಪನದ ಬೊಕ್ಕ: ಗ್ಯಾಸ್, ನೀರ್, ಲಿಫ್ಟ್ ತೂಲೆ. ಲಿಫ್ಟ್ ಬಳಕೆ ಮಲ್ಪೊಡ್ಚಿ. ಪಿರ ಕಂಪನ ಬರ್ಪು.",
+      "category": "post"
+    }
+  ],
+  "volcano": [
+    {
+      "id": "ashfall",
+      "key": "ASHFALL",
+      "en": "ASHFALL: Wear N95/FFP2 mask + goggles. Seal doors/windows gaps. Protect water tanks. Rinse ash off glass/solar panels - do NOT dry-wipe.",
+      "kn": "ಬೂದಿ ಮಳೆ: N95 ಮಾಸ್ಕ್ + ಕನ್ನಡಕ ಧರಿಸಿ. ಬಾಗಿಲು/ಕಿಟಕಿ ಬಿರುಕು ಮುಚ್ಚಿ. ನೀರಿನ ಟ್ಯಾಂಕ್ ಮುಚ್ಚಿ. ಗಾಜು/ಸೋಲಾರ್ ಮೇಲಿನ ಬೂದಿಯನ್ನು ನೀರಿನಿಂದ ತೊಳೆಯಿರಿ - ಒಣಗಿ ಒರೆಸಬೇಡಿ.",
+      "tul_knda": "ಬೂದಿ ಬರ್ಸ: N95 ಮಾಸ್ಕ್ + ಕನ್ನಡಕ ಪಾಡ್ಲೆ. ಬಾಗಿಲ್/ಕಿಟಕಿ ಬಿರುಕು ಮುಚ್ಚ್ಲೆ. ನೀರ್ದ ಟ್ಯಾಂಕ್ ಮುಚ್ಚ್ಲೆ. ಗಾಜಿ/ಸೋಲಾರ್ ಮಿತ್ತ್ದ ಬೂದಿನ್ ನೀರ್ಡ್ ದೆಕ್ಕ್ಲೆ - ಒಣಗಿ ಒರೆಸೊಡ್ಚಿ.",
+      "category": "ashfall"
+    },
+    {
+      "id": "lahar",
+      "key": "LAHAR",
+      "en": "LAHAR: Evacuate river valleys immediately. Mudflow moves fast - go to high ground sideways, not along river.",
+      "kn": "ಲಾಹಾರ್: ನದಿ ಕಣಿವೆಗಳಿಂದ ತಕ್ಷಣ ಖಾಲಿ ಮಾಡಿ. ಮಣ್ಣಿನ ಹರಿವು ವೇಗ - ನದಿಯ ಉದ್ದಕ್ಕೂ ಅಲ್ಲ, ಪಕ್ಕಕ್ಕೆ ಎತ್ತರಕ್ಕೆ ಹೋಗಿ.",
+      "tul_knda": "ಲಾಹಾರ್: ತುದೆ ಕಣಿವೆಡ್ದ್ ಬೇಗ ಖಾಲಿ ಮಲ್ಪುಲೆ. ಮಣ್ಣ್‌ದ ಹರಿವು ಬೇಗ - ತುದೆತ ಬರಿಟ್ ಅತ್ತ್, ಪಕ್ಕೊಗು ಎತ್ತರೊಗು ಪೋಲೆ.",
+      "category": "lahar"
+    },
+    {
+      "id": "travel",
+      "key": "TRAVEL_VOLCANO",
+      "en": "TRAVEL: Check flight status, embassy checklist, keep passport + water + mask ready. If far from volcano, you are in Preparedness Mode - no panic.",
+      "kn": "ಪ್ರಯಾಣ: ವಿಮಾನ ಸ್ಥಿತಿ, ರಾಯಭಾರ ಕಚೇರಿ ಚೆಕ್‌ಲಿಸ್ಟ್ ನೋಡಿ. ಪಾಸ್‌ಪೋರ್ಟ್ + ನೀರು + ಮಾಸ್ಕ್ ರೆಡಿ ಇರಿಸಿ. ಜ್ವಾಲಾಮುಖಿಯಿಂದ ದೂರವಿದ್ದರೆ ನೀವು Preparedness Mode ನಲ್ಲಿದ್ದೀರಿ - ಗಾಬರಿಯಾಗಬೇಡಿ.",
+      "tul_knda": "ಪ್ರಯಾಣ: ವಿಮಾನ ಸ್ಥಿತಿ, ಎಂಬಸಿ ಚೆಕ್‌ಲಿಸ್ಟ್ ತೂಲೆ. ಪಾಸ್‌ಪೋರ್ಟ್ + ನೀರ್ + ಮಾಸ್ಕ್ ರೆಡಿ ದೀಲೆ. ಜ್ವಾಲಾಮುಖಿಡ್ದ್ ದೂರ ಉತ್ತ್ಂಡ ನಿಕ್ಲು Preparedness Mode ಡ್ ಉಲ್ಲರ್ - ಪೋಡಿಗೆ ಆವೊಡ್ಚಿ.",
+      "category": "travel"
+    }
+  ]
+}
