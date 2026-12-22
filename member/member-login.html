@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Member Login | KavachVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+<style>body{font-family:Poppins,system-ui;margin:0;background:#0B1020;color:#EAF2FF} .card{background:#141B34;border:1px solid #263154;border-radius:16px;padding:16px;margin:12px} input{width:100%;padding:12px;border-radius:10px;border:1px solid #263154;background:#0B1020;color:#fff;margin:6px 0;box-sizing:border-box} .btn{background:#2E7D32;color:#fff;border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin:6px 0} .btn2{background:#fff;color:#111} .small{font-size:12px;color:#9AA8C7} a{color:#FFD700}</style>
+</head><body>
+<a href="../index.html" style="display:inline-block;padding:14px;color:#FFD700;">← Home</a>
+<h1 style="text-align:center;">👤 KavachVerse<br><span style="font-size:16px;font-weight:400;">MEMBER LOGIN ONLY</span></h1>
+<p style="text-align:center;" class="small">Real Firebase Auth. No demo. Admin session NOT touched.</p>
+
+<div class="card" id="memberLoginSec">
+<h3>👤 Member Login</h3>
+<input id="memberEmail" type="email" placeholder="Member Email" autocomplete="email">
+<input id="memberPass" type="password" placeholder="Password" autocomplete="current-password">
+<button class="btn" onclick="memberLoginReal()">Login as Member</button>
+<p class="small" id="loginMsg"></p>
+<p class="small">New member? Register below.</p>
+</div>
+
+<div class="card" id="memberRegSec">
+<h3>➕ Register New Member</h3>
+<input id="newMemberName" placeholder="Full Name">
+<input id="newMemberEmail" type="email" placeholder="Email">
+<input id="newMemberPhone" placeholder="Phone">
+<input id="newMemberPass" type="password" placeholder="Password (min 6 chars)">
+<button class="btn" onclick="registerMemberReal()">Register Member</button>
+<p class="small">Register creates Firebase Auth user + saves to Firestore `members` collection with auto Member ID.</p>
+</div>
+
+<div class="card" id="memberDash" style="display:none;">
+<h3>👤 Member Dashboard</h3>
+<p id="memberInfo">Loading...</p>
+<p class="small" id="memberIdLine"></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;">
+<button class="btn btn2" onclick="location.href='../app/app-home.html'">📱 Open App</button>
+<button class="btn btn2" onclick="location.href='../app/first-aid-kavach.html'">🩹 First Aid</button>
+<button class="btn" onclick="memberLogout()">🚪 Logout Member</button>
+</div>
+<div class="card" style="margin:12px 0 0 0;">
+<h4>📝 My Note</h4>
+<textarea id="memberNote" rows="4" style="width:100%;padding:12px;border-radius:10px;background:#0B1020;color:#fff;border:1px solid #263154;box-sizing:border-box;" placeholder="My personal note..."></textarea>
+<button class="btn btn2" onclick="saveMemberNote()">💾 Save My Note</button>
+<p class="small" id="noteMsg"></p>
+</div>
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA3RtkFn390udz28cGyS0_zGdMmc-YVCu8",
+  authDomain: "kitabverse.firebaseapp.com",
+  projectId: "kitabverse",
+  storageBucket: "kitabverse.firebasestorage.app",
+  messagingSenderId: "918701492498",
+  appId: "1:918701492498:web:f2bdae6a46b1a2b3edcbcb"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const MEMBER_KEY = 'kavach_member_session_v1';
+let currentUid = null;
+
+auth.onAuthStateChanged(async (user)=>{
+  if(!user) return;
+  try{
+    const doc = await db.collection('members').doc(user.uid).get();
+    if(doc.exists && doc.data().role==='member'){
+      currentUid = user.uid;
+      const d = doc.data();
+      localStorage.setItem(MEMBER_KEY, JSON.stringify({email:user.email, uid:user.uid, role:'member', memberId:d.memberId||'', time:Date.now()}));
+      document.getElementById('memberLoginSec').style.display='none';
+      document.getElementById('memberRegSec').style.display='none';
+      document.getElementById('memberDash').style.display='block';
+      document.getElementById('memberInfo').textContent='Logged in as: '+user.email+' | Name: '+(d.name||'-');
+      document.getElementById('memberIdLine').textContent='Member ID: '+(d.memberId||user.uid);
+      if(d.note) document.getElementById('memberNote').value=d.note;
+    } else {
+      document.getElementById('loginMsg').textContent='This account is NOT a member. Access denied.';
+      await auth.signOut();
+      localStorage.removeItem(MEMBER_KEY);
+    }
+  }catch(e){ document.getElementById('loginMsg').textContent='Error: '+e.message; }
+});
+
+async function registerMemberReal(){
+  const name=document.getElementById('newMemberName').value.trim();
+  const email=document.getElementById('newMemberEmail').value.trim();
+  const phone=document.getElementById('newMemberPhone').value.trim();
+  const pass=document.getElementById('newMemberPass').value;
+  if(!name||!email||!pass) return alert('Fill Name, Email, Password');
+  if(pass.length<6) return alert('Password must be 6+ characters');
+  try{
+    const cred=await auth.createUserWithEmailAndPassword(email,pass);
+    // Auto Member ID: KV + year + random 4 digits
+    const memberId='KV'+new Date().getFullYear()+Math.floor(1000+Math.random()*9000);
+    await db.collection('members').doc(cred.user.uid).set({name,email,phone,role:'member',memberId,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    alert('Member Registered: '+email+' | Member ID: '+memberId+' — Now Login');
+  }catch(e){ alert('Register Error: '+e.message); }
+}
+
+async function memberLoginReal(){
+  const email=document.getElementById('memberEmail').value.trim();
+  const pass=document.getElementById('memberPass').value;
+  const msg=document.getElementById('loginMsg');
+  if(!email||!pass){ msg.textContent='Enter Email + Password'; return; }
+  msg.textContent='Checking member...';
+  try{
+    const cred=await auth.signInWithEmailAndPassword(email,pass);
+    const doc=await db.collection('members').doc(cred.user.uid).get();
+    if(!doc.exists || doc.data().role!=='member'){
+      msg.textContent='Access Denied: This account is NOT a member.';
+      await auth.signOut();
+      localStorage.removeItem(MEMBER_KEY);
+      return;
+    }
+    msg.textContent='Member verified. Loading dashboard...';
+  }catch(e){ msg.textContent='Login Failed: '+e.message; }
+}
+
+async function saveMemberNote(){
+  if(!currentUid) return alert('Login first');
+  const note=document.getElementById('memberNote').value;
+  try{
+    await db.collection('members').doc(currentUid).update({note, noteUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+    document.getElementById('noteMsg').textContent='Saved ✅';
+  }catch(e){ document.getElementById('noteMsg').textContent='Save Error: '+e.message; }
+}
+async function memberLogout(){ await auth.signOut(); localStorage.removeItem(MEMBER_KEY); location.href='member-login.html'; }
+</script>
+</body></html>
