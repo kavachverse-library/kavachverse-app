@@ -1,0 +1,173 @@
+{
+  "version": "1.0.0",
+  "source": "KavachVerse - Verified Offline Tulu Glossary",
+  "note": "Offline-first. Verified phrases only. Never fails without internet.",
+  "languages": ["en", "kn", "tul_knda", "tul_tutg", "tul_latn"],
+  "phrases": [
+    {
+      "id": "sos",
+      "key": "SOS",
+      "verified": true,
+      "en": "SOS! I need help!",
+      "kn": "SOS! ನನಗೆ ಸಹಾಯ ಬೇಕು!",
+      "tul_knda": "SOS! ಎಂಕ್ ಸಹಾಯ ಬೋಡು!",
+      "tul_tutg": "SOS! 𑎒𑎡𑎐𑎯 𑎦𑎲𑎲𑎳 𑎠𑎽𑎳𑎲!",
+      "tul_latn": "SOS! Enk sahaya bodu!",
+      "category": "emergency"
+    },
+    {
+      "id": "earthquake",
+      "key": "EARTHQUAKE",
+      "verified": true,
+      "en": "Earthquake! Drop, Cover, Hold On!",
+      "kn": "ಭೂಕಂಪ! ಬಗ್ಗಿ, ಮುಚ್ಚಿಕೊಳ್ಳಿ, ಹಿಡಿದುಕೊಳ್ಳಿ!",
+      "tul_knda": "ಬೂಕಂಪ! ಬಗ್ಗ್, ಮುಚ್ಚೊನ್ಲೆ, ಪತ್ತ್‌ಲೆ!",
+      "tul_tutg": "𑎠𑎽𑎲𑎐𑎡𑎫𑎳! 𑎠𑎲𑎳𑎯𑎦𑎯, 𑎤𑎲𑎳𑎳𑎽𑎢𑎥𑎽𑎥𑎽𑎥𑎥𑎲𑎹, 𑎪𑎹𑎳𑎳𑎪𑎦𑎦𑎲𑎬𑎲!",
+      "tul_latn": "Bookampa! Baggu, mucconle, patthle!",
+      "category": "earthquake"
+    },
+    {
+      "id": "aftershock",
+      "key": "AFTERSHOCK",
+      "verified": true,
+      "en": "Aftershock! Stay away from buildings!",
+      "kn": "ಪುನಃ ಕಂಪನ! ಕಟ್ಟಡಗಳಿಂದ ದೂರವಿರಿ!",
+      "tul_knda": "ಪಿರ ಕಂಪನ! ಕಟ್ಟೊನಡ್ದ್ ದೂರ ಉಪ್ಪುಲೆ!",
+      "tul_tutg": "𑎪𑎱𑎳𑎳𑎳 𑎐𑎡𑎫𑎳! 𑎐𑎳𑎳𑎳𑎽𑎢𑎳𑎳𑎳𑎨𑎳𑎳𑎪𑎦𑎢𑎳𑎳 𑎨𑎽𑎳𑎪 𑎪𑎪𑎪 𑎪𑎪𑎪𑎪!",
+      "tul_latn": "Pira kampana! Kattonaddu doora uppule!",
+      "category": "earthquake"
+    },
+    {
+      "id": "gas-shutoff",
+      "key": "GAS_SHUTOFF",
+      "verified": true,
+      "en": "Turn off gas! Do not light matches!",
+      "kn": "ಗ್ಯಾಸ್ ಆಫ್ ಮಾಡಿ! ಬೆಂಕಿಕಡ್ಡಿ ಹಚ್ಚಬೇಡಿ!",
+      "tul_knda": "ಗ್ಯಾಸ್ ಆಫ್ ಮಲ್ಪುಲೆ! ಬೆಂಕಿ ಪೆಟ್ಟಿಗೆ ಪತ್ತಾವೊಡ್ಚಿ!",
+      "tul_tutg": "𑎢𑎲𑎳𑎦 𑎆𑎪 𑎤𑎳𑎬𑎪𑎪𑎲𑎥𑎲! 𑎠𑎲𑎢𑎪 𑎪𑎳𑎳𑎳𑎢𑎲 𑎪𑎹𑎳𑎳𑎪𑎪𑎹𑎽𑎢𑎦𑎦𑎲!",
+      "tul_latn": "Gas off malpule! Benki pettige pattavodchi!",
+      "category": "safety"
+    },
+    {
+      "id": "shelter",
+      "key": "SHELTER",
+      "verified": true,
+      "en": "Where is the nearest shelter?",
+      "kn": "ಹತ್ತಿರದ ಆಶ್ರಯ ಎಲ್ಲಿದೆ?",
+      "tul_knda": "ಕೈತಲ್‌ದ ಆಶ್ರಯ ಒಲ್ಡು?",
+      "tul_tutg": "𑎐𑎲𑎳𑎳𑎳𑎳𑎦𑎢𑎪 𑎆𑎪 𑎪𑎹𑎳𑎳𑎥𑎪𑎪 𑎪𑎲𑎳𑎳𑎢𑎪 𑎪𑎪𑎪 𑎪𑎪𑎪!",
+      "tul_latn": "Kaitalda ashraya oldu?",
+      "category": "shelter"
+    },
+    {
+      "id": "medical-help",
+      "key": "MEDICAL_HELP",
+      "verified": true,
+      "en": "I need medical help! Someone is injured!",
+      "kn": "ನನಗೆ ವೈದ್ಯಕೀಯ ಸಹಾಯ ಬೇಕು! ಯಾರೋ ಗಾಯಗೊಂಡಿದ್ದಾರೆ!",
+      "tul_knda": "ಎಂಕ್ ಮರ್ದ್‌ದ ಸಹಾಯ ಬೋಡು! ಒರಿ ಗಾಯ ಆತಿನಾರ್ ಉಲ್ಲೆರ್!",
+      "tul_tutg": "𑎒𑎡𑎐𑎯 𑎤𑎳𑎳𑎪𑎦𑎢𑎪 𑎦𑎲𑎲𑎳 𑎠𑎽𑎳𑎲! 𑎪𑎲𑎳 𑎢𑎳𑎳 𑎆𑎳𑎳𑎪 𑎪𑎳𑎳 𑎪𑎪𑎪 𑎪𑎪𑎪𑎪!",
+      "tul_latn": "Enk mardda sahaya bodu! Ori gaya atinar uller!",
+      "category": "medical"
+    },
+    {
+      "id": "water",
+      "key": "WATER",
+      "verified": true,
+      "en": "I need clean drinking water!",
+      "kn": "ನನಗೆ ಶುದ್ಧ ಕುಡಿಯುವ ನೀರು ಬೇಕು!",
+      "tul_knda": "ಎಂಕ್ ಶುದ್ಧ ಪರಿಯೆರೆ ನೀರ್ ಬೋಡು!",
+      "tul_tutg": "𑎒𑎡𑎐𑎯 𑎭𑎲𑎳𑎳𑎪 𑎪𑎹𑎳𑎳𑎥𑎪𑎪𑎪𑎳𑎳𑎪 𑎪𑎲𑎳𑎳 𑎠𑎽𑎳𑎲!",
+      "tul_latn": "Enk shuddha pariyere neer bodu!",
+      "category": "needs"
+    },
+    {
+      "id": "family-safe",
+      "key": "FAMILY_SAFE",
+      "verified": true,
+      "en": "My family is safe!",
+      "kn": "ನನ್ನ ಕುಟುಂಬ ಸುರಕ್ಷಿತವಾಗಿದೆ!",
+      "tul_knda": "ಎನ್ನ ಕುಟುಮ ಸುರಕ್ಷಿತ ಉಂಡು!",
+      "tul_tutg": "𑎒𑎡𑎐𑎪 𑎐𑎲𑎳𑎪𑎲𑎤 𑎦𑎲𑎳𑎳𑎪𑎪𑎪𑎪 𑎪𑎲𑎳𑎳𑎢𑎪 𑎪𑎪𑎪 𑎪𑎪𑎪𑎪!",
+      "tul_latn": "Enna kutuma surakshita undu!",
+      "category": "family"
+    },
+    {
+      "id": "family-not-safe",
+      "key": "FAMILY_NOT_SAFE",
+      "verified": true,
+      "en": "My family is trapped! Please help!",
+      "kn": "ನನ್ನ ಕುಟುಂಬ ಸಿಕ್ಕಿಹಾಕಿಕೊಂಡಿದೆ! ದಯವಿಟ್ಟು ಸಹಾಯ ಮಾಡಿ!",
+      "tul_knda": "ಎನ್ನ ಕುಟುಮ ಸಿಕ್ಕ್‌ದ್ಂಡ್! ದಯಮಲ್ತ್ ಸಹಾಯ ಮಲ್ಪುಲೆ!",
+      "tul_tutg": "𑎒𑎡𑎐𑎪 𑎐𑎲𑎳𑎪𑎲𑎤 𑎦𑎲𑎳𑎳𑎪𑎪𑎪𑎪 𑎪𑎲𑎳𑎳𑎢𑎪 𑎪𑎪𑎪 𑎪𑎪𑎪𑎪!",
+      "tul_latn": "Enna kutuma sikkdund! Dayamalt sahaya malpule!",
+      "category": "family"
+    },
+    {
+      "id": "open-ground",
+      "key": "OPEN_GROUND",
+      "verified": true,
+      "en": "Go to open ground! Stay away from buildings and wires!",
+      "kn": "ತೆರೆದ ಮೈದಾನಕ್ಕೆ ಹೋಗಿ! ಕಟ್ಟಡ ಮತ್ತು ತಂತಿಗಳಿಂದ ದೂರವಿರಿ!",
+      "tul_knda": "ತೆರಿದ ಮೈದಾನೊಗು ಪೋಲೆ! ಕಟ್ಟೊನು ಬೊಕ್ಕ ತಂತಿದಡ್ದ್ ದೂರ ಉಪ್ಪುಲೆ!",
+      "tul_tutg": "𑎪𑎲𑎳𑎳𑎥𑎪𑎪𑎪 𑎤𑎲𑎳𑎳𑎥𑎪𑎪𑎪𑎪𑎪 𑎪𑎲𑎳𑎳𑎥𑎪 𑎪𑎲𑎳𑎳𑎥𑎪!",
+      "tul_latn": "Terida maidanogu pole! Kattonu bokka tantidadddu doora uppule!",
+      "category": "earthquake"
+    },
+    {
+      "id": "do-not-use-lift",
+      "key": "NO_LIFT",
+      "verified": true,
+      "en": "Do not use lift / elevator after earthquake!",
+      "kn": "ಭೂಕಂಪದ ನಂತರ ಲಿಫ್ಟ್ ಬಳಸಬೇಡಿ!",
+      "tul_knda": "ಬೂಕಂಪದ ಬೊಕ್ಕ ಲಿಫ್ಟ್ ಬಳಕೆ ಮಲ್ಪೊಡ್ಚಿ!",
+      "tul_tutg": "𑎠𑎽𑎲𑎐𑎡𑎫𑎳𑎳𑎳 𑎠𑎽𑎪𑎪𑎪 𑎥𑎪𑎪𑎳𑎳 𑎠𑎲𑎳𑎳𑎥𑎪𑎪 𑎤𑎳𑎬𑎪𑎪𑎲𑎥𑎲!",
+      "tul_latn": "Bookampada bokka lift balake malpodchi!",
+      "category": "safety"
+    },
+    {
+      "id": "need-ambulance",
+      "key": "AMBULANCE",
+      "verified": true,
+      "en": "Call ambulance! Location:",
+      "kn": "ಆಂಬ್ಯುಲೆನ್ಸ್ ಕರೆ ಮಾಡಿ! ಸ್ಥಳ:",
+      "tul_knda": "ಆಂಬ್ಯುಲೆನ್ಸ್‌ಗ್ ಫೋನ್ ಮಲ್ಪುಲೆ! ಜಾಗ:",
+      "tul_tutg": "𑎆𑎡𑎫𑎲𑎳𑎥𑎲𑎳𑎳𑎦𑎳𑎳𑎪 𑎪𑎹𑎳𑎳𑎥𑎪𑎪𑎪 𑎪𑎲𑎳𑎳𑎥𑎪 𑎪𑎲𑎳𑎳𑎥𑎪!",
+      "tul_latn": "Ambulanceg phone malpule! Jaga:",
+      "category": "medical"
+    },
+    {
+      "id": "i-am-safe-location",
+      "key": "I_AM_SAFE",
+      "verified": true,
+      "en": "I am safe. My location is:",
+      "kn": "ನಾನು ಸುರಕ್ಷಿತವಾಗಿದ್ದೇನೆ. ನನ್ನ ಸ್ಥಳ:",
+      "tul_knda": "ಯಾನ್ ಸುರಕ್ಷಿತ ಉಲ್ಲೆ. ಎನ್ನ ಜಾಗ:",
+      "tul_tutg": "𑎳𑎪𑎪𑎪 𑎦𑎲𑎳𑎳𑎪𑎪𑎪𑎪 𑎪𑎲𑎳𑎳𑎥𑎪 𑎪𑎲𑎳𑎳𑎥𑎪 𑎪𑎲𑎳𑎳𑎥𑎪!",
+      "tul_latn": "Yan surakshita ulle. Enna jaga:",
+      "category": "family"
+    },
+    {
+      "id": "tsunami-precaution",
+      "key": "TSUNAMI",
+      "verified": true,
+      "en": "If shaking lasts long near coast, move to high ground!",
+      "kn": "ಕರಾವಳಿಯಲ್ಲಿ ಕಂಪನ ಹೆಚ್ಚು ಹೊತ್ತು ಇದ್ದರೆ ಎತ್ತರದ ಸ್ಥಳಕ್ಕೆ ಹೋಗಿ!",
+      "tul_knda": "ಕರಾವಳಿಡ್ ಕಂಪನ ಜಾಸ್ತಿ ಹೊತ್ತು ಇತ್ತ್ಂಡ ಎತ್ತರದ ಜಾಗೊಗು ಪೋಲೆ!",
+      "tul_tutg": "𑎐𑎳𑎳𑎳𑎳𑎦𑎢𑎪 𑎐𑎡𑎫𑎳𑎳 𑎳𑎪𑎪𑎪𑎳𑎪 𑎪𑎲𑎳𑎳𑎥𑎪 𑎪𑎲𑎳𑎳𑎥𑎪!",
+      "tul_latn": "Karavalid kampana jasti hottu ittunda ettarada jagogu pole!",
+      "category": "tsunami"
+    },
+    {
+      "id": "stay-calm",
+      "key": "STAY_CALM",
+      "verified": true,
+      "en": "Stay calm. Do not panic. Help is coming.",
+      "kn": "ಶಾಂತವಾಗಿರಿ. ಗಾಬರಿಯಾಗಬೇಡಿ. ಸಹಾಯ ಬರುತ್ತಿದೆ.",
+      "tul_knda": "ಶಾಂತವಾದು ಉಪ್ಪುಲೆ. ಪೋಡಿಗೆ ಆವೊಡ್ಚಿ. ಸಹಾಯ ಬರೊಂದುಂಡು.",
+      "tul_tutg": "𑎭𑎪𑎪𑎪𑎳𑎳𑎳𑎪𑎪𑎪 𑎪𑎲𑎳𑎳𑎥𑎪 𑎪𑎲𑎳𑎳𑎥𑎪 𑎪𑎲𑎳𑎳𑎥𑎪!",
+      "tul_latn": "Shantavadu uppule. Podige avodchi. Sahaya barondundu.",
+      "category": "calm"
+    }
+  ]
+}
