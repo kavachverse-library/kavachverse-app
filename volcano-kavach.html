@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volcano Kavach | KavachVerse</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>body{font-family:system-ui;margin:0;padding:16px;background:#FFF5F5} .card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)} .btn{padding:10px 14px;border-radius:999px;border:1px solid #ddd;background:#111;color:#fff;cursor:pointer;margin:4px} .btn2{background:#fff;color:#111}</style>
+</head>
+<body data-page="mitra" data-shield="volcano" data-default-lang="en">
+<a href="index.html">← Home</a> | <a href="earthquake-kavach.html">🌍 Earthquake Kavach</a> | <a href="mitra.html">Mitra</a>
+<h1>🌋 Volcano Kavach</h1>
+<p><b>Disclaimer:</b> Automated feeds are informational with timestamps. Do NOT replace official NCS, NDMA, or local disaster authority orders.</p>
+
+<div class="card" id="volBanner" style="background:#E8F5E9;">
+  <h3 id="volTitle">Checking volcano distance...</h3>
+  <p id="volSub">Barren Island (Andaman) + Global reference list. Live USGS / Smithsonian via backend when online.</p>
+  <div id="volList"></div>
+</div>
+
+<div class="card"><h3>🛡️ Offline Guides — Ashfall / Lahar / Travel</h3><div id="sopCards">Loading...</div></div>
+
+<div class="card">
+  <h3>📝 107-Language Emergency Note</h3>
+  <div data-kavach-editor data-page="mitra" data-shield="volcano">
+    <div data-lang-picker></div>
+    <p data-lang-label>English</p>
+    <textarea data-lang-editor rows="6" style="width:100%;padding:12px;border-radius:12px;line-height:1.75;">Emergency Note: I am travelling. If ashfall / volcano alert, I need mask, water, shelter. My location:</textarea>
+    <div data-char-pad style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button class="btn" data-action="edit-lock">✏️ Edit</button>
+      <button class="btn" data-action="copy">📋 Copy</button>
+      <button class="btn btn2" data-action="paste">📥 Paste</button>
+      <button class="btn btn2" data-action="delete-selection">⌫ Delete</button>
+      <button class="btn btn2" data-action="clear-all">🗑️ Clear All</button>
+      <button class="btn btn2" data-action="undo">↩️ Undo</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mitra/load-languages.js"></script>
+<script src="js/mitra/knda-to-tigalari.js"></script>
+<script src="js/mitra/lang-editor.js"></script>
+<script src="js/mitra/geo-hazards.js"></script>
+<script>
+async function initVol(){
+  const loc = await KavachGeo.getLocation();
+  const list = KavachGeo.getVolcanoStatus(loc.lat, loc.lon);
+  const nearest = list[0];
+  const isFar = nearest.distanceKm > 300;
+  document.getElementById('volTitle').textContent = isFar ? '✅ No active volcano near your coordinates' : `⚠️ ${nearest.name} - ${nearest.distanceKm} km away - ${nearest.level}`;
+  document.getElementById('volSub').textContent = isFar ? 'Travel and Ashfall Preparedness Mode Active — Guides below, no panic.' : 'Alert Mode Active — Follow evacuation notes below.';
+  document.getElementById('volList').innerHTML = list.map(v=>`<div class="card"><b>${v.name} • ${v.country}</b><br>Level: ${v.level} • Distance: ${v.distanceKm} km<br>${v.mode}</div>`).join('');
+  try{ const r=await fetch('data/mitra/hazard-sop.json'); const j=await r.json();
+    document.getElementById('sopCards').innerHTML = j.volcano.map(c=>`<div class="card"><b>${c.key}</b><p>${c.en}</p><p>${c.kn}</p><p>${c.tul_knda}</p></div>`).join('');
+  }catch(e){}
+}
+initVol();
+</script>
+</body></html>
