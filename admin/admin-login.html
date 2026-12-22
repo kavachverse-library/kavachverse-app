@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Login | KavachVerse</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+<style>body{font-family:Poppins,system-ui;margin:0;background:#0B1020;color:#EAF2FF} .card{background:#141B34;border:1px solid #263154;border-radius:16px;padding:16px;margin:12px} input{width:100%;padding:12px;border-radius:10px;border:1px solid #263154;background:#0B1020;color:#fff;margin:6px 0;box-sizing:border-box} .btn{background:#FFD700;color:#111;border:0;padding:12px 16px;border-radius:999px;font-weight:800;cursor:pointer;width:100%;margin:6px 0} .btn2{background:#fff;color:#111} .small{font-size:12px;color:#9AA8C7} a{color:#FFD700}</style>
+</head><body>
+<a href="../index.html" style="display:inline-block;padding:14px;color:#FFD700;">← Home</a>
+<h1 style="text-align:center;">🛡️ KavachVerse<br><span style="font-size:16px;font-weight:400;">ADMIN LOGIN ONLY</span></h1>
+<p style="text-align:center;" class="small">Real Firebase Auth. No demo. No test OTP.</p>
+
+<div class="card" id="adminLoginSec">
+<h3>🛡️ Admin Login</h3>
+<input id="adminEmail" type="email" placeholder="Admin Email" autocomplete="email">
+<input id="adminPass" type="password" placeholder="Password" autocomplete="current-password">
+<button class="btn" onclick="adminLoginReal()">Login as Admin</button>
+<p class="small" id="loginMsg"></p>
+</div>
+
+<div class="card" id="addAdminSec">
+<h3>➕ Register New Admin</h3>
+<input id="newAdminName" placeholder="Full Name">
+<input id="newAdminEmail" type="email" placeholder="Email">
+<input id="newAdminPhone" placeholder="Phone">
+<input id="newAdminPass" type="password" placeholder="Password (min 6 chars)">
+<button class="btn" onclick="registerAdminReal()">Register Admin</button>
+<p class="small">Register creates Firebase Auth user + saves to Firestore `admins` collection.</p>
+</div>
+
+<div class="card" id="adminDash" style="display:none;">
+<h3>📊 Admin Dashboard</h3>
+<p id="adminInfo">Loading...</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;">
+<button class="btn btn2" onclick="loadMembersReal()">📋 View Members</button>
+<button class="btn btn2" onclick="location.href='../app/app-home.html'">📱 Open App</button>
+<button class="btn" onclick="adminLogout()">🚪 Logout Admin</button>
+</div>
+<div id="adminMembers" style="margin-top:12px;"></div>
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA3RtkFn390udz28cGyS0_zGdMmc-YVCu8",
+  authDomain: "kitabverse.firebaseapp.com",
+  projectId: "kitabverse",
+  storageBucket: "kitabverse.firebasestorage.app",
+  messagingSenderId: "918701492498",
+  appId: "1:918701492498:web:f2bdae6a46b1a2b3edcbcb"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const ADMIN_KEY = 'kavach_admin_session_v1';
+
+// If already logged in as admin, show dashboard
+auth.onAuthStateChanged(async (user)=>{
+  if(!user) return;
+  try{
+    const doc = await db.collection('admins').doc(user.uid).get();
+    if(doc.exists && doc.data().role==='admin'){
+      localStorage.setItem(ADMIN_KEY, JSON.stringify({email:user.email, uid:user.uid, role:'admin', time:Date.now()}));
+      document.getElementById('adminLoginSec').style.display='none';
+      document.getElementById('addAdminSec').style.display='none';
+      document.getElementById('adminDash').style.display='block';
+      document.getElementById('adminInfo').textContent='Logged in as: '+user.email+' | UID: '+user.uid;
+    } else {
+      // Not an admin - force logout, do NOT allow member to enter admin
+      document.getElementById('loginMsg').textContent='This account is NOT an admin. Access denied.';
+      await auth.signOut();
+      localStorage.removeItem(ADMIN_KEY);
+    }
+  }catch(e){ document.getElementById('loginMsg').textContent='Error: '+e.message; }
+});
+
+async function registerAdminReal(){
+  const name=document.getElementById('newAdminName').value.trim();
+  const email=document.getElementById('newAdminEmail').value.trim();
+  const phone=document.getElementById('newAdminPhone').value.trim();
+  const pass=document.getElementById('newAdminPass').value;
+  if(!name||!email||!pass) return alert('Fill Name, Email, Password');
+  if(pass.length<6) return alert('Password must be 6+ characters');
+  try{
+    const cred=await auth.createUserWithEmailAndPassword(email,pass);
+    await db.collection('admins').doc(cred.user.uid).set({name,email,phone,role:'admin',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    alert('Admin Registered: '+email+' — Now Login with same Email + Password');
+  }catch(e){ alert('Register Error: '+e.message); }
+}
+
+async function adminLoginReal(){
+  const email=document.getElementById('adminEmail').value.trim();
+  const pass=document.getElementById('adminPass').value;
+  const msg=document.getElementById('loginMsg');
+  if(!email||!pass){ msg.textContent='Enter Email + Password'; return; }
+  msg.textContent='Checking admin...';
+  try{
+    const cred=await auth.signInWithEmailAndPassword(email,pass);
+    const doc=await db.collection('admins').doc(cred.user.uid).get();
+    if(!doc.exists || doc.data().role!=='admin'){
+      msg.textContent='Access Denied: This account is NOT an admin.';
+      await auth.signOut();
+      localStorage.removeItem(ADMIN_KEY);
+      return;
+    }
+    msg.textContent='Admin verified. Loading dashboard...';
+    // onAuthStateChanged will show dashboard
+  }catch(e){ msg.textContent='Login Failed: '+e.message; }
+}
+
+async function loadMembersReal(){
+  const box=document.getElementById('adminMembers'); box.innerHTML='Loading members...';
+  try{
+    const snap=await db.collection('members').limit(50).get();
+    if(snap.empty){ box.innerHTML='<p class="small">No members found.</p>'; return; }
+    box.innerHTML='<b>Members (50 max):</b><br>'+snap.docs.map(d=>{ const m=d.data(); return `• ${m.name||'-'} | ${m.email||m.phone||'-'} | ID: ${m.memberId||d.id}`; }).join('<br>');
+  }catch(e){ box.innerHTML='Error: '+e.message; }
+}
+async function adminLogout(){ await auth.signOut(); localStorage.removeItem(ADMIN_KEY); location.href='admin-login.html'; }
+</script>
+</body></html>
