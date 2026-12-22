@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Aid Kavach | KavachVerse</title><link rel="stylesheet" href="css/fonts.css">
+<style>body{font-family:system-ui;margin:0;padding:16px;background:#F0F8FF} .card{background:#fff;border-radius:16px;padding:14px;margin:10px 0} .btn{padding:10px 14px;border-radius:999px;border:1px solid #ddd;background:#111;color:#fff;cursor:pointer;margin:4px} .btn2{background:#fff;color:#111} .emerg{background:#D32F2F;color:#fff;padding:14px;border-radius:16px;text-align:center}</style>
+</head><body>
+<a href="index.html">← Home</a> | <a href="earthquake-kavach.html">🌍 Earthquake</a> | <a href="volcano-kavach.html">🌋 Volcano</a> | <a href="mitra.html">Mitra</a>
+<h1>🩹 First Aid Kavach</h1>
+<div class="emerg"><b>🆘 SOS</b><br><a href="tel:108" style="color:#fff;font-size:22px;font-weight:800;">📞 Call 108</a> &nbsp;|&nbsp; <a href="tel:112" style="color:#fff;font-size:22px;font-weight:800;">📞 Call 112</a><br><button class="btn" onclick="KavachFirstAid.sos()">🆘 SOS Summary</button></div>
+<p><b>Disclaimer:</b> This is basic first aid, not medical advice. Call 108 / 112 or consult a doctor immediately.</p>
+<div class="card">
+  <b>🌍 Language — 107 Languages:</b>
+  <div data-lang-picker></div>
+  <p data-lang-label>English</p>
+  <p><small>✅ Verified: EN / KN / Tulu &nbsp;|&nbsp; 🌐 Online: All 107 auto-translate &nbsp;|&nbsp; 📴 Offline: English fallback</small></p>
+</div>
+<div class="card"><div id="faModuleBar" style="display:flex;flex-wrap:wrap;gap:8px;"></div><div id="faPanel">Loading First Aid...</div></div>
+<div class="card"><h3>📝 107-Language First Aid Note Box</h3>
+<div data-kavach-editor data-page="mitra" data-shield="first-aid">
+<div data-lang-picker></div><p data-lang-label>English</p>
+<textarea data-lang-editor id="faNote" rows="5" style="width:100%;padding:12px;border-radius:12px;">First Aid Note: Patient condition, time, what I did:</textarea>
+<div data-char-pad style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;"></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;"><button class="btn" data-action="edit-lock">✏️ Edit</button><button class="btn" data-action="copy">📋 Copy</button><button class="btn btn2" data-action="paste">📥 Paste</button><button class="btn btn2" data-action="delete-selection">⌫ Delete</button><button class="btn btn2" data-action="clear-all">🗑️ Clear All</button><button class="btn btn2" data-action="undo">↩️ Undo</button></div>
+</div></div>
+<script src="js/mitra/load-languages.js"></script>
+<script src="js/mitra/knda-to-tigalari.js"></script>
+<script src="js/mitra/lang-editor.js"></script>
+<script src="js/mitra/first-aid-kavach.js"></script>
+</body></html>
