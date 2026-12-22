@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earthquake Kavach | KavachVerse</title>
+<link rel="stylesheet" href="css/fonts.css">
+<style>body{font-family:system-ui;margin:0;padding:16px;background:#FFF8F0} .card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)} .btn{padding:10px 14px;border-radius:999px;border:1px solid #ddd;background:#111;color:#fff;cursor:pointer;margin:4px} .btn2{background:#fff;color:#111} .red{background:#D32F2F;color:#fff} .amber{background:#F57C00;color:#fff} .green{background:#388E3C;color:#fff} .script-tutg{font-family:'KavachTigalari',sans-serif;line-height:1.75}</style>
+</head>
+<body data-page="mitra" data-shield="earthquake" data-default-lang="en">
+<a href="index.html">← Home</a> | <a href="mitra.html">Mitra</a> | <a href="volcano-kavach.html">🌋 Volcano Kavach</a>
+<h1>🌍 Earthquake Kavach</h1>
+<p><b>Disclaimer:</b> Automated feeds are informational with timestamps. Do NOT replace official NCS, NDMA, or local disaster authority orders.</p>
+
+<div class="card">
+  <h3>📡 Live Tremor Summary</h3>
+  <p id="lastUpdated">Last Updated: Loading...</p>
+  <p id="locationLabel">Location: Detecting GPS...</p>
+  <label>District fallback: <select id="districtSelect"><option value="">Use GPS</option><option>Mangaluru</option><option>Dakshina Kannada</option><option>Puttur</option><option>Sullia</option><option>Belthangady</option><option>Udupi</option><option>Kodagu</option><option>Mumbai</option><option>Delhi</option><option>Guwahati</option></select></label>
+  <div id="eqList">Loading USGS + NCS...</div>
+  <button class="btn" onclick="speakSummary()">🔊 Speak Summary</button>
+  <button class="btn btn2" onclick="loadEQ()">↻ Refresh</button>
+</div>
+
+<div class="card">
+  <h3>🛡️ Offline SOP — Drop, Cover, Hold On</h3>
+  <div id="sopCards">Loading SOP...</div>
+</div>
+
+<div class="card">
+  <h3>🆘 107-Language SOS Composer</h3>
+  <p>Pre-filled with GPS. Edit → Copy → Share to family / rescue.</p>
+  <div data-kavach-editor data-page="mitra" data-shield="earthquake">
+    <div data-lang-picker></div>
+    <p data-lang-label>English</p>
+    <textarea data-lang-editor id="sosBox" rows="6" style="width:100%;padding:12px;border-radius:12px;line-height:1.75;">SOS! I need help! Earthquake! I am safe / I need rescue. My location:</textarea>
+    <div data-char-pad style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button class="btn" data-action="edit-lock">✏️ Edit</button>
+      <button class="btn" data-action="copy">📋 Copy</button>
+      <button class="btn btn2" data-action="copy-tag">🏷️ Copy + Tag</button>
+      <button class="btn btn2" data-action="copy-bilingual">🌐 Copy Bilingual</button>
+      <button class="btn btn2" data-action="paste">📥 Paste</button>
+      <button class="btn btn2" data-action="delete-selection">⌫ Delete</button>
+      <button class="btn btn2" data-action="clear-all">🗑️ Clear All</button>
+      <button class="btn btn2" data-action="undo">↩️ Undo</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/mitra/load-languages.js"></script>
+<script src="js/mitra/knda-to-tigalari.js"></script>
+<script src="js/mitra/lang-editor.js"></script>
+<script src="js/mitra/geo-hazards.js"></script>
+<script>
+let lastSummary = 'No earthquake data yet.';
+async function loadEQ(){
+  const sel = document.getElementById('districtSelect').value;
+  let loc = await KavachGeo.getLocation();
+  if(sel){ const d = KavachGeo.districtCoords(sel); if(d){ loc={lat:d.lat, lon:d.lon, source:'district:'+d.label}; } }
+  document.getElementById('locationLabel').textContent = `Location: ${loc.lat.toFixed(4)}, ${loc.lon.toFixed(4)} (${loc.source})`;
+  const data = await KavachGeo.getEarthquakeWithDistance(loc.lat, loc.lon);
+  document.getElementById('lastUpdated').textContent = `Last Updated: ${data.fetchedAtIST || 'Offline - using cached'} ${data.offline ? '• OFFLINE MODE' : '• ONLINE'}`;
+  const box = document.getElementById('sosBox');
+  if(box && !box.dataset.gpsAdded){ box.value += ` ${loc.lat.toFixed(4)}, ${loc.lon.toFixed(4)}`; box.dataset.gpsAdded='1'; }
+  if(!data.events.length){ document.getElementById('eqList').innerHTML = '<p>No M2.5+ events in India region in last 24h. Showing offline SOP.</p>'; lastSummary='No earthquake in India region in last 24 hours.'; return; }
+  lastSummary = `Nearest: ${data.events[0].place}, Magnitude ${data.events[0].magnitude}, ${data.events[0].distanceKm} km away, ${data.events[0].severity}.`;
+  document.getElementById('eqList').innerHTML = data.events.slice(0,8).map(ev=>`
+    <div class="card" style="border-left:6px solid ${KavachGeo.severityColor(ev.severity)}">
+      <b>${ev.severity} • M${ev.magnitude} • ${ev.distanceKm} km away</b><br>${ev.place}<br>Depth: ${ev.depth} km • ${ev.timeIST}<br><small>${ev.source} • ${ev.review}</small>
+    </div>`).join('');
+}
+async function loadSOP(){
+  try{
+    const r = await fetch('data/mitra/hazard-sop.json'); const j = await r.json();
+    document.getElementById('sopCards').innerHTML = j.earthquake.map(c=>`
+      <div class="card"><b>${c.key}</b><p>${c.en}</p><p>${c.kn}</p><p>${c.tul_knda}</p><p class="script-tutg">${c.tul_tutg_auto||''}</p></div>`).join('');
+  }catch(e){ document.getElementById('sopCards').textContent='Offline SOP loading...'; }
+}
+function speakSummary(){ const u = new SpeechSynthesisUtterance(lastSummary); u.lang='en-IN'; speechSynthesis.speak(u); }
+loadEQ(); loadSOP();
+document.getElementById('districtSelect').addEventListener('change', loadEQ);
+</script>
+</body></html>
