@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightning Kavach | KavachVerse</title>
+<style>body{font-family:Arial,system-ui;margin:0;background:#0B1020;color:#EAF2FF;text-align:center}.wrap{max-width:320px;margin:0 auto;padding:14px}.card{background:#141B34;border:1px solid #263154;border-radius:18px;padding:16px;margin:12px 0}.gold{border-color:#FFD700}.btn{display:inline-block;background:#FFD700;color:#111;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none;margin:5px}.btn2{background:#fff;color:#111}.small{font-size:13px;color:#9AA8C7}.logo{width:100%;border-radius:14px;background:#fff}</style>
+</head><body><div class="wrap">
+<a href="index.html">← Home</a> | <a href="app/app-home.html">📱 Apps</a>
+<img src="assets/logos/lightning-kavach.png" onerror="this.style.display='none'" class="logo">
+<h1>⚡ Lightning Kavach</h1><p class="small">When Thunder Roars, Go Indoors</p>
+<div class="card gold"><b>🌦️ Live Lightning Weather</b><p class="small" id="weather">Checking storm...</p><p class="small">30-30 Rule: Flash to Bang &lt; 30 sec = Go Inside. Wait 30 min after last thunder.</p><a class="btn" href="https://www.imd.gov.in" target="_blank">IMD Lightning Alert</a><a class="btn btn2" href="https://www.lightningmaps.org" target="_blank">⚡ Live Lightning Map</a></div>
+<div class="card"><b>🛡️ SOP — Lightning</b><p style="text-align:left;font-size:14px;line-height:1.7">1. Go inside building / car immediately<br>2. Do not stand under tree / open field / water<br>3. Stay away from metal, wires, taps<br>4. If outside, crouch low, feet together, ears covered<br>5. If someone struck — Call 112, CPR if needed, they are not charged</p></div>
+<div class="card"><b>🤖 AI Tools</b><br><a class="btn" href="js/mitra/translate.html?from=lightning">🌐 AI Translate</a><button class="btn btn2" onclick="alert('AI Lens: Point at sky / cloud — dark cumulonimbus = storm risk.')">📷 AI Lens — Cloud Check</button><br><a class="btn" href="cyclone-kavach.html">🌪️ Cyclone</a><a class="btn btn2" href="flood-kavach.html">🌊 Flood</a></div>
+<p class="small">© KavachVerse • Lightning Kavach</p></div>
+<script>
+fetch('https://api.open-meteo.com/v1/forecast?latitude=20.59&longitude=78.96&current=temperature_2m,precipitation,wind_speed_10m&hourly=precipitation_probability&timezone=auto').then(r=>r.json()).then(d=>{document.getElementById('weather').textContent='Temp: '+d.current.temperature_2m+'°C • Rain: '+d.current.precipitation+'mm • Wind: '+d.current.wind_speed_10m+' km/h — If dark clouds + wind, stay inside.'}).catch(()=>{document.getElementById('weather').textContent='Offline — If thunder heard, go inside immediately.'});
+</script></body></html>
