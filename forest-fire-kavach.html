@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forest Fire Kavach | KavachVerse</title>
+<style>body{font-family:Arial,system-ui;margin:0;background:#0B1020;color:#EAF2FF;text-align:center}.wrap{max-width:320px;margin:0 auto;padding:14px}.card{background:#141B34;border:1px solid #263154;border-radius:18px;padding:16px;margin:12px 0}.gold{border-color:#FFD700}.btn{display:inline-block;background:#FFD700;color:#111;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none;margin:5px}.btn2{background:#fff;color:#111}.small{font-size:13px;color:#9AA8C7}.logo{width:100%;border-radius:14px;background:#fff}.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}select,input{width:100%;padding:10px;border-radius:10px;border:1px solid #263154;background:#0B1020;color:#fff;margin:6px 0}</style>
+</head><body><div class="wrap">
+<a href="index.html">← Home</a> | <a href="app/app-home.html">📱 Apps</a>
+<img src="assets/logos/forest-fire-kavach.png" onerror="this.style.display='none'" class="logo">
+<h1>🔥🌳 Forest Fire Kavach</h1><p class="small">Protect Forest, Protect Life</p>
+
+<!-- WEATHER HOOK -->
+<div class="card gold"><b>🌦️ Weather + Fire Risk</b><p class="small" id="weather">Checking fire weather...</p><a class="btn" href="https://www.imd.gov.in" target="_blank">IMD Weather</a><a class="btn btn2" href="https://www.google.com/maps/search/forest+fire+near+me" target="_blank">📍 Map</a></div>
+
+<!-- SOP -->
+<div class="card"><b>🛡️ SOP — If Forest Fire Near You</b><p style="text-align:left;font-size:14px;line-height:1.7">1. Do not run uphill — fire moves fast uphill<br>2. Move sideways / downhill to clear area / water<br>3. Cover nose-mouth with wet cloth<br>4. Call 112 / Forest Dept: 1926<br>5. Do NOT go to take photos</p></div>
+
+<!-- AI MODULES -->
+<div class="card"><b>🤖 AI Tools</b><div class="row">
+<a class="btn" href="js/mitra/translate.html?from=forest-fire">🌐 AI Translate</a>
+<button class="btn btn2" onclick="alert('AI Lens: Point camera at smoke / tree / fire sign. Coming in Van Kavach camera.')">📷 AI Lens — Smoke / Hazard Check</button>
+<button class="btn" onclick="alert('Away & Home Mode: Alert family when you enter forest zone. Privacy Mode ON — location only with family.')">🏠 Away & Home Mode</button>
+<button class="btn btn2" onclick="alert('Multi-Video Preview: Forest + Fire + Van cameras in one view — inside Van Kavach.')">🎥 Multi-Video Preview</button>
+</div>
+<p class="small">Translate uses your existing Mitra flow. Lens / Camera inside Van Kavach.</p></div>
+
+<!-- DASHBOARD + REMINDER -->
+<div class="card"><b>📊 Data Dashboard</b><p class="small">Black Box / Sense Shield / SOS Logs</p><a class="btn btn2" href="sos-kavach.html">🆘 SOS Logs</a><a class="btn btn2" href="sense-shield.html">🧠 Sense Shield Logs</a>
+<br><br><b>⏰ AI Reminder / To-Do</b><input id="todo" placeholder="e.g. Carry water, mask, power bank"><button class="btn" onclick="addTodo()">+ Add Checklist</button><ul id="todoList" style="text-align:left;font-size:14px"></ul></div>
+
+<!-- CROSS LINKS -->
+<div class="card"><b>🔗 Related Shields</b><div class="row"><a class="btn btn2" href="van-kavach.html">🌳 Van Kavach</a><a class="btn btn2" href="fire-kavach.html">🔥 Fire Kavach</a><a class="btn btn2" href="heatwave-kavach.html">☀️ Heatwave</a><a class="btn btn2" href="sos-kavach.html">🆘 SOS</a></div></div>
+<p class="small">© KavachVerse • Forest Fire Kavach</p></div>
+<script>
+function addTodo(){let v=document.getElementById('todo').value;if(!v)return;let li=document.createElement('li');li.textContent='✅ '+v;document.getElementById('todoList').appendChild(li);document.getElementById('todo').value='';localStorage.setItem('forestTodo',document.getElementById('todoList').innerHTML)}
+document.getElementById('todoList').innerHTML=localStorage.getItem('forestTodo')||'';
+fetch('https://api.open-meteo.com/v1/forecast?latitude=20.59&longitude=78.96&current=temperature_2m,wind_speed_10m,relative_humidity_2m&timezone=auto').then(r=>r.json()).then(d=>{document.getElementById('weather').textContent='Temp: '+d.current.temperature_2m+'°C • Wind: '+d.current.wind_speed_10m+' km/h • Humidity: '+d.current.relative_humidity_2m+'% — High wind + Low humidity = High Fire Risk'}).catch(()=>{document.getElementById('weather').textContent='Offline — Check IMD. High wind + dry = High Risk'});
+</script></body></html>
