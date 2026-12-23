@@ -9,7 +9,7 @@
 <div class="card"><b>💊 My Health Profile (Offline)</b><br>Name: <input placeholder="Full Name"><br>Blood Group: <select><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select><br>Allergies: <input placeholder="e.g. Penicillin, Dust"><br>Medicines: <textarea placeholder="Daily medicines + dose"></textarea><br>Conditions: <input placeholder="Diabetes, BP, Asthma..."><br>Emergency Contact: <input placeholder="Name + Phone"></div>
 <div class="card"><b>🏥 Nearest Facility</b><br><a href="first-aid-kavach.html" style="color:#FFD700">→ Open First Aid Kavach</a><br>Nearest Hospital: <input placeholder="Hospital name"></div>
 <a class="btn" href="#" onclick="sendSOS()">🆘 Send Health SOS</a>
-<textarea id="sosText">SOS! Medical Emergency! I need help! My location: </textarea>
-<p style="text-align:center">Ambulance: 108 | Emergency: 112</p>
-<a href="app-home.html" style="color:#FFD700">← Back to Home</a>
+<textarea id="sosText">SOS! Medical Emergency! I need help! My Location: </textarea>
+<p style="text-align:center">Ambulance: 108<br>Emergency: 112</p>
+<a href="app-home.html" style="color:#FFD700">← Back To Home</a>
 <script>let lat='',lng=''; if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude.toFixed(4);lng=p.coords.longitude.toFixed(4);document.getElementById('sosText').value=`SOS! Medical Emergency! I need help! My location: https://maps.google.com/?q=${lat},${lng}`;});} function sendSOS(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('sosText').value));}</script></body></html>
