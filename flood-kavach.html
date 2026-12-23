@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flood Kavach - KavachVerse</title>
+<link rel="preload" href="../fonts/Mallige_Unicode_v2.ttf" as="font" type="font/ttf" crossorigin>
+<style>body{font-family:system-ui;background:#001a33;color:#fff;margin:0;padding:16px} .card{background:#0a2a4d;padding:16px;border-radius:14px;margin:12px 0} .btn{display:block;background:#FFD700;color:#000;text-align:center;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px 0} .logo{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto} @font-face{font-family:"Mallige Unicode";src:url("../fonts/Mallige_Unicode_v2.ttf") format("truetype");font-display:swap} .tulu-unicode{font-family:"Mallige Unicode",sans-serif}</style></head>
+<body>
+<img src="../assets/logos/flood.png" class="logo" onerror="this.style.display='none'">
+<h2 style="text-align:center" data-i18n="title">🌊 Flood Kavach</h2>
+<p style="text-align:center">Evacuation • Water Safety • Power Shutoff</p>
+<select id="langSelect" style="width:100%;padding:10px;border-radius:8px"><option value="en">English</option><option value="hi">Hindi</option><option value="kn">Kannada</option><option value="tulu">Tulu (Tigalari)</option><option value="mr">Marathi</option></select>
+
+<div class="card"><b>⚠️ Flood SOP - Offline Ready</b><div id="sopBox">Loading...</div></div>
+<div class="card"><b>✅ Flood Kit Checklist</b><br>☐ Drinking water 3L/person/day x 3 days<br>☐ Dry food, torch, power bank<br>☐ Medicines, ID, cash in waterproof bag<br>☐ Turn OFF main power + gas before leaving<br>☐ Do NOT walk/drive through flowing water - 6 inch water can knock you down</div>
+<div class="card"><b>📍 Evacuation</b><br>Level: <select style="width:100%;padding:8px"><option>Water below knee - Stay alert</option><option>Water at waist - Evacuate NOW</option><option>Water rising fast - Go to roof + Call 112</option></select><br><br>Nearest Shelter: <input placeholder="Enter shelter / school name" style="width:100%;padding:10px;border-radius:8px"></div>
+<a class="btn" href="#" onclick="sendSOS()">🆘 SEND FLOOD SOS</a>
+<textarea id="sosText" style="width:100%;height:90px;border-radius:8px;padding:10px">SOS! Flood! I need help! My location: </textarea>
+<p style="text-align:center">Emergency: 112 | Flood Helpline: 1070 | NDRF: 9711077372</p>
+<a href="app-home.html" style="color:#FFD700">← Back to Home</a>
+<script>
+const FALLBACK="1. Move to higher ground immediately. 2. Turn OFF power/gas. 3. Do NOT enter flood water. 4. Call 112 / 1070. 5. Wait for rescue on roof if trapped.";
+document.getElementById('sopBox').innerHTML=FALLBACK;
+let lat='',lng=''; if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude.toFixed(4);lng=p.coords.longitude.toFixed(4);document.getElementById('sosText').value=`SOS! Flood! I need help! My location: https://maps.google.com/?q=${lat},${lng}`;});}
+function sendSOS(){let t=document.getElementById('sosText').value; window.open('https://wa.me/?text='+encodeURIComponent(t));}
+</script></body></html>
