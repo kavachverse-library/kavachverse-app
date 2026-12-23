@@ -3,53 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tulu Tigalari Keyboard - KavachVerse</title>
+<title>Tulu Tigalari Keyboard</title>
 <style>
 body{font-family:system-ui;background:#0a1a0a;color:#fff;margin:0;padding:16px}
 @font-face{font-family:"Mallige Unicode";src:url("fonts/Mallige_Unicode_v2.ttf") format("truetype"),url("fonts/tulu-tigalari.woff2") format("woff2");font-display:swap}
-@font-face{font-family:"Tulu Tigalari";src:url("fonts/tulu-tigalari.woff2") format("woff2"),url("fonts/Mallige_Unicode_v2.ttf") format("truetype");font-display:swap}
-.tulu{font-family:"Mallige Unicode","Tulu Tigalari",sans-serif;font-size:28px;line-height:1.6}
+.tulu{font-family:"Mallige Unicode",sans-serif;font-size:28px;line-height:1.6}
 textarea{width:100%;height:150px;border-radius:12px;padding:14px;font-size:26px;background:#fff;color:#000;box-sizing:border-box}
 .kb{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
-.kb button{padding:14px 4px;border-radius:10px;border:0;background:#1a3a1a;color:#fff;font-family:"Mallige Unicode","Tulu Tigalari",sans-serif;font-size:22px;cursor:pointer}
+.kb button{padding:8px 2px;border-radius:10px;border:0;background:#1a3a1a;color:#fff;cursor:pointer;line-height:1.2}
 .kb button:active{background:#FFD700;color:#000}
-.btn{display:block;background:#FFD700;color:#000;text-align:center;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px 0;border:0;width:100%;cursor:pointer;box-sizing:border-box}
-.small{font-size:13px;opacity:.8;text-align:center}
+.kb .t{font-family:"Mallige Unicode",sans-serif;font-size:24px;display:block}
+.kb .e{font-size:11px;opacity:.8;display:block;font-family:system-ui}
+.btn{display:block;background:#FFD700;color:#000;text-align:center;padding:14px;border-radius:10px;font-weight:bold;margin:10px 0;border:0;width:100%;box-sizing:border-box}
+.small{font-size:12px;opacity:.7;text-align:center}
 </style>
 </head>
 <body>
 <h2 style="text-align:center">✍️ Tulu Tigalari Keyboard</h2>
-<p class="small">Font: Mallige Unicode • Keyboard: AccTantra_Unicode • By Prahlad Prasad Tantry</p>
-
-<textarea id="tuluBox" class="tulu" placeholder="Type here in Tulu-Tigalari..."></textarea>
-
+<textarea id="tuluBox" class="tulu" placeholder="Type here..."></textarea>
 <div style="display:flex;gap:8px">
 <button class="btn" onclick="copyText()" style="flex:1">📋 Copy</button>
 <button class="btn" onclick="clearText()" style="flex:1;background:#fff">🗑️ Clear</button>
 <button class="btn" onclick="insertSpace()" style="flex:1">Space</button>
 </div>
-
 <div class="kb" id="kb"></div>
-
-<div style="background:#123a12;padding:14px;border-radius:12px;margin-top:16px">
-<b>⌨️ For Real Typing in Phone / PC (Keyman + .kmx):</b><br><br>
-1. Install <b>Keyman App</b> from Play Store / keyman.com<br>
-2. Download <b>AccTantra_Unicode.kmx</b> from TantryTuluFonts repo — also saved in our <b>keyboards/</b> folder<br>
-3. In Keyman → Add Keyboard → Select AccTantra_Unicode → Type in any app<br><br>
-<a href="https://github.com/TantryTuluFonts" style="color:#FFD700">→ Open TantryTuluFonts GitHub</a><br>
-<a href="https://keyman.com" style="color:#FFD700">→ Download Keyman</a>
+<div style="background:#123a12;padding:12px;border-radius:12px;margin-top:14px;font-size:14px">
+<b>⌨️ Keyman:</b> Download <b>Tulu.AccTantra.kmx</b> v1.4.2 → Open with Keyman 15.0+ → Type in any app.<br>
+<a href="https://github.com/TantryTuluFonts" style="color:#FFD700">TantryTuluFonts</a> • <a href="https://keyman.com" style="color:#FFD700">Keyman</a>
 </div>
-
-<p class="small">Box Settings — Font Size, Box Height — will be made proper later.<br>Credit: Prahlad Prasad Tantry • Tantry Tulu Font Foundry • SIL OFL 1.1</p>
-<a href="app-home.html" style="color:#FFD700">← Back to Home</a>
-
+<p class="small">Mallige Unicode • AccTantra_Unicode • Prahlad Prasad Tantry</p>
+<a href="app-home.html" style="color:#FFD700">← Back</a>
 <script>
-const keys=["𑎠","𑎡","𑎢","𑎣","𑎤","𑎥","𑎦","𑎧","𑎨","𑎩","𑎪","𑎫","𑎬","𑎭","𑎮","𑎯","𑎰","𑎱","𑎲","𑎳","𑎴","𑎵","𑎶","𑎷","𑎸","𑎹","𑎺","𑎻","𑎼","𑎽","𑎾","𑎿","𑏀","𑏁","𑏂","𑏃","𑏄","𑏅","𑏆","𑏇","𑏈","𑏉","𑏊","𑏋","𑏌","𑏍","𑏎","𑏏","𑏐"];
+// Tulu + English below — AccTantra mapping
+// If any English letter mapping is off vs Prahlad's .kmn, we correct in next step from .kmn file
+const keys=[
+{t:"𑎠",e:"a"},{t:"𑎡",e:"aa"},{t:"𑎢",e:"i"},{t:"𑎣",e:"ii"},{t:"𑎤",e:"u"},{t:"𑎥",e:"uu"},{t:"𑎦",e:"ru"},
+{t:"𑎧",e:"ruu"},{t:"𑎨",e:"e"},{t:"𑎩",e:"ee"},{t:"𑎪",e:"ai"},{t:"𑎫",e:"o"},{t:"𑎬",e:"oo"},{t:"𑎭",e:"au"},
+{t:"𑎮",e:"ka"},{t:"𑎯",e:"kha"},{t:"𑎰",e:"ga"},{t:"𑎱",e:"gha"},{t:"𑎲",e:"nga"},{t:"𑎳",e:"cha"},{t:"𑎴",e:"chha"},
+{t:"𑎵",e:"ja"},{t:"𑎶",e:"jha"},{t:"𑎷",e:"nya"},{t:"𑎸",e:"ta"},{t:"𑎹",e:"tha"},{t:"𑎺",e:"da"},{t:"𑎻",e:"dha"},
+{t:"𑎼",e:"na"},{t:"𑎽",e:"ta"},{t:"𑎾",e:"tha"},{t:"𑎿",e:"da"},{t:"𑏀",e:"dha"},{t:"𑏁",e:"na"},{t:"𑏂",e:"pa"},
+{t:"𑏃",e:"pha"},{t:"𑏄",e:"ba"},{t:"𑏅",e:"bha"},{t:"𑏆",e:"ma"},{t:"𑏇",e:"ya"},{t:"𑏈",e:"ra"},{t:"𑏉",e:"la"},
+{t:"𑏊",e:"va"},{t:"𑏋",e:"sha"},{t:"𑏌",e:"sa"},{t:"𑏍",e:"ha"},{t:"𑏎",e:"lla"},{t:"𑏏",e:"zha"},{t:"𑏐",e:"a"}
+];
 const kb=document.getElementById('kb');
 keys.forEach(k=>{
 let b=document.createElement('button');
-b.textContent=k;
-b.onclick=()=>{let t=document.getElementById('tuluBox');t.value+=k;t.focus();}
+b.innerHTML=`<span class="t">${k.t}</span><span class="e">${k.e}</span>`;
+b.onclick=()=>{let t=document.getElementById('tuluBox');t.value+=k.t;t.focus();}
 kb.appendChild(b);
 });
 function insertSpace(){document.getElementById('tuluBox').value+=' ';}
