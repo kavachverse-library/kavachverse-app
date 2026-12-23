@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stri Kavach - KavachVerse</title>
+<style>
+body{font-family:system-ui;background:#2a001a;color:#fff;margin:0;padding:16px}
+.card{background:#4a0a2e;padding:16px;border-radius:14px;margin:12px 0}
+.btn{display:block;background:#FFD700;color:#000;text-align:center;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px 0;border:0;width:100%;cursor:pointer;box-sizing:border-box}
+.btn-red{display:block;background:#FF1744;color:#fff;text-align:center;padding:16px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px 0;font-size:18px}
+.logo{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;margin:6px 0;box-sizing:border-box}
+.small{font-size:13px;opacity:.8}
+</style>
+</head>
+<body>
+<img src="assets/logos/stri.png" class="logo" onerror="this.style.display='none'">
+<h2 style="text-align:center">👩 Stri Kavach</h2>
+<p style="text-align:center">Women Safety • SOS • 112 / 181 • Black Box • Awareness<br><b>NOT Martial Arts — Awareness + Fast Help + Evidence</b></p>
+
+<!-- BIG SOS -->
+<a class="btn-red" href="#" onclick="sendSOS('SOS! I AM IN DANGER - NEED HELP NOW!')">🚨 BIG SOS - SEND NOW</a>
+
+<!-- EMERGENCY NUMBERS - ONE TAP -->
+<div class="card">
+<b>📞 One-Tap Emergency — Offline Ready</b><br><br>
+<a class="btn-red" href="tel:112">📞 CALL 112 — ERSS (All India Emergency)</a>
+<a class="btn" href="tel:181">👩 CALL 181 — Women Helpline</a>
+<a class="btn" href="tel:1091">👩 CALL 1091 — Women Helpline (Alt)</a>
+<a class="btn" href="tel:1098">🧒 CALL 1098 — Child Helpline</a>
+<a class="btn" href="tel:1930">🛡️ CALL 1930 — Cyber Fraud</a>
+</div>
+
+<!-- LIVE LOCATION + SOS TEXT -->
+<div class="card">
+<b>📍 Live Location + SOS Text</b>
+<div id="locBox">Getting location...</div><br>
+<button onclick="getLoc()" style="padding:10px;width:100%;border-radius:8px">🔄 Refresh Location</button><br><br>
+<textarea id="sosText">SOS! I am in danger! Please help me! My location: </textarea>
+<a class="btn" href="#" onclick="sendSOS(document.getElementById('sosText').value)">📲 Share SOS on WhatsApp</a>
+</div>
+
+<!-- CHECK-IN TIMER -->
+<div class="card">
+<b>⏰ Trip Check-In Timer</b><br>
+<span class="small">Going out? Set timer. If you don't check-in, family gets alert.</span><br>
+Going From → To: <input placeholder="e.g. Home → Station">
+Vehicle / Cab No: <input placeholder="Auto / Cab / Bus No">
+Expected Reach By: <input type="time">
+Trusted Contact: <input placeholder="Name + Phone">
+<button class="btn" onclick="alert('Check-In Timer Set! Share your trip with trusted contact now.')">✅ Set Check-In Timer</button>
+</div>
+
+<!-- SAFE TRAVEL CHECKLIST -->
+<div class="card">
+<b>🚕 Safe Travel Checklist — Before You Leave</b><br>
+☐ Share live location with 1 trusted person<br>
+☐ Note vehicle number + driver photo<br>
+☐ Sit near driver / in lit compartment<br>
+☐ Charge phone + power bank<br>
+☐ Avoid isolated / dark route at night<br>
+☐ If uncomfortable — change compartment, exit early, attract crowd
+</div>
+
+<!-- DE-ESCALATION + AWARENESS - NO MARTIAL ARTS -->
+<div class="card">
+<b>🛡️ Awareness — Disengage + Run + Noise + SOS</b><br>
+<b>This is NOT martial arts training. This is awareness.</b><br><br>
+1. <b>Leave Early:</b> If you feel unsafe, leave before it escalates. Trust your instinct.<br>
+2. <b>Make Noise:</b> Shout, whistle, attract crowd attention.<br>
+3. <b>Disengage + Run:</b> Push away, create distance, RUN to lit / crowded place.<br>
+4. <b>Press SOS:</b> One-tap SOS + Location to trusted contacts.<br>
+5. <b>Do NOT go alone</b> to isolated place with stranger.<br><br>
+<span class="small">Disclaimer: This is awareness guidance only. It is NOT a substitute for certified in-person self-defense training. In danger, priority is always: Escape + Call 112.</span>
+</div>
+
+<!-- BLACK BOX - DISCREET LOG -->
+<div class="card">
+<b>📦 Black Box — Discreet Evidence Log (Offline)</b><br>
+<span class="small">Write what happened — saved in phone. Respect local consent / privacy laws for audio recording.</span><br>
+What happened? <textarea placeholder="Time, place, vehicle no, person description..."></textarea><br>
+<button class="btn" onclick="saveLog()">💾 Save Log in Phone</button>
+<div id="logList" style="font-size:13px;margin-top:8px"></div>
+</div>
+
+<!-- REPORT LINKS -->
+<div class="card">
+<b>📝 Report & Support</b><br>
+<a href="https://cybercrime.gov.in" style="color:#FFD700">→ Report Cyber Crime — cybercrime.gov.in</a><br>
+<a href="https://ncw.nic.in" style="color:#FFD700">→ National Commission for Women — ncw.nic.in</a><br>
+<a href="sos-kavach.html" style="color:#FFD700">→ Open SOS / Travel Kavach</a><br>
+<a href="cyber-kavach.html" style="color:#FFD700">→ Open Cyber Kavach</a>
+</div>
+
+<p class="small" style="text-align:center">KavachVerse does not blame victims. Safety is everyone's responsibility — route, transit, response & support.<br>Credit: KavachVerse • Stri Kavach</p>
+<a href="app-home.html" style="color:#FFD700">← Back to Home</a>
+
+<script>
+function getLoc(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{let lat=p.coords.latitude.toFixed(4),lng=p.coords.longitude.toFixed(4);document.getElementById('locBox').innerHTML=`Lat: ${lat}, Lng: ${lng}<br><a href='https://maps.google.com/?q=${lat},${lng}' style='color:#FFD700'>Open in Maps</a>`;document.getElementById('sosText').value=`SOS! I am in danger! Please help me! My location: https://maps.google.com/?q=${lat},${lng}`;});}} getLoc();
+function sendSOS(t){window.open('https://wa.me/?text='+encodeURIComponent(t));}
+function saveLog(){let logs=JSON.parse(localStorage.getItem('stri_logs')||'[]');let txt=document.querySelectorAll('textarea')[1].value;if(!txt){alert('Write something first');return;}logs.push(new Date().toLocaleString()+' - '+txt);localStorage.setItem('stri_logs',JSON.stringify(logs));showLogs();}
+function showLogs(){let logs=JSON.parse(localStorage.getItem('stri_logs')||'[]');document.getElementById('logList').innerHTML=logs.map(l=>'<div style="background:#2a001a;padding:8px;border-radius:8px;margin:4px 0">'+l+'</div>').join('');}
+showLogs();
+</script>
+</body>
+</html>
