@@ -9,6 +9,6 @@
 <div class="card"><b>👵 High Risk</b><br>Elderly, babies, outdoor workers, pregnant women — check on them twice a day.</div>
 <a class="btn" href="#" onclick="sendSOS()">🆘 Send Heat SOS</a>
 <textarea id="sosText" style="width:100%;height:90px;border-radius:8px;padding:10px">SOS! Heatstroke! I need help! My location: </textarea>
-<p style="text-align:center">Ambulance: 108 | Emergency: 112</p>
-<a href="app-home.html" style="color:#FFD700">← Back to Home</a>
+<p style="text-align:center">Ambulance: 108<br>Emergency: 112</p>
+<a href="app-home.html" style="color:#FFD700">← Back To Home</a>
 <script>let lat='',lng=''; if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude.toFixed(4);lng=p.coords.longitude.toFixed(4);document.getElementById('sosText').value=`SOS! Heatstroke! I need help! My location: https://maps.google.com/?q=${lat},${lng}`;});} function sendSOS(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('sosText').value));}</script></body></html>
