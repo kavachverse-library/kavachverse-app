@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landslide Kavach - KavachVerse</title>
+<style>body{font-family:system-ui;background:#1a2a00;color:#fff;margin:0;padding:16px} .card{background:#2a3a10;padding:16px;border-radius:14px;margin:12px 0} .btn{display:block;background:#FFD700;color:#000;text-align:center;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px 0} .logo{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto}</style></head>
+<body>
+<img src="../assets/logos/landslide.png" class="logo" onerror="this.style.display='none'">
+<h2 style="text-align:center">⛰️ Landslide Kavach</h2><p style="text-align:center">Hills • Heavy Rain • Road Block • Evacuation</p>
+<div class="card"><b>⛰️ Landslide SOP</b><br>1. If heavy rain + cracks in ground / wall → LEAVE house NOW. 2. Do NOT cross landslide area. 3. Move to higher, stable ground sideways from slide path. 4. Listen for unusual rumbling / falling rocks. 5. Call 112 / 1070, warn neighbours.</div>
+<div class="card"><b>⚠️ Warning Signs</b><br>☐ New cracks in floor / wall<br>☐ Doors/windows suddenly jam<br>☐ Sound of rocks falling<br>☐ Water suddenly muddy / trees tilting<br><b>If 2+ signs → EVACUATE</b></div>
+<div class="card"><b>🚧 Road Status</b><br>My Route: <input placeholder="e.g. Mangaluru - Puttur Ghat" style="width:100%;padding:10px;border-radius:8px"><br>Status: <select style="width:100%;padding:10px"><option>Open</option><option>Partial Block</option><option>Fully Blocked - Use Alternate</option></select></div>
+<a class="btn" href="#" onclick="sendSOS()">🆘 SEND LANDSLIDE SOS</a>
+<textarea id="sosText" style="width:100%;height:90px;border-radius:8px;padding:10px">SOS! Landslide! Road blocked / Trapped! My location: </textarea>
+<p style="text-align:center">Emergency: 112 | Disaster: 1070</p>
+<a href="app-home.html" style="color:#FFD700">← Back to Home</a>
+<script>let lat='',lng=''; if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude.toFixed(4);lng=p.coords.longitude.toFixed(4);document.getElementById('sosText').value=`SOS! Landslide! I need help! My location: https://maps.google.com/?q=${lat},${lng}`;});} function sendSOS(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('sosText').value));}</script></body></html>
