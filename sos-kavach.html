@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOS Travel Kavach - KavachVerse</title>
+<style>body{font-family:system-ui;background:#1a0000;color:#fff;margin:0;padding:16px} .card{background:#3a0a0a;padding:16px;border-radius:14px;margin:12px 0} .btn{display:block;background:#FF0000;color:#fff;text-align:center;padding:16px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px 0;font-size:18px} .btn2{display:block;background:#FFD700;color:#000;text-align:center;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px 0} .logo{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto} input,select,textarea{width:100%;padding:10px;border-radius:8px;margin:6px 0}</style></head>
+<body>
+<img src="../assets/logos/sos.png" class="logo" onerror="this.style.display='none'">
+<h2 style="text-align:center">🆘 SOS / Travel Kavach</h2><p style="text-align:center">One Tap SOS • Live Location • Travel Safety</p>
+<div class="card"><b>👤 My Travel Profile</b><br>Name: <input placeholder="Full Name"><br>Travelling From → To: <input placeholder="e.g. Mumbai → Mangaluru"><br>Vehicle / Train No: <input placeholder="Bus / Train / Flight No"><br>Emergency Contact 1: <input placeholder="Name + Phone"><br>Emergency Contact 2: <input placeholder="Name + Phone"><br>Share my trip with family? ☐ Yes</div>
+<div class="card"><b>📍 Live Location</b><div id="locBox">Getting location...</div><br><button onclick="getLoc()" style="padding:10px;width:100%;border-radius:8px">🔄 Refresh Location</button></div>
+<a class="btn" href="#" onclick="sendSOS('I AM IN DANGER - NEED HELP NOW')">🚨 BIG SOS - SEND NOW</a>
+<textarea id="sosText">SOS! I am in danger! Please help me! My location: </textarea>
+<a class="btn2" href="#" onclick="sendSOS(document.getElementById('sosText').value)">📲 Share SOS on WhatsApp</a>
+<a class="btn2" href="tel:112">📞 CALL 112</a>
+<a class="btn2" href="tel:108">🚑 CALL 108 Ambulance</a>
+<a class="btn2" href="tel:1091">👩 Women Helpline 1091</a>
+<a class="btn2" href="tel:1098">🧒 Child Helpline 1098</a>
+<a href="app-home.html" style="color:#FFD700">← Back to Home</a>
+<script>function getLoc(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{let lat=p.coords.latitude.toFixed(4),lng=p.coords.longitude.toFixed(4);document.getElementById('locBox').innerHTML=`Lat: ${lat}, Lng: ${lng}<br><a href='https://maps.google.com/?q=${lat},${lng}' style='color:#FFD700'>Open in Maps</a>`;document.getElementById('sosText').value=`SOS! I am in danger! Please help me! My location: https://maps.google.com/?q=${lat},${lng}`;});}} getLoc(); function sendSOS(t){window.open('https://wa.me/?text='+encodeURIComponent(t));}</script></body></html>
