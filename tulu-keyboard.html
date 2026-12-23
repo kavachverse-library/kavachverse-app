@@ -21,14 +21,19 @@ textarea{width:100%;height:150px;border-radius:12px;padding:14px;font-size:26px;
 <body>
 <h2 style="text-align:center">✍️ Tulu Tigalari Keyboard</h2>
 <textarea id="tuluBox" class="tulu" placeholder="Type here..."></textarea>
-<div style="display:flex;gap:8px">
-<button class="btn" onclick="copyText()" style="flex:1">📋 Copy</button>
-<button class="btn" onclick="clearText()" style="flex:1;background:#fff">🗑️ Clear</button>
-<button class="btn" onclick="insertSpace()" style="flex:1">Space</button>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button class="btn" onclick="undoText()" style="flex:1;min-width:60px">↩️ Undo</button>
+<button class="btn" onclick="redoText()" style="flex:1;min-width:60px">↪️ Redo</button>
+<button class="btn" onclick="cutText()" style="flex:1;min-width:60px">✂️ Cut</button>
+<button class="btn" onclick="copyText()" style="flex:1;min-width:60px">📋 Copy</button>
+<button class="btn" onclick="pasteText()" style="flex:1;min-width:60px">📥 Paste</button>
+<button class="btn" onclick="selectAllText()" style="flex:1;min-width:60px">🔲 Select All</button>
+<button class="btn" onclick="clearText()" style="flex:1;min-width:60px;background:#fff">🗑️ Clear</button>
+<button class="btn" onclick="insertSpace()" style="flex:1;min-width:60px">Space</button>
 </div>
 <div class="kb" id="kb"></div>
 <div style="background:#123a12;padding:12px;border-radius:12px;margin-top:14px;font-size:14px">
-<b>⌨️ Type in Other Apps:</b> Tulu AccTantra is not yet on Keyman.com. Use this keyboard inside KavachVerse for now.<br>
+<b>⌨️ Type in Other Apps:</b> Tulu AccTantra is not yet on Keyman.com.<br>Use this keyboard inside KavachVerse for now.<br>
 <a href="https://github.com/TantryTuluFonts" style="color:#FFD700">TantryTuluFonts</a>
 </div>
 <p class="small">Mallige Unicode • AccTantra_Unicode • Prahlad Prasad Tantry</p>
@@ -49,12 +54,20 @@ const kb=document.getElementById('kb');
 keys.forEach(k=>{
 let b=document.createElement('button');
 b.innerHTML=`<span class="t">${k.t}</span><span class="e">${k.e}</span>`;
-b.onclick=()=>{let t=document.getElementById('tuluBox');t.value+=k.t;t.focus();}
+b.onclick=()=>{let t=document.getElementById('tuluBox');saveState();t.value+=k.t;t.focus();}
 kb.appendChild(b);
 });
-function insertSpace(){document.getElementById('tuluBox').value+=' ';}
-function clearText(){document.getElementById('tuluBox').value='';}
+let undoStack=[], redoStack=[];
+function saveState(){undoStack.push(document.getElementById('tuluBox').value);if(undoStack.length>50)undoStack.shift();redoStack=[];}
+function undoText(){let t=document.getElementById('tuluBox');if(!undoStack.length)return;redoStack.push(t.value);t.value=undoStack.pop();t.focus();}
+function redoText(){let t=document.getElementById('tuluBox');if(!redoStack.length)return;undoStack.push(t.value);t.value=redoStack.pop();t.focus();}
+function cutText(){let t=document.getElementById('tuluBox');saveState();navigator.clipboard.writeText(t.value.substring(t.selectionStart,t.selectionEnd)||t.value);t.value=t.value.substring(0,t.selectionStart)+t.value.substring(t.selectionEnd);}
 function copyText(){let t=document.getElementById('tuluBox');t.select();navigator.clipboard.writeText(t.value);alert('Copied!');}
+async function pasteText(){try{let txt=await navigator.clipboard.readText();let t=document.getElementById('tuluBox');saveState();t.value+=txt;t.focus();}catch(e){alert('Long-press in box → Paste');}}
+function selectAllText(){let t=document.getElementById('tuluBox');t.select();t.focus();}
+function clearText(){saveState();document.getElementById('tuluBox').value='';}
+function insertSpace(){saveState();document.getElementById('tuluBox').value+=' ';}
+// Also save state when typing via keyboard buttons — add saveState() in build() onclick
 </script>
 </body>
 </html>
