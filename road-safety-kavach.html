@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road Safety Kavach | KavachVerse</title>
+<style>body{font-family:Arial,system-ui;margin:0;background:#0B1020;color:#EAF2FF;text-align:center}.wrap{max-width:320px;margin:0 auto;padding:14px}.card{background:#141B34;border:1px solid #263154;border-radius:18px;padding:16px;margin:12px 0}.gold{border-color:#FFD700}.btn{display:inline-block;background:#FFD700;color:#111;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none;margin:5px}.btn2{background:#fff;color:#111}.small{font-size:13px;color:#9AA8C7}.logo{width:100%;border-radius:14px;background:#fff}select,input{width:100%;padding:10px;border-radius:10px;border:1px solid #263154;background:#0B1020;color:#fff;margin:6px 0}</style>
+</head><body><div class="wrap">
+<a href="index.html">← Home</a> | <a href="app/app-home.html">📱 Apps</a>
+<img src="assets/logos/road-safety-kavach.png" onerror="this.style.display='none'" class="logo">
+<h1>🚦 Road Safety Kavach</h1><p class="small">Drive Safe, Reach Safe</p>
+<div class="card gold"><b>🌦️ Weather + Road Risk</b><p class="small" id="weather">Checking road weather...</p><a class="btn" href="compass.html">🧭 Compass + Direction</a><a class="btn btn2" href="https://www.google.com/maps" target="_blank">📍 Live Map</a></div>
+<div class="card"><b>🛡️ SOP — Road Accident</b><p style="text-align:left;font-size:14px;line-height:1.7">1. Park safe, hazard lights ON<br>2. Do not move injured if neck/spine hurt<br>3. Call 112 / Ambulance 108<br>4. Golden Hour — help fast, Good Samaritan Law protects you<br>5. Note vehicle no. + photo for Black Box</p></div>
+<div class="card"><b>🤖 AI Tools</b><br><a class="btn" href="js/mitra/translate.html?from=road-safety">🌐 AI Translate</a><button class="btn btn2" onclick="alert('AI Lens: Point at Number Plate / Road Sign / Hazard.')">📷 AI Lens — Sign / Plate Check</button><br><button class="btn" onclick="alert('Away & Home Mode: Share live trip with family. Privacy Mode ON.')">🏠 Away & Home Mode</button><a class="btn btn2" href="sos-kavach.html">🆘 SOS + Black Box Log</a></div>
+<div class="card"><b>⏰ AI Reminder — Before Trip</b><input id="todo" placeholder="e.g. Helmet, Licence, PUC, Fuel"><button class="btn" onclick="addTodo()">+ Add</button><ul id="todoList" style="text-align:left;font-size:14px"></ul></div>
+<div class="card"><b>🔗 Related</b><br><a class="btn btn2" href="sos-kavach.html">🆘 SOS</a><a class="btn btn2" href="compass.html">🧭 Compass</a><a class="btn btn2" href="health-kavach.html">❤️ Health</a></div>
+<p class="small">© KavachVerse • Road Safety Kavach</p></div>
+<script>
+function addTodo(){let v=document.getElementById('todo').value;if(!v)return;let li=document.createElement('li');li.textContent='✅ '+v;document.getElementById('todoList').appendChild(li);document.getElementById('todo').value='';localStorage.setItem('roadTodo',document.getElementById('todoList').innerHTML)}
+document.getElementById('todoList').innerHTML=localStorage.getItem('roadTodo')||'';
+fetch('https://api.open-meteo.com/v1/forecast?latitude=19.07&longitude=72.87&current=temperature_2m,precipitation,wind_speed_10m&timezone=auto').then(r=>r.json()).then(d=>{document.getElementById('weather').textContent='Temp: '+d.current.temperature_2m+'°C • Rain: '+d.current.precipitation+'mm • Wind: '+d.current.wind_speed_10m+' km/h — If rain, slow down, keep distance'}).catch(()=>{document.getElementById('weather').textContent='Offline — Drive slow in rain / fog.'});
+</script></body></html>
