@@ -9,8 +9,8 @@
 <div class="card"><b>🧯 Extinguisher - PASS</b><br><b>P</b> - Pull Pin<br><b>A</b> - Aim at base of fire<br><b>S</b> - Squeeze handle<br><b>S</b> - Sweep side to side<br><br>⚠️ Only if fire is Small. If big, Leave.</div>
 <div class="card"><b>🩹 Burn First Aid</b><br>1. Cool with clean running water 10-20 min<br>2. Do not apply toothpaste / oil / ice<br>3. Cover with clean cloth<br>4. Go to hospital - link to First Aid Kavach</div>
 <div class="card"><b>🏠 Assembly Point</b><br>My Assembly Point: <input placeholder="e.g. Building gate / Ground" style="width:100%;padding:10px;border-radius:8px"><br><br>Family Headcount: <input type="number" placeholder="Total members" style="width:100%;padding:10px;border-radius:8px"></div>
-<a class="btn" href="#" onclick="sendSOS()">🆘 SEND FIRE SOS</a>
+<a class="btn" href="#" onclick="sendSOS()">🆘 Send Fire SOS</a>
 <textarea id="sosText" style="width:100%;height:90px;border-radius:8px;padding:10px">SOS! Fire! I need help! My location: </textarea>
-<p style="text-align:center">Fire: 101 | Emergency: 112 | Ambulance: 108</p>
-<a href="app-home.html" style="color:#FFD700">← Back to Home</a>
+<p style="text-align:center">Fire: 101<br>Emergency: 112<br>Ambulance: 108</p>
+<a href="app-home.html" style="color:#FFD700">← Back To Home</a>
 <script>let lat='',lng=''; if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude.toFixed(4);lng=p.coords.longitude.toFixed(4);document.getElementById('sosText').value=`SOS! Fire! I need help! My location: https://maps.google.com/?q=${lat},${lng}`;});} function sendSOS(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('sosText').value));}</script></body></html>
