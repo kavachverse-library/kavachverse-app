@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heatwave Kavach - KavachVerse</title>
+<style>body{font-family:system-ui;background:#3a1a00;color:#fff;margin:0;padding:16px} .card{background:#5a2600;padding:16px;border-radius:14px;margin:12px 0} .btn{display:block;background:#FFD700;color:#000;text-align:center;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px 0} .logo{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto}</style></head>
+<body>
+<img src="../assets/logos/heatwave.png" class="logo" onerror="this.style.display='none'">
+<h2 style="text-align:center">☀️ Heatwave Kavach</h2><p style="text-align:center">Hydration • Heatstroke • Outdoor Safety</p>
+<div class="card"><b>☀️ Heatwave SOP</b><br>1. Drink water every 30 min, even if not thirsty. 2. Avoid sun 11 AM - 4 PM. 3. Wear light cotton, cap, sunglasses. 4. Never leave child / pet in parked car. 5. If dizziness, vomiting, high fever → Heatstroke → Call 108, move to shade, cool with wet cloth.</div>
+<div class="card"><b>🌡️ Today Heat Check</b><br>Temperature: <input placeholder="e.g. 42°C" style="width:100%;padding:10px;border-radius:8px"><br>Symptoms: <select style="width:100%;padding:10px"><option>Normal - Just thirsty</option><option>Heat Cramps - Rest + ORS</option><option>Heat Exhaustion - Shade + Water + Doctor</option><option>Heatstroke - CALL 108 NOW</option></select><br>ORS / Lemon Water Taken? ☐ Yes ☐ No</div>
+<div class="card"><b>👵 High Risk</b><br>Elderly, babies, outdoor workers, pregnant women — check on them twice a day.</div>
+<a class="btn" href="#" onclick="sendSOS()">🆘 SEND HEAT SOS</a>
+<textarea id="sosText" style="width:100%;height:90px;border-radius:8px;padding:10px">SOS! Heatstroke! I need help! My location: </textarea>
+<p style="text-align:center">Ambulance: 108 | Emergency: 112</p>
+<a href="app-home.html" style="color:#FFD700">← Back to Home</a>
+<script>let lat='',lng=''; if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude.toFixed(4);lng=p.coords.longitude.toFixed(4);document.getElementById('sosText').value=`SOS! Heatstroke! I need help! My location: https://maps.google.com/?q=${lat},${lng}`;});} function sendSOS(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('sosText').value));}</script></body></html>
