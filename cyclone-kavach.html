@@ -9,6 +9,6 @@
 <div class="card"><b>🏠 Shelter</b><br>Nearest Cyclone Shelter: <input placeholder="School / Community hall" style="width:100%;padding:10px;border-radius:8px"><br>Wind Speed Alert: <select style="width:100%;padding:10px"><option>Yellow - Be Aware</option><option>Orange - Be Prepared</option><option>Red - Take Action / Evacuate</option></select></div>
 <a class="btn" href="#" onclick="sendSOS()">🆘 Send Cyclone SOS</a>
 <textarea id="sosText" style="width:100%;height:90px;border-radius:8px;padding:10px">SOS! Cyclone! I need help! My location: </textarea>
-<p style="text-align:center">Emergency: 112 | Disaster: 1070 | IMD: 1800-180-1717</p>
-<a href="app-home.html" style="color:#FFD700">← Back to Home</a>
+<p style="text-align:center">Emergency: 112<br>Disaster: 1070<br>IMD: 1800-180-1717</p>
+<a href="app-home.html" style="color:#FFD700">← Back To Home</a>
 <script>let lat='',lng=''; if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude.toFixed(4);lng=p.coords.longitude.toFixed(4);document.getElementById('sosText').value=`SOS! Cyclone! I need help! My location: https://maps.google.com/?q=${lat},${lng}`;});} function sendSOS(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('sosText').value));}</script></body></html>
