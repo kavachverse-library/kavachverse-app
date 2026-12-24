@@ -305,20 +305,22 @@
     });
 
     // Character Pad for Kannada / Tigalari
-    const pad = document.querySelector('[data-char-pad]');
-    if(pad){
-      const chars = currentLang?.script==='Tutg' ? ['𑎡','𑎢','𑎣','𑎤','𑎥','𑎦','𑎧'] : ['ಅ','ಆ','ಇ','ಈ','ಉ','ಊ','ಕ','ಖ','ಗ','ಘ','ಚ','ಜ','ಟ','ತ','ದ','ನ','ಪ','ಬ','ಮ','ಯ','ರ','ಲ','ವ','ಶ','ಷ','ಸ','ಹ','ಳ'];
-      pad.innerHTML = chars.map(c=>`<button type="button" data-char="${c}" style="padding:8px 10px;border-radius:10px;border:1px solid #ddd;background:#fff;font-size:18px;">${c}</button>`).join('');
-      pad.querySelectorAll('[data-char]').forEach(b=>{
-        b.onclick = ()=>{
-          const s = editorTextarea.selectionStart;
-          editorTextarea.value = editorTextarea.value.slice(0,s) + b.dataset.char + editorTextarea.value.slice(editorTextarea.selectionEnd);
-          editorTextarea.selectionStart = editorTextarea.selectionEnd = s + b.dataset.char.length;
-          editorTextarea.focus();
-        };
-      });
-    }
-  }
+document.querySelectorAll('[data-char-pad]').forEach(pad=>{
+  pad.querySelectorAll('[data-char]').forEach(b=>{
+    b.onclick = () => {
+      const s = editorTextarea.selectionStart;
+      const ch = b.dataset.char;
+      editorTextarea.value =
+        editorTextarea.value.slice(0,s) + ch +
+        editorTextarea.value.slice(editorTextarea.selectionEnd);
+      editorTextarea.selectionStart =
+      editorTextarea.selectionEnd = s + ch.length;
+      editorTextarea.dataset.userTyped = '1';
+      saveDraft(editorTextarea);
+      editorTextarea.focus();
+    };
+  });
+});
 
   window.KavachEditor = { init, copyText, toast, getLanguages: ()=> languages, getCurrentLang: ()=> currentLang };
   document.addEventListener('DOMContentLoaded', init);
