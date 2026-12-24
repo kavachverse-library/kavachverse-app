@@ -14,3 +14,12 @@ button.dark{background:#111;color:#fff}
 #consentModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
 #consentBox{background:#fff;padding:20px;border-radius:12px;max-width:360px}
 @font-face{font-family:'TuluTigalari';src:url('../fonts/tulu-tigalari.woff2') format('woff2');unicode-range:U+11380-113FF;font-display:swap}
+body{background:linear-gradient(160deg,#e7f6f3 0%,#f0f2f5 45%,#dcf8c6 100%);min-height:100vh}
+header{background:linear-gradient(90deg,#075E54,#128C7E,#25D366)}
+.card,[data-kavach-editor]{background:rgba(255,255,255,.94);border:2px solid #25D366;border-radius:18px;box-shadow:0 8px 24px rgba(7,94,84,.18)}
+textarea{border:2px solid #075E54!important;border-radius:12px;background:#f7fff9}
+#eng{border:2px solid #25D366!important;border-radius:10px;background:#fff}
+button{background:#e7f6f3;color:#075E54;border:1px solid #128C7E}
+button:active{background:#25D366;color:#fff}
+.pad button{background:#fff}
+.tools button{background:#075E54;color:#fff}
