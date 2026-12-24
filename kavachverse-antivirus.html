@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KavachVerse Antivirus | KavachVerse V8.0</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#0B1020;color:#EAF2FF;text-align:center}
+.wrap{max-width:800px;margin:auto;padding:20px}
+.card{background:#141B34;border-radius:16px;padding:20px;margin:16px 0}
+.logo{width:150px;height:150px;object-fit:contain}
+.gold{color:#FFD700}
+textarea,input{width:92%;padding:12px;border-radius:10px;border:1px solid #334;margin:8px 0;font-size:16px}
+button{background:#FFD700;color:#000;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;font-size:16px}
+#result{font-size:20px;font-weight:bold;margin-top:16px}
+a{color:#FFD700}
+</style></head>
+<body><div class="wrap">
+<a href="../index.html">Home</a> | <a href="cyber-kavach.html">Cyber Kavach</a>
+
+<div class="card">
+<img src="../assets/logos/kavachverse-antivirus.png" alt="KavachVerse Antivirus" class="logo">
+<h1>KavachVerse Antivirus</h1>
+<p class="gold">Scan • Block • Protect</p>
+<p><b>This antivirus is designed especially only for KavachVerse V8.0 Ultimate.</b></p>
+<p>Protection for KavachVerse links, messages and files.</p>
+<p><small>This is KavachVerse app protection, not a full phone antivirus replacement.</small></p>
+</div>
+
+<div class="card">
+<h2>Link / Message Scan</h2>
+<textarea id="txt" rows="4" placeholder="Paste link or message here"></textarea><br>
+<button onclick="scanText()">Scan Now</button>
+<div id="result"></div>
+<p id="reason"></p>
+</div>
+
+<div class="card">
+<h2>File Scan</h2>
+<input type="file" id="file"><br>
+<button onclick="scanFile()">Scan File</button>
+<div id="fileResult"></div>
+<p id="hash"></p>
+</div>
+
+<p>© KavachVerse V8.0 Ultimate</p>
+</div>
+
+<script>
+const ALLOW=['kavachverse','github.io','google.com'];
+const BLOCK=[/verify.*otp/i,/free.*gift/i,/\.apk/i,/bank.*kyc/i,/click.*win/i,/lottery/i];
+
+function show(el,verdict,reason){
+ document.getElementById(el).textContent=verdict;
+ document.getElementById(el).style.color=
+ verdict.includes('ALLOW')?'#00E5C0':verdict.includes('WARN')?'#FFD700':'#FF5252';
+ if(el==='result')document.getElementById('reason').textContent=reason;
+}
+
+function scanText(){
+ let t=document.getElementById('txt').value.trim().toLowerCase();
+ if(!t)return show('result','⚠️ WARN','Paste link or message first');
+ if(t.includes('xn--'))return show('result','⚠️ WARN','Fake punycode website risk');
+ if(BLOCK.some(p=>p.test(t)))return show('result','⛔ BLOCK','Scam / OTP / fake APK pattern found');
+ if(ALLOW.some(d=>t.includes(d)))return show('result','✅ ALLOW','Trusted KavachVerse / known domain');
+ show('result','⚠️ WARN','Unknown link. Do not enter OTP or password');
+}
+
+async function scanFile(){
+ let f=document.getElementById('file').files[0];
+ if(!f)return show('fileResult','⚠️ WARN','Select file first');
+ let name=f.name.toLowerCase();
+ if(/\.(jpg|png|pdf)\.(apk|exe|bat)$/.test(name)||name.endsWith('.apk')||name.endsWith('.exe'))
+  return show('fileResult','⛔ BLOCK','Risky file type: '+f.name);
+ let buf=await f.arrayBuffer();
+ let hashBuf=await crypto.subtle.digest('SHA-256',buf);
+ let hash=[...new Uint8Array(hashBuf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ document.getElementById('hash').textContent='SHA-256: '+hash;
+ show('fileResult','✅ ALLOW','No risky pattern found: '+f.name);
+}
+</script>
+</body></html>
