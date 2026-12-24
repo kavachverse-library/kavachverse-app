@@ -113,7 +113,7 @@ document.querySelectorAll('button[data-char]').forEach(b=>{
 
 <script>
 const eng=document.createElement('input');
-eng.placeholder='Type English here: satish puthran';
+eng.placeholder='Type Here In English';
 eng.style.cssText='width:100%;padding:10px;margin:8px 0;font-size:16px';
 const box=document.querySelector('textarea');
 box.parentNode.insertBefore(eng,box);
@@ -149,5 +149,40 @@ function conv(s){
  return out;
 }
 eng.addEventListener('input',()=>{box.value=conv(eng.value);});
+</script>
+
+<script>
+const bar=document.createElement('div');
+bar.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:8px 0';
+bar.innerHTML=`
+<button id="bCopy">Copy</button>
+<button id="bCut">Cut</button>
+<button id="bPaste">Paste</button>
+<button id="bUndo">Undo</button>
+<button id="bRedo">Redo</button>
+<button id="bClear">Clear</button>
+<button id="bTxt">Download TXT</button>
+<button id="bPng">Download PNG</button>
+<button id="bJpg">Download JPG</button>`;
+box.parentNode.insertBefore(bar,box.nextSibling);
+let hist=[box.value],hi=0;
+setInterval(()=>{if(box.value!==hist[hi]){hist=hist.slice(0,hi+1);hist.push(box.value);hi++;}},800);
+bCopy.onclick=()=>navigator.clipboard.writeText(box.value);
+bCut.onclick=()=>{navigator.clipboard.writeText(box.value);box.value='';eng.value='';};
+bPaste.onclick=async()=>{box.value+=await navigator.clipboard.readText();};
+bUndo.onclick=()=>{if(hi>0)box.value=hist[--hi];};
+bRedo.onclick=()=>{if(hi<hist.length-1)box.value=hist[++hi];};
+bClear.onclick=()=>{box.value='';eng.value='';};
+function dl(name,url){let a=document.createElement('a');a.href=url;a.download=name;a.click();}
+bTxt.onclick=()=>dl('tulu.txt',URL.createObjectURL(new Blob([box.value],{type:'text/plain'})));
+function img(type){
+ let c=document.createElement('canvas');c.width=1200;c.height=400;
+ let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1200,400);
+ x.fillStyle='#000';x.font='64px sans-serif';x.fillText(box.value,40,120);
+ x.font='24px sans-serif';x.fillText('KavachVerse Tulu Keyboard',40,340);
+ dl('tulu.'+type,c.toDataURL('image/'+type));
+}
+bPng.onclick=()=>img('png');
+bJpg.onclick=()=>img('jpeg');
 </script>
 </body></html>
