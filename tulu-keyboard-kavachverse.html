@@ -167,6 +167,8 @@ eng.addEventListener('input',()=>{box.value=conv(eng.value);});
 })();</script>
 
 <script>(()=>{
+const box=document.querySelector('textarea');
+const eng=document.getElementById('eng');
 let hist=[box.value],hi=0;
 setInterval(()=>{if(box.value!==hist[hi]){hist=hist.slice(0,hi+1);hist.push(box.value);hi++;}},800);
 bCopy.onclick=()=>navigator.clipboard.writeText(box.value);
