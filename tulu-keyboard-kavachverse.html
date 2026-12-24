@@ -23,6 +23,17 @@ body{font-family:system-ui;padding:20px}
   <input id="eng" placeholder="Type Here In English" ...>
   <textarea data-lang-editor rows="6" style="width:100%;padding:12px;border-radius:12px;"></textarea>
   <div style="margin-top:16px">
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
+<button type="button" id="bCopy">Copy</button>
+<button type="button" id="bCut">Cut</button>
+<button type="button" id="bPaste">Paste</button>
+<button type="button" id="bUndo">Undo</button>
+<button type="button" id="bRedo">Redo</button>
+<button type="button" id="bClear">Clear</button>
+<button type="button" id="bTxt">Download TXT</button>
+<button type="button" id="bPng">PNG</button>
+<button type="button" id="bJpg">JPG</button>
+</div>
 <h3 style="margin:8px 0">⌨️ Tulu-Tigalari Typing Pad</h3>
 
 <p style="font-size:12px;color:#666;margin:4px 0">Vowels</p>
@@ -155,19 +166,6 @@ eng.addEventListener('input',()=>{box.value=conv(eng.value);});
 </script>
 
 <script>
-const bar=document.createElement('div');
-bar.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:8px 0';
-bar.innerHTML=`
-<button id="bCopy">Copy</button>
-<button id="bCut">Cut</button>
-<button id="bPaste">Paste</button>
-<button id="bUndo">Undo</button>
-<button id="bRedo">Redo</button>
-<button id="bClear">Clear</button>
-<button id="bTxt">Download TXT</button>
-<button id="bPng">Download PNG</button>
-<button id="bJpg">Download JPG</button>`;
-box.parentNode.insertBefore(bar,box.nextSibling);
 let hist=[box.value],hi=0;
 setInterval(()=>{if(box.value!==hist[hi]){hist=hist.slice(0,hi+1);hist.push(box.value);hi++;}},800);
 bCopy.onclick=()=>navigator.clipboard.writeText(box.value);
