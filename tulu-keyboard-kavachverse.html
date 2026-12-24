@@ -68,5 +68,19 @@ body{font-family:system-ui;padding:20px}
 <script src="js/mitra/load-languages.js"></script>
 <script src="js/mitra/knda-to-tigalari.js"></script>
 <script src="js/mitra/lang-editor.js">
-</script>  
+</script>
+
+<script>
+document.querySelectorAll('button[data-char]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const box=document.querySelector('textarea');
+    if(!box) return;
+    const ch=b.dataset.char;
+    const s=box.selectionStart ?? box.value.length;
+    box.value=box.value.slice(0,s)+ch+box.value.slice(box.selectionEnd ?? s);
+    box.focus();
+    box.selectionStart=box.selectionEnd=s+ch.length;
+  });
+});
+</script>
 </body></html>
