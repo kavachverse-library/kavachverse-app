@@ -19,16 +19,41 @@ body{font-family:system-ui;padding:20px}
   <div data-lang-picker></div>
   <p data-lang-label>English</p>
   <textarea data-lang-editor rows="6" style="width:100%;padding:12px;border-radius:12px;"></textarea>
-  <div data-char-pad style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;"></div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;">
-    <button data-action="edit-lock">✏️ Edit</button>
-    <button data-action="copy">📋 Copy</button>
-    <button data-action="paste">📥 Paste</button>
-    <button data-action="delete-selection">⌫ Delete</button>
-    <button data-action="clear-all">🗑️ Clear All</button>
-    <button data-action="undo">↩️ Undo</button>
-  </div>
+  <div style="margin-top:16px">
+<h3 style="margin:8px 0">⌨️ Tulu-Tigalari Typing Pad</h3>
+
+<p style="font-size:12px;color:#666;margin:4px 0">Vowels and Matras</p>
+<div data-char-pad style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+<button type="button" data-char="𑎀">𑎀</button>
+<button type="button" data-char="𑎁">𑎁</button>
+<button type="button" data-char="𑎂">𑎂</button>
+<button type="button" data-char="𑎃">𑎃</button>
+<button type="button" data-char="𑎄">𑎄</button>
+<button type="button" data-char="𑎅">𑎅</button>
+<button type="button" data-char="𑎆">𑎆</button>
 </div>
+
+<p style="font-size:12px;color:#666;margin:4px 0">Consonants</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+<button type="button" data-char="𑎙">𑎙</button>
+<button type="button" data-char="𑎚">𑎚</button>
+<button type="button" data-char="𑎛">𑎛</button>
+<button type="button" data-char="𑎜">𑎜</button>
+<button type="button" data-char="𑎝">𑎝</button>
+<button type="button" data-char="𑎞">𑎞</button>
+<button type="button" data-char="𑎟">𑎟</button>
+<button type="button" data-char="𑎠">𑎠</button>
+<button type="button" data-char="𑎡">𑎡</button>
+<button type="button" data-char="𑎢">𑎢</button>
+</div>
+
+<p style="font-size:12px;color:#666;margin:4px 0">Halant + Matras + Numbers</p>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+<button type="button" data-char="𑏐">𑏐 Halant</button>
+<button type="button" data-char="𑎯">𑎯 Matra</button>
+<button type="button" data-char=" ">Space</button>
+<button type="button" data-char="back">⌫ Back</button>
+</div></div>
 <!-- 107 EDITOR END -->
 <script src="js/mitra/load-languages.js"></script>
 <script src="js/mitra/knda-to-tigalari.js"></script>
