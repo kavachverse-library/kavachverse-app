@@ -5,6 +5,7 @@
 @font-face{font-family:'TuluTigalari';src:url('fonts/tulu-tigalari.woff2') format('woff2');unicode-range:U+11380-113FF;font-display:swap}
 .tutg{font-family:'TuluTigalari',sans-serif;font-size:32px;line-height:1.6}
 button[data-char]{font-family:'TuluTigalari','Mallige Unicode',sans-serif;font-size:20px;padding:8px 10px}
+textarea{font-family:'TuluTigalari','Mallige Unicode',sans-serif;font-size:28px;line-height:1.6}
 body{font-family:system-ui;padding:20px}
 .box{border:1px solid #ddd;padding:16px;border-radius:12px}
 </style></head>
@@ -34,7 +35,7 @@ body{font-family:system-ui;padding:20px}
 </div>
 
 <p style="font-size:12px;color:#666;margin:4px 0">Consonants</p>
-<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+<div data-char-pad style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
 <button type="button" data-char="𑎙">𑎙</button>
 <button type="button" data-char="𑎚">𑎚</button>
 <button type="button" data-char="𑎛">𑎛</button>
@@ -47,13 +48,21 @@ body{font-family:system-ui;padding:20px}
 <button type="button" data-char="𑎢">𑎢</button>
 </div>
 
-<p style="font-size:12px;color:#666;margin:4px 0">Halant + Matras + Numbers</p>
-<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
-<button type="button" data-char="𑏐">𑏐 Halant</button>
-<button type="button" data-char="𑎯">𑎯 Matra</button>
+<p style="font-size:12px;color:#666;margin:4px 0">Halant + Matras</p>
+<div data-char-pad style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+<button type="button" data-char="&#x113C2;">◌&#x113C2; Halant</button>
+<button type="button" data-char="&#x113B0;">◌&#x113B0; aa</button>
+<button type="button" data-char="&#x113B1;">◌&#x113B1; i</button>
+<button type="button" data-char="&#x113B2;">◌&#x113B2; ii</button>
+<button type="button" data-char="&#x113B3;">◌&#x113B3; u</button>
+<button type="button" data-char="&#x113B4;">◌&#x113B4; uu</button>
+<button type="button" data-char="&#x113B8;">◌&#x113B8; e</button>
+<button type="button" data-char="&#x113B9;">◌&#x113B9; ee</button>
+<button type="button" data-char="&#x113BB;">◌&#x113BB; o</button>
+<button type="button" data-char="&#x113BC;">◌&#x113BC; oo</button>
 <button type="button" data-char=" ">Space</button>
-<button type="button" data-char="back">⌫ Back</button>
-</div></div>
+</div>
+
 <!-- 107 EDITOR END -->
 <script src="js/mitra/load-languages.js"></script>
 <script src="js/mitra/knda-to-tigalari.js"></script>
