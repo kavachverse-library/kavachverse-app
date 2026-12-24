@@ -136,7 +136,7 @@ function conv(s){
    }
    out+=String.fromCodePoint(C[m.k]);
    if(vm){if(V[vm])out+=String.fromCodePoint(V[vm]);i=j+vm.length;}
-   else{out+=String.fromCodePoint(0x113CE);i=j;}
+   else{let nxt=s[j]&&s[j]!=' ';out+=String.fromCodePoint(nxt?0x113D0:0x113CE);i=j;}
   }else{
    let vm=null;
    for(let v of Object.keys(IV).sort((a,b)=>b.length-a.length)){
