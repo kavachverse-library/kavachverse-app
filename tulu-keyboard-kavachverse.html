@@ -27,7 +27,7 @@ button:active{background:#25D366;color:#fff}
 <div data-kavach-editor data-page="mitra" data-shield="tulu-test">
   <div data-lang-picker></div>
   <p data-lang-label>English</p>
-  <input id="eng" placeholder="Type Here In English" ...>
+  <input id="eng" placeholder="Type Here In English" style="width:calc(100% - 8px);box-sizing:border-box;padding:12px;border-radius:12px;margin-left:8px">
   <textarea data-lang-editor rows="6" style="width:100%;padding:12px;border-radius:12px;"></textarea>
   <div style="margin-top:16px">
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
@@ -155,7 +155,7 @@ bUndo.onclick=()=>{if(hi>0){hi--;box.value=hist[hi]}};
 bRedo.onclick=()=>{if(hi<hist.length-1){hi++;box.value=hist[hi]}};
 bClear.onclick=()=>{box.value='';eng.value='';save();eng.focus()};
 bTxt.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+box.value+'\n\n'+eng.value+'\n\nKavachVerse Tulu Keyboard'],{type:'text/plain;charset=utf-8'}));a.download='tulu.txt';a.click()};
-async function dl(t){await document.fonts.load('64px TuluTigalari');await document.fonts.ready;let c=document.createElement('canvas');c.width=1200;c.height=400;let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';x.font='64px TuluTigalari,sans-serif';x.textAlign='center';x.fillText(box.value,600,200);x.font='24px sans-serif';x.textAlign='right';x.fillStyle='#075E54';x.fillText('© KavachVerse V8.0 Ultimate',1180,380);let a=document.createElement('a');a.href=c.toDataURL(t);a.download=t=='image/png'?'tulu.png':'tulu.jpg';a.click()}
+async function dl(t){await document.fonts.load('64px TuluTigalari');await document.fonts.ready;let c=document.createElement('canvas');c.width=1200;c.height=400;let x=c.getContext('2d');x.fillStyle=document.getElementById('bgSel').value;x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';x.font='64px TuluTigalari,sans-serif';x.textAlign='center';x.textAlign=document.getElementById('alSel').value;x.font=document.getElementById('stSel').value+' 80px "Mallige Unicode"';let px=x.textAlign=='left'?40:x.textAlign=='right'?1160:600;x.fillText(box.value,px,200);x.font='24px sans-serif';x.textAlign='right';x.fillStyle='#075E54';x.fillText('© KavachVerse V8.0 Ultimate',1180,380);let a=document.createElement('a');a.href=c.toDataURL(t);a.download=t=='image/png'?'tulu.png':'tulu.jpg';a.click()}
 bPng.onclick=()=>dl('image/png');
 bJpg.onclick=()=>dl('image/jpeg');
 })();
