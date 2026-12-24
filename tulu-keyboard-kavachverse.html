@@ -90,7 +90,6 @@ body{font-family:system-ui;padding:20px}
 <button type="button" data-char="&#x113C8;">&#x113C8;<br><small>oo</small></button>
 <button type="button" data-char="&#x113C4;">&#x113C4;<br><small>ai</small></button>
 <button type="button" data-char="&#x113C9;">&#x113C9;<br><small>au</small></button>
-<button type="button" data-char="&#x11381;">&#x11381;<br><small>am</small></button>
 <button type="button" data-char=" ">Space</button>
 </div>
 
@@ -131,13 +130,6 @@ function conv(s){
   if(s.startsWith('jna',i)){out+=String.fromCodePoint(0x1139C,0x113D0,0x1139E);i+=3;continue;}
   if(s[i]==' '){out+=' ';i++;continue;}
   if(/[0-9.]/.test(s[i])){out+=s[i];i++;continue;}
-  if(/[0-9.]/.test(s[i])){out+=s[i];i++;continue;}
-  if(s.startsWith('ksha',i)){out+=String.fromCodePoint(0x11395,0x113D0,0x113B3,0x113BA);i+=4;continue;}
-  if(s.startsWith('kshi',i)){out+=String.fromCodePoint(0x11395,0x113D0,0x113B3,0x113BB);i+=4;continue;}
-  if(s.startsWith('tra',i)){out+=String.fromCodePoint(0x113A4,0x113D0,0x113AF);i+=3;continue;}
-  if(s.startsWith('jna',i)){out+=String.fromCodePoint(0x1139C,0x113D0,0x1139E);i+=3;continue;}
-  let m=null;
-  for(let k of Object.keys(C).sort((a,b)=>b.length-a.length)){
    let base=k.slice(0,-1);
    if(s.startsWith(base,i)){m={k,base};break;}
   }
