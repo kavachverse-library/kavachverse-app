@@ -125,7 +125,7 @@ document.querySelectorAll('button[data-char]').forEach(b=>{
 });
 </script>
 
-<script>
+<script>(()=>{
 const eng=document.getElementById('eng');
 const box=document.querySelector('textarea');
 const C={kha:0x11396,gha:0x11398,nga:0x11399,cha:0x1139B,jha:0x1139D,nya:0x1139E,ttha:0x113A0,ddha:0x113A2,tha:0x113A5,dha:0x113A7,pha:0x113AA,bha:0x113AC,sha:0x113B2,ssa:0x113B3,ka:0x11395,ga:0x11397,ca:0x1139A,ja:0x1139C,tta:0x1139F,dda:0x113A1,nna:0x113A3,ta:0x113A4,da:0x113A6,na:0x113A8,pa:0x113A9,ba:0x113AB,ma:0x113AD,ya:0x113AE,ra:0x113AF,la:0x113B0,va:0x113B1,sa:0x113B4,ha:0x113B5,lla:0x113B6};
@@ -140,6 +140,7 @@ function conv(s){
   if(s.startsWith('jna',i)){out+=String.fromCodePoint(0x1139C,0x113D0,0x1139E);i+=3;continue;}
   if(s[i]==' '){out+=' ';i++;continue;}
   if(/[0-9.]/.test(s[i])){out+=s[i];i++;continue;}
+  let m=null;for(let k in C){
    let base=k.slice(0,-1);
    if(s.startsWith(base,i)){m={k,base};break;}
   }
@@ -163,9 +164,9 @@ function conv(s){
  return out;
 }
 eng.addEventListener('input',()=>{box.value=conv(eng.value);});
-</script>
+})();</script>
 
-<script>
+<script>(()=>{
 let hist=[box.value],hi=0;
 setInterval(()=>{if(box.value!==hist[hi]){hist=hist.slice(0,hi+1);hist.push(box.value);hi++;}},800);
 bCopy.onclick=()=>navigator.clipboard.writeText(box.value);
@@ -185,5 +186,5 @@ function img(type){
 }
 bPng.onclick=()=>img('png');
 bJpg.onclick=()=>img('jpeg');
-</script>
+})();</script>
 </body></html>
