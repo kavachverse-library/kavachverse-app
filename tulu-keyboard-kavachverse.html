@@ -88,6 +88,9 @@ body{font-family:system-ui;padding:20px}
 <button type="button" data-char="&#x113C3;">&#x113C3;<br><small>ee</small></button>
 <button type="button" data-char="&#x113C7;">&#x113C7;<br><small>o</small></button>
 <button type="button" data-char="&#x113C8;">&#x113C8;<br><small>oo</small></button>
+<button type="button" data-char="&#x113C4;">&#x113C4;<br><small>ai</small></button>
+<button type="button" data-char="&#x113C9;">&#x113C9;<br><small>au</small></button>
+<button type="button" data-char="&#x11381;">&#x11381;<br><small>am</small></button>
 <button type="button" data-char=" ">Space</button>
 </div>
 
@@ -95,7 +98,6 @@ body{font-family:system-ui;padding:20px}
 <script src="js/mitra/load-languages.js"></script>
 <script src="js/mitra/knda-to-tigalari.js"></script>
 <script src="js/mitra/lang-editor.js">
-</script>
 
 <script>
 document.querySelectorAll('button[data-char]').forEach(b=>{
@@ -123,7 +125,17 @@ const IV={aa:0x11381,ii:0x11383,uu:0x11385,ee:0x1138A,oo:0x1138F,ai:0x1138C,au:0
 function conv(s){
  s=s.toLowerCase();let out='',i=0;
  while(i<s.length){
+  if(s.startsWith('ksha',i)){out+=String.fromCodePoint(0x11395,0x113D0,0x113B3,0x113BA);i+=4;continue;}
+  if(s.startsWith('kshi',i)){out+=String.fromCodePoint(0x11395,0x113D0,0x113B3,0x113BB);i+=4;continue;}
+  if(s.startsWith('tra',i)){out+=String.fromCodePoint(0x113A4,0x113D0,0x113AF);i+=3;continue;}
+  if(s.startsWith('jna',i)){out+=String.fromCodePoint(0x1139C,0x113D0,0x1139E);i+=3;continue;}
   if(s[i]==' '){out+=' ';i++;continue;}
+  if(/[0-9.]/.test(s[i])){out+=s[i];i++;continue;}
+  if(/[0-9.]/.test(s[i])){out+=s[i];i++;continue;}
+  if(s.startsWith('ksha',i)){out+=String.fromCodePoint(0x11395,0x113D0,0x113B3,0x113BA);i+=4;continue;}
+  if(s.startsWith('kshi',i)){out+=String.fromCodePoint(0x11395,0x113D0,0x113B3,0x113BB);i+=4;continue;}
+  if(s.startsWith('tra',i)){out+=String.fromCodePoint(0x113A4,0x113D0,0x113AF);i+=3;continue;}
+  if(s.startsWith('jna',i)){out+=String.fromCodePoint(0x1139C,0x113D0,0x1139E);i+=3;continue;}
   let m=null;
   for(let k of Object.keys(C).sort((a,b)=>b.length-a.length)){
    let base=k.slice(0,-1);
@@ -178,7 +190,7 @@ bTxt.onclick=()=>dl('tulu.txt',URL.createObjectURL(new Blob([box.value],{type:'t
 function img(type){
  let c=document.createElement('canvas');c.width=1200;c.height=400;
  let x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1200,400);
- x.fillStyle='#000';x.font='64px sans-serif';x.fillText(box.value,40,120);
+ x.fillStyle='#000';x.font='64px TuluTigalari sans-serif';x.fillText(box.value,40,120);
  x.font='24px sans-serif';x.fillText('KavachVerse Tulu Keyboard',40,340);
  dl('tulu.'+type,c.toDataURL('image/'+type));
 }
