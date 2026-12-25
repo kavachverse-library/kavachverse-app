@@ -24,6 +24,11 @@ a{color:#FFD700}
 
 <h1>KavachVerse Antivirus</h1>
 <p class="gold">Scan • Block • Protect</p>
+<div class="card">
+<p id="authStatus">Checking login...</p>
+<button id="loginBtn">Login with Google</button>
+<button id="logoutBtn" style="display:none">Logout</button>
+</div>
 <p><b>This antivirus is designed especially only for KavachVerse V8.0 Ultimate.</b></p>
 <p>Protection for KavachVerse links, messages and files.</p>
 <p><small>This is KavachVerse app protection, not a full phone antivirus replacement.</small></p>
@@ -57,6 +62,7 @@ function show(el,verdict,reason){
  document.getElementById(el).style.color=
  verdict.includes('ALLOW')?'#00E5C0':verdict.includes('WARN')?'#FFD700':'#FF5252';
  if(el==='result')document.getElementById('reason').textContent=reason;
+ if(window.saveScan)window.saveScan(el,verdict+' - '+reason);
 }
 
 function scanText(){
@@ -79,6 +85,51 @@ async function scanFile(){
  let hash=[...new Uint8Array(hashBuf)].map(b=>b.toString(16).padStart(2,'0')).join('');
  document.getElementById('hash').textContent='SHA-256: '+hash;
  show('fileResult','✅ ALLOW','No risky pattern found: '+f.name);
-}
+ }
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA3RtkFn390udz28cGyS0_zGdMmc-YVCu8",
+  authDomain: "kitabverse.firebaseapp.com",
+  projectId: "kitabverse",
+  storageBucket: "kitabverse.firebasestorage.app",
+  messagingSenderId: "918701492498",
+  appId: "1:918701492498:web:f2bdae6a46b1a2b3edcbcb"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let currentUser = null;
+
+document.getElementById('loginBtn').onclick = () => signInWithPopup(auth, new GoogleAuthProvider());
+document.getElementById('logoutBtn').onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  document.getElementById('authStatus').textContent = user ? 'Logged in: ' + user.email : 'Not logged in. Login to save scan history.';
+  document.getElementById('loginBtn').style.display = user ? 'none' : '';
+  document.getElementById('logoutBtn').style.display = user ? '' : 'none';
+  if (user) {
+    await setDoc(doc(db, 'antivirusUsers', user.uid), {
+      name: user.displayName || '',
+      email: user.email || '',
+      lastLogin: serverTimestamp()
+    }, { merge: true });
+  }
+});
+
+window.saveScan = async (type, result) => {
+  if (!currentUser) return;
+  await addDoc(collection(db, 'antivirusUsers', currentUser.uid, 'scans'), {
+    type: type,
+    result: result,
+    createdAt: serverTimestamp()
+  });
+};
 </script>
 </body></html>
