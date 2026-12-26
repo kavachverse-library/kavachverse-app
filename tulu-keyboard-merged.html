@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulu Tigalari Keyboard | KavachVerse</title>
+<link rel="icon" href="assets/logos/tulu-tigalari-keyboard.png">
+<style>
+@font-face{font-family:"Mallige Unicode";src:url("fonts/Mallige_Unicode_v2.ttf") format("truetype"),url("fonts/tulu-tigalari.woff2") format("woff2");font-display:swap}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:#0b1220;color:#fff;font-family:system-ui,sans-serif}
+.wrap{max-width:760px;margin:auto}h2{text-align:center;font-size:19px;margin:6px 0 12px}
+.logo{width:64px;height:64px;display:block;margin:auto;border-radius:16px}
+textarea,input{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#111827;color:#fff;font-size:18px;margin:8px 0}
+#tuluBox{font-family:"Mallige Unicode",sans-serif;font-size:28px;line-height:1.5}
+.toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+button{padding:11px 4px;border-radius:10px;border:0;background:#FFD700;color:#000;font-weight:700;font-size:13px;cursor:pointer}
+button.white{background:#fff}button:active{opacity:.7}
+.space{width:100%;padding:13px;margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1;padding:11px;border-radius:20px;border:1px solid #FFD700;background:transparent;color:#FFD700}
+.tabs button.active{background:#FFD700;color:#000}
+.kb{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.kb button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1e293b;color:#fff}
+.kb .t{font-family:"Mallige Unicode",sans-serif;font-size:clamp(20px,5.5vw,26px);line-height:1.3}
+.kb .e{font-size:11px;opacity:.75;font-weight:400}.kb.matras button{background:#4a2a00}
+.notice{background:#123a12;padding:12px;border-radius:12px;margin-top:14px;font-size:13px;line-height:1.5}
+footer{text-align:center;font-size:13px;opacity:.85;margin-top:14px;line-height:1.6}
+footer a{color:#FFD700}select{padding:10px;border-radius:10px;width:100%;margin:6px 0}
+@media(min-width:600px){.kb{grid-template-columns:repeat(7,1fr)}}
+</style></head><body><div class="wrap">
+<img class="logo" src="assets/logos/tulu-tigalari-keyboard.png" alt="Tulu Tigalari Keyboard">
+<h2>⌨️ Tulu Tigalari Keyboard</h2>
+<input id="eng" placeholder="Type English here... eg: namaskara">
+<textarea id="tuluBox" class="tulu" placeholder="Type here..." rows="4"></textarea>
+<div class="toolbar">
+<button onclick="undoText()">↩️ Undo</button><button onclick="redoText()">↪️ Redo</button>
+<button onclick="cutText()">✂️ Cut</button><button onclick="copyText()">📋 Copy</button>
+<button onclick="pasteText()">📥 Paste</button><button onclick="selectAllText()">Select All</button>
+<button class="white" onclick="clearText()">🧹 Clear</button><button onclick="toggleCase()">Aa</button>
+<button onclick="dlTxt()">⬇️ TXT</button><button onclick="dlImg('image/png')">⬇️ PNG</button>
+<button onclick="dlImg('image/jpeg')">⬇️ JPG</button>
+<select id="bg"><option value="#ffffff">White BG</option><option value="#fff7d6">Cream BG</option><option value="#0b1220">Dark BG</option></select>
+</div>
+<button class="space" onclick="insertAtCursor(' ')">SPACE</button>
+<div class="tabs">
+<button id="tabV" class="active" onclick="showTab('vowels')">Vowels</button>
+<button id="tabC" onclick="showTab('consonants')">Consonants</button>
+<button id="tabM" onclick="showTab('matras')">Matras + Halant</button>
+</div>
+<div class="kb" id="kb"></div>
+<div class="notice">⌨️ <b>Type in Other Apps:</b> Tulu AccTantra is not yet on Keyman.com. Use this keyboard inside KavachVerse.</div>
+<footer>Mallige Unicode font by Prahlad Prasad Tantry, Tantry Tulu Font Foundry, OFL 1.1<br>
+AccTantra_Unicode keyboard standard by Prahlad Prasad Tantry<br>
+<a href="https://github.com/TantryTuluFonts/Mallige_unicode">Font source</a> · <a href="app-home.html">← Back to KavachVerse</a></footer>
+</div>
+<script>
+const C=n=>String.fromCodePoint(n);
+const vowels=[[0x11380,"a"],[0x11381,"aa"],[0x11382,"i"],[0x11383,"ii"],[0x11384,"u"],[0x11385,"uu"],[0x11386,"ru"],[0x11388,"e"],[0x11389,"ee"],[0x1138A,"ai"],[0x1138B,"o"],[0x1138C,"oo"],[0x1138D,"au"],[0x1138F,"am"],[0x11390,"aha"]];
+const consNames=["ka","kha","ga","gha","nga","ca","cha","ja","jha","nya","tta","ttha","dda","ddha","nna","ta","tha","da","dha","na","pa","pha","ba","bha","ma","ya","ra","la","va","sha","ssa","sa","ha","lla"];
+const consonants=consNames.map((e,i)=>[0x11395+i,e]);
+const matras=[[0x113D0,"halant"],[0x113BE,"aa-matra"],[0x113BF,"i-matra"],[0x113C0,"ii-matra"],[0x113C1,"u-matra"],[0x113C2,"uu-matra"],[0x113C3,"ru-matra"],[0x113C5,"e-matra"],[0x113C6,"ee-matra"],[0x113C7,"ai-matra"],[0x113C8,"o-matra"],[0x113C9,"oo-matra"],[0x113CA,"au-matra"],[0x113CC,"am"],[0x113CD,"aha"]];
+let undoStack=[],redoStack=[];
+const box=document.getElementById("tuluBox"),eng=document.getElementById("eng");
+box.value=localStorage.getItem("tuluDraft")||"";
+box.addEventListener("input",()=>localStorage.setItem("tuluDraft",box.value));
+function saveState(){undoStack.push(box.value);if(undoStack.length>50)undoStack.shift();redoStack=[]}
+function insertAtCursor(txt){saveState();let s=box.selectionStart??box.value.length,e=box.selectionEnd??box.value.length;box.value=box.value.slice(0,s)+txt+box.value.slice(e);box.focus();box.selectionStart=box.selectionEnd=s+txt.length;localStorage.setItem("tuluDraft",box.value)}
+function render(list,isMatra){let el=document.getElementById("kb");el.innerHTML="";el.className="kb"+(isMatra?" matras":"");list.forEach(([code,e])=>{let b=document.createElement("button");b.type="button";b.setAttribute("aria-label",e);b.innerHTML='<span class="t">'+C(code)+'</span><span class="e">'+e+'</span>';b.onclick=()=>insertAtCursor(C(code));el.appendChild(b)})}
+function showTab(t){document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));if(t==="vowels"){document.getElementById("tabV").classList.add("active");render(vowels,false)}if(t==="consonants"){document.getElementById("tabC").classList.add("active");render(consonants,false)}if(t==="matras"){document.getElementById("tabM").classList.add("active");render(matras,true)}localStorage.setItem("tuluTab",t)}
+showTab(localStorage.getItem("tuluTab")||"vowels");
+function undoText(){if(!undoStack.length)return;redoStack.push(box.value);box.value=undoStack.pop();box.focus()}
+function redoText(){if(!redoStack.length)return;undoStack.push(box.value);box.value=redoStack.pop();box.focus()}
+function cutText(){saveState();let s=box.selectionStart,e=box.selectionEnd;navigator.clipboard.writeText(box.value.slice(s,e)||box.value);box.value=s===e?"":box.value.slice(0,s)+box.value.slice(e);localStorage.setItem("tuluDraft",box.value)}
+function copyText(){navigator.clipboard.writeText(box.value);alert("Copied!")}
+async function pasteText(){try{let txt=await navigator.clipboard.readText();insertAtCursor(txt)}catch(e){alert("Long-press in box and tap Paste")}}
+function selectAllText(){box.select();box.focus()}
+function clearText(){saveState();box.value="";eng.value="";localStorage.removeItem("tuluDraft");eng.focus()}
+function toggleCase(){alert("Retroflex = Capital: Ta Tha Da Dha Na, Dental = small: ta tha da dha na")}
+const K={kha:0x11396,gha:0x11398,nga:0x11399,cha:0x1139B,jha:0x1139D,nya:0x1139E,ttha:0x113A0,ddha:0x113A2,nna:0x113A3,tha:0x113A5,dha:0x113A7,pha:0x113AA,bha:0x113AC,sha:0x113B2,ssa:0x113B3,lla:0x113B6,ka:0x11395,ga:0x11397,ca:0x1139A,ja:0x1139C,tta:0x1139F,dda:0x113A1,ta:0x113A4,da:0x113A6,na:0x113A8,pa:0x113A9,ba:0x113AB,ma:0x113AD,ya:0x113AE,ra:0x113AF,la:0x113B0,va:0x113B1,sa:0x113B4,ha:0x113B5};
+const V={aa:0x113BE,ii:0x113C0,uu:0x113C2,ee:0x113C6,ai:0x113C7,oo:0x113C9,au:0x113CA,a:null,i:0x113BF,u:0x113C1,e:0x113C5,o:0x113C8};
+const IV={aa:0x11381,ii:0x11383,uu:0x11385,ee:0x11389,ai:0x1138A,oo:0x1138C,au:0x1138D,a:0x11380,i:0x11382,u:0x11384,e:0x11388,o:0x1138B};
+function conv(s){s=s.toLowerCase();let out="",i=0;const keys=Object.keys(K).sort((a,b)=>b.length-a.length);
+while(i<s.length){if(s[i]===" "){out+=" ";i++;continue}if(/[0-9.,!?]/.test(s[i])){out+=s[i];i++;continue}
+if(s.startsWith("ksha",i)){out+=C(0x11395)+C(0x113D0)+C(0x113B3);i+=4;continue}
+if(s.startsWith("kshi",i)){out+=C(0x11395)+C(0x113D0)+C(0x113B3)+C(0x113BF);i+=4;continue}
+if(s.startsWith("tra",i)){out+=C(0x113A4)+C(0x113D0)+C(0x113AF);i+=3;continue}
+if(s.startsWith("jna",i)){out+=C(0x1139C)+C(0x113D0)+C(0x1139E);i+=3;continue}
+let m=null;for(let k of keys){if(s.startsWith(k,i)){m=k;break}}
+if(m){let rest=s.slice(i+m.length),found=null,vl=0;for(let v in V){if(rest.startsWith(v)&&v.length>vl){vl=v.length;found=v}}
+if(found){out+=C(K[m])+(V[found]?C(V[found]):"");i+=m.length+vl;continue}
+let nxt=rest[0]&&/[a-z]/.test(rest[0]);out+=C(K[m])+(nxt?C(0x113D0):"");i+=m.length;continue}
+let done=false;for(let v in IV){if(s.startsWith(v,i)){out+=C(IV[v]);i+=v.length;done=true;break}}
+if(done)continue;out+=s[i];i++}return out}
+eng.oninput=()=>{saveState();box.value=conv(eng.value);localStorage.setItem("tuluDraft",box.value)};
+function dlTxt(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+box.value+"\n"+eng.value],{type:"text/plain;charset=utf-8"}));a.download="tulu.txt";a.click()}
+async function dlImg(type){await document.fonts.load('64px "Mallige Unicode"');await document.fonts.ready;let c=document.createElement("canvas");c.width=1200;c.height=700;let x=c.getContext("2d");x.fillStyle=document.getElementById("bg").value;x.fillRect(0,0,1200,700);x.fillStyle=document.getElementById("bg").value==="#0b1220"?"#fff":"#000";x.font='64px "Mallige Unicode"';x.textAlign="center";let words=box.value.split(" "),line="",y=180;for(let w of words){if(x.measureText(line+" "+w).width>1000){x.fillText(line,600,y);y+=110;line=w}else line=line?line+" "+w:w}x.fillText(line,600,y);let a=document.createElement("a");a.href=c.toDataURL(type);a.download=type==="image/png"?"tulu.png":"tulu.jpg";a.click()}
+</script></body></html>
