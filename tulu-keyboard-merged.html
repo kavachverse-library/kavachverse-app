@@ -82,6 +82,8 @@ if(s.startsWith("ksha",i)){out+=C(0x11395)+C(0x113D0)+C(0x113B3);i+=4;continue}
 if(s.startsWith("kshi",i)){out+=C(0x11395)+C(0x113D0)+C(0x113B3)+C(0x113BF);i+=4;continue}
 if(s.startsWith("tra",i)){out+=C(0x113A4)+C(0x113D0)+C(0x113AF);i+=3;continue}
 if(s.startsWith("jna",i)){out+=C(0x1139C)+C(0x113D0)+C(0x1139E);i+=3;continue}
+const C1={k:0x11395,g:0x11397,c:0x1139A,j:0x1139C,t:0x113A4,d:0x113A6,n:0x113A8,p:0x113A9,b:0x113AB,m:0x113AD,y:0x113AE,r:0x113AF,l:0x113B0,v:0x113B1,s:0x113B4,h:0x113B5};
+if(C1[s[i]]&&s[i+1]&&/[bcdfghjklmnpqrstvwy]/.test(s[i+1])&&!keys.some(k=>s.startsWith(k,i)&&k.length>2)){out+=C(C1[s[i]])+C(0x113D0);i++;continue}
 let m=null;for(let k of keys){if(s.startsWith(k,i)){m=k;break}}
 if(m){let rest=s.slice(i+m.length),found=null,vl=0;for(let v in V){if(rest.startsWith(v)&&v.length>vl){vl=v.length;found=v}}
 if(found){out+=C(K[m])+(V[found]?C(V[found]):"");i+=m.length+vl;continue}
