@@ -44,6 +44,7 @@ footer a{color:#FFD700}select{padding:10px;border-radius:10px;width:100%;margin:
 <button id="tabV" class="active" onclick="showTab('vowels')">Vowels</button>
 <button id="tabC" onclick="showTab('consonants')">Consonants</button>
 <button id="tabM" onclick="showTab('matras')">Matras + Halant</button>
+<button id="tabD" onclick="showTab('digits')">Digits</button>
 </div>
 <div class="kb" id="kb"></div>
 <div class="notice">⌨️ <b>Type in Other Apps:</b> Tulu AccTantra is not yet on Keyman.com. Use this keyboard inside KavachVerse V8.0 Ultimate.</div>
@@ -58,6 +59,7 @@ const vowels=[[0x11380,"a"],[0x11381,"aa"],[0x11382,"i"],[0x11383,"ii"],[0x11384
 const consNames=["ka","kha","ga","gha","nga","ca","cha","ja","jha","nya","tta","ttha","dda","ddha","nna","ta","tha","da","dha","na","pa","pha","ba","bha","ma","ya","ra","la","va","sha","ssa","sa","ha","lla"];
 const consonants=consNames.map((e,i)=>[0x11392+i,e]);
 const matras=[[0x113CE,"halant"],[0x113B8,"aa-matra"],[0x113B9,"i-matra"],[0x113BA,"ii-matra"],[0x113BB,"u-matra"],[0x113BC,"uu-matra"],[0x113BD,"ru-matra"],[0x113C1,"e-matra"],[0x113C2,"ee-matra"],[0x113C5,"ai-matra"],[0x113C6,"o-matra"],[0x113C7,"oo-matra"],[0x113C8,"au-matra"],[0x113CC,"anusvara"],[0x113CD,"visarga"]];
+const digits=[[0x0CE6,"0"],[0x0CE7,"1"],[0x0CE8,"2"],[0x0CE9,"3"],[0x0CEA,"4"],[0x0CEB,"5"],[0x0CEC,"6"],[0x0CED,"7"],[0x0CEE,"8"],[0x0CEF,"9"]];
 let undoStack=[],redoStack=[];
 const box=document.getElementById("tuluBox"),eng=document.getElementById("eng");
 box.value=localStorage.getItem("tuluDraft")||"";
@@ -65,8 +67,7 @@ box.addEventListener("input",()=>localStorage.setItem("tuluDraft",box.value));
 function saveState(){undoStack.push(box.value);if(undoStack.length>50)undoStack.shift();redoStack=[]}
 function insertAtCursor(txt){saveState();let s=box.selectionStart??box.value.length,e=box.selectionEnd??box.value.length;box.value=box.value.slice(0,s)+txt+box.value.slice(e);box.focus();box.selectionStart=box.selectionEnd=s+txt.length;localStorage.setItem("tuluDraft",box.value)}
 function render(list,isMatra){let el=document.getElementById("kb");el.innerHTML="";el.className="kb"+(isMatra?" matras":"");list.forEach(([code,e])=>{let b=document.createElement("button");b.type="button";b.setAttribute("aria-label",e);b.innerHTML='<span class="t">'+C(code)+'</span><span class="e">'+e+'</span>';b.onclick=()=>insertAtCursor(C(code));el.appendChild(b)})}
-function showTab(t){document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));if(t==="vowels"){document.getElementById("tabV").classList.add("active");render(vowels,false)}if(t==="consonants"){document.getElementById("tabC").classList.add("active");render(consonants,false)}if(t==="matras"){document.getElementById("tabM").classList.add("active");render(matras,true)}localStorage.setItem("tuluTab",t)}
-showTab(localStorage.getItem("tuluTab")||"vowels");
+function showTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.getElementById(t==='vowels'?'tabV':t==='consonants'?'tabC':t==='digits'?'tabD':'tabM').classList.add('active');localStorage.setItem('tuluTab',t);render(t==='vowels'?vowels:t==='consonants'?consonants:t==='digits'?digits:matras,t==='matras')}
 function undoText(){if(!undoStack.length)return;redoStack.push(box.value);box.value=undoStack.pop();box.focus()}
 function redoText(){if(!redoStack.length)return;undoStack.push(box.value);box.value=redoStack.pop();box.focus()}
 function cutText(){saveState();let s=box.selectionStart,e=box.selectionEnd;navigator.clipboard.writeText(box.value.slice(s,e)||box.value);box.value=s===e?"":box.value.slice(0,s)+box.value.slice(e);localStorage.setItem("tuluDraft",box.value)}
