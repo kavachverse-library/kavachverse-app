@@ -73,24 +73,22 @@ async function pasteText(){try{let txt=await navigator.clipboard.readText();inse
 function selectAllText(){box.select();box.focus()}
 function clearText(){saveState();box.value="";eng.value="";localStorage.removeItem("tuluDraft");eng.focus()}
 function toggleCase(){alert("Retroflex = Capital: Ta Tha Da Dha Na, Dental = small: ta tha da dha na")}
-const K={kha:0x11396,gha:0x11398,nga:0x11399,cha:0x1139B,jha:0x1139D,nya:0x1139E,ttha:0x113A0,ddha:0x113A2,nna:0x113A3,tha:0x113A5,dha:0x113A7,pha:0x113AA,bha:0x113AC,sha:0x113B2,ssa:0x113B3,lla:0x113B6,ka:0x11395,ga:0x11397,ca:0x1139A,ja:0x1139C,tta:0x1139F,dda:0x113A1,ta:0x113A4,da:0x113A6,na:0x113A8,pa:0x113A9,ba:0x113AB,ma:0x113AD,ya:0x113AE,ra:0x113AF,la:0x113B0,va:0x113B1,sa:0x113B4,ha:0x113B5};
-const V={aa:0x113BE,ii:0x113C0,uu:0x113C2,ee:0x113C6,ai:0x113C7,oo:0x113C9,au:0x113CA,a:null,i:0x113BF,u:0x113C1,e:0x113C5,o:0x113C8};
+const STEM={tth:0x113A0,ddh:0x113A2,kh:0x11396,gh:0x11398,ng:0x11399,ch:0x1139B,jh:0x1139D,ny:0x1139E,tt:0x1139F,dd:0x113A1,nn:0x113A3,th:0x113A5,dh:0x113A7,ph:0x113AA,bh:0x113AC,sh:0x113B2,ss:0x113B3,ll:0x113B6,k:0x11395,g:0x11397,c:0x1139A,j:0x1139C,t:0x113A4,d:0x113A6,n:0x113A8,p:0x113A9,b:0x113AB,m:0x113AD,y:0x113AE,r:0x113AF,l:0x113B0,v:0x113B1,s:0x113B4,h:0x113B5};
+const VM={aa:0x113BE,ii:0x113C0,uu:0x113C2,ee:0x113C6,ai:0x113C7,oo:0x113C9,au:0x113CA,i:0x113BF,u:0x113C1,e:0x113C5,o:0x113C8};
 const IV={aa:0x11381,ii:0x11383,uu:0x11385,ee:0x11389,ai:0x1138A,oo:0x1138C,au:0x1138D,a:0x11380,i:0x11382,u:0x11384,e:0x11388,o:0x1138B};
-function conv(s){s=s.toLowerCase();let out="",i=0;const keys=Object.keys(K).sort((a,b)=>b.length-a.length);
-while(i<s.length){if(s[i]===" "){out+=" ";i++;continue}if(/[0-9.,!?]/.test(s[i])){out+=s[i];i++;continue}
-if(s.startsWith("ksha",i)){out+=C(0x11395)+C(0x113D0)+C(0x113B3);i+=4;continue}
-if(s.startsWith("kshi",i)){out+=C(0x11395)+C(0x113D0)+C(0x113B3)+C(0x113BF);i+=4;continue}
-if(s.startsWith("tra",i)){out+=C(0x113A4)+C(0x113D0)+C(0x113AF);i+=3;continue}
-if(s.startsWith("jna",i)){out+=C(0x1139C)+C(0x113D0)+C(0x1139E);i+=3;continue}
-const C1={k:0x11395,g:0x11397,c:0x1139A,j:0x1139C,t:0x113A4,d:0x113A6,n:0x113A8,p:0x113A9,b:0x113AB,m:0x113AD,y:0x113AE,r:0x113AF,l:0x113B0,v:0x113B1,s:0x113B4,h:0x113B5};
-if(C1[s[i]]&&s[i+1]&&/[bcdfghjklmnpqrstvwy]/.test(s[i+1])&&!keys.some(k=>s.startsWith(k,i)&&k.length>2)){out+=C(C1[s[i]])+C(0x113D0);i++;continue}
-let m=null;for(let k of keys){if(s.startsWith(k,i)){m=k;break}}
-if(m){let rest=s.slice(i+m.length),found=null,vl=0;for(let v in V){if(rest.startsWith(v)&&v.length>vl){vl=v.length;found=v}}
-if(found){out+=C(K[m])+(V[found]?C(V[found]):"");i+=m.length+vl;continue}
-let nxt=rest[0]&&/[a-z]/.test(rest[0]);out+=C(K[m])+(nxt?C(0x113D0):"");i+=m.length;continue}
-let done=false;for(let v in IV){if(s.startsWith(v,i)){out+=C(IV[v]);i+=v.length;done=true;break}}
-if(done)continue;out+=s[i];i++}return out}
-eng.oninput=()=>{saveState();box.value=conv(eng.value);localStorage.setItem("tuluDraft",box.value)};
+function conv(s){s=s.toLowerCase();let out="",i=0;const stems=Object.keys(STEM).sort((a,b)=>b.length-a.length);
+while(i<s.length){
+if(s.startsWith("ksha",i)){out+=C(0x11395)+C(0x113D0)+"\u200d"+C(0x113B3);i+=4;continue}
+if(s.startsWith("kshi",i)){out+=C(0x11395)+C(0x113D0)+"\u200d"+C(0x113B3)+C(0x113BF);i+=4;continue}
+let stem=stems.find(k=>s.startsWith(k,i));
+if(stem){let j=i+stem.length;let v=Object.keys(VM).sort((a,b)=>b.length-a.length).find(x=>s.startsWith(x,j));
+if(v){out+=C(STEM[stem])+C(VM[v]);i=j+v.length;continue}
+if(s[j]==="a"){out+=C(STEM[stem]);i=j+1;continue}
+out+=C(STEM[stem])+C(0x113D0)+"\u200d";i=j;continue}
+let v=Object.keys(IV).sort((a,b)=>b.length-a.length).find(x=>s.startsWith(x,i));
+if(v){out+=C(IV[v]);i+=v.length;continue}
+out+=s[i];i++}
+return out}
 function dlTxt(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+box.value+"\n"+eng.value],{type:"text/plain;charset=utf-8"}));a.download="tulu.txt";a.click()}
 async function dlImg(type){await document.fonts.load('64px "Mallige Unicode"');await document.fonts.ready;let c=document.createElement("canvas");c.width=1200;c.height=700;let x=c.getContext("2d");x.fillStyle=document.getElementById("bg").value;x.fillRect(0,0,1200,700);x.fillStyle=document.getElementById("bg").value==="#0b1220"?"#fff":"#000";x.font='64px "Mallige Unicode"';x.textAlign="center";let words=box.value.split(" "),line="",y=180;for(let w of words){if(x.measureText(line+" "+w).width>1000){x.fillText(line,600,y);y+=110;line=w}else line=line?line+" "+w:w}x.fillText(line,600,y);let a=document.createElement("a");a.href=c.toDataURL(type);a.download=type==="image/png"?"tulu.png":"tulu.jpg";a.click()}
 </script></body></html>
