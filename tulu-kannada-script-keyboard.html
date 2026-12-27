@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="kn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulu Kannada Script Keyboard</title>
+<style>
+body{font-family:sans-serif;margin:12px;background:#fff8e6;color:#222}
+h2{text-align:center;color:#8b4513}
+textarea{width:100%;height:110px;font-size:26px;padding:10px;box-sizing:border-box;border:2px solid #d2691e;border-radius:10px}
+input{width:100%;font-size:18px;padding:9px;box-sizing:border-box;margin:8px 0;border:1px solid #aaa;border-radius:8px}
+.tabs,.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button{font-size:20px;padding:10px 12px;border:1px solid #d2691e;background:#fff;border-radius:8px}
+.tabs button.active{background:#ffd700;font-weight:bold}
+.common button{background:#ffe4b5;font-size:18px}
+.tools button{background:#8b4513;color:#fff;font-size:16px}
+.note{font-size:13px;color:#555}
+</style></head><body>
+<h2>ತುಳು ಕನ್ನಡ ಲಿಪಿ ಕೀಬೋರ್ಡ್</h2>
+<textarea id="out" placeholder="ಇಲ್ಲಿ ಬರೆಯಿರಿ"></textarea>
+<input id="eng" placeholder="Type English: namaskara, bale, aavu">
+<div class="tabs">
+<button data-t="vowels" class="active">Vowels</button>
+<button data-t="cons">Consonants</button>
+<button data-t="matras">Matras</button>
+<button data-t="digits">Digits</button>
+</div>
+<div id="kb" class="row"></div>
+<div class="common row" id="common"></div>
+<div class="tools row">
+<button onclick="copyText()">Copy</button>
+<button onclick="downloadTxt()">TXT</button>
+<button onclick="makeImage('png')">PNG</button>
+<button onclick="makeImage('jpeg')">JPG</button>
+<button onclick="shareImage()">Share Image</button>
+<button onclick="backspace()">⌫</button>
+<button onclick="add(' ')">Space</button>
+</div>
+<p class="note">© KavachVerse. Short ಎ ಒ are Tulu special sounds. WhatsApp may show boxes on some phones, image share is safe.</p>
+<canvas id="cv" width="1000" height="600" style="display:none"></canvas>
+<script>
+const out=document.getElementById('out'),kb=document.getElementById('kb'),eng=document.getElementById('eng');
+const data={
+vowels:'ಅ ಆ ಇ ಈ ಉ ಊ ಋ ಎ ಏ ಐ ಒ ಓ ಔ ಅಂ ಅಃ'.split(' '),
+cons:'ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಲ ವ ಶ ಷ ಸ ಹ ಳ'.split(' '),
+matras:'ಾ ಿ ೀ ು ೂ ೃ ೆ ೇ ೈ ೊ ೋ ೌ ಂ ಃ ್'.split(' '),
+digits:'೦ ೧ ೨ ೩ ೪ ೫ ೬ ೭ ೮ ೯'.split(' ')};
+const commonWords=['ಆವು','ಇಜ್ಜಿ','ಬೋಡು','ಬೊಡ್ಚಿ','ದಾದ','ಎಂಚ','ಒಲ್ಪ','ಬಲೆ','ಪೋಲೆ','ಏರ್'];
+function add(s){out.value+=s;out.focus();save()}
+function save(){localStorage.setItem('tuluKannadaText',out.value)}
+function render(t){kb.innerHTML='';data[t].forEach(c=>{let b=document.createElement('button');b.textContent=c;b.onclick=()=>add(c);kb.appendChild(b)})}
+function showTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t==t));render(t);localStorage.setItem('tuluKannadaTab',t)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+commonWords.forEach(w=>{let b=document.createElement('button');b.textContent=w;b.onclick=()=>add(w+' ');document.getElementById('common').appendChild(b)});
+function backspace(){out.value=[...out.value].slice(0,-1).join('');save()}
+function copyText(){navigator.clipboard.writeText(out.value);alert('Copied')}
+function downloadTxt(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain'}));a.download='tulu-kannada.txt';a.click()}
+function draw(){let c=document.getElementById('cv'),x=c.getContext('2d');x.fillStyle='#fff8e6';x.fillRect(0,0,1000,600);x.fillStyle='#222';x.font='48px sans-serif';let words=out.value.split(' '),line='',y=120;words.forEach(w=>{if((line+' '+w).length>24){x.fillText(line,60,y);y+=70;line=w}else line=line?line+' '+w:w});x.fillText(line,60,y);x.font='24px sans-serif';x.fillText('© KavachVerse',60,550);return c}
+function makeImage(type){let a=document.createElement('a');a.href=draw().toDataURL('image/'+type);a.download='tulu-k
