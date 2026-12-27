@@ -68,8 +68,8 @@ function draw(){let c=document.getElementById('cv'),x=c.getContext('2d');x.fillS
 function makeImage(type){let a=document.createElement('a');a.href=draw().toDataURL('image/'+type);a.download='tulu-kannada.'+(type=='png'?'png':'jpg');a.click()}
 async function shareImage(){draw().toBlob(async b=>{let f=new File([b],'tulu-kannada.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else makeImage('png')})}
 const map={namaskara:'ನಮಸ್ಕಾರ',dhanyavada:'ಧನ್ಯವಾದ',bale:'ಬಲೆ',pole:'ಪೋಲೆ',aavu:'ಆವು',ijji:'ಇಜ್ಜಿ',bodu:'ಬೋಡು',daada:'ದಾದ',encha:'ಎಂಚ',olpa:'ಒಲ್ಪ',eer:'ಏರ್',tulu:'ತುಳು',amma:'ಅಮ್ಮ',appe:'ಅಪ್ಪೆ',neer:'ನೀರ್',ari:'ಅರಿ',uppu:'ಉಪ್ಪು',meen:'ಮೀನ್',peer:'ಪೇರ್'};
-eng.oninput=()=>{let v=eng.value.toLowerCase().trim();if(map[v]){add(map[v]+' ');eng.value=''}};
-out.oninput=save;
+function autoKn(s){let C={kh:'ಖ',gh:'ಘ',ch:'ಛ',jh:'ಝ',th:'ಥ',dh:'ಧ',ph:'ಫ',bh:'ಭ',sh:'ಶ',k:'ಕ',g:'ಗ',c:'ಕ',j:'ಜ',t:'ತ',d:'ದ',n:'ನ',p:'ಪ',b:'ಬ',m:'ಮ',y:'ಯ',r:'ರ',l:'ಲ',v:'ವ',w:'ವ',s:'ಸ',h:'ಹ',f:'ಫ',q:'ಕ',x:'ಕ್ಸ',z:'ಜ'},V={aa:['ಆ','ಾ'],ee:['ಈ','ೀ'],ii:['ಈ','ೀ'],oo:['ಊ','ೂ'],uu:['ಊ','ೂ'],ai:['ಐ','ೈ'],au:['ಔ','ೌ'],ou:['ಔ','ೌ'],ae:['ಏ','ೇ'],a:['ಅ',''],i:['ಇ','ಿ'],u:['ಉ','ು'],e:['ಎ','ೆ'],o:['ಒ','ೊ']},r='',p='';for(let i=0;i<s.length;){let two=s.substr(i,2),one=s[i];if(C[two]||C[one]){let k=C[two]?two:one;if(p)r+='್';r+=C[k];p=k;i+=k.length}else if(V[two]||V[one]){let k=V[two]?two:one;r+=p?V[k][1]:V[k][0];p='';i+=k.length}else{r+=one;p='';i++}}if(p)r+='್';return r}
+eng.oninput=()=>{let v=eng.value.toLowerCase();if(v.endsWith(' ')){let w=v.trim();if(w)add((map[w]||autoKn(w))+' ');eng.value=''}};
 out.value=localStorage.getItem('tuluKannadaText')||'';
 showTab(localStorage.getItem('tuluKannadaTab')||'vowels');
 window.onload=()=>showTab(localStorage.getItem('tuluKannadaTab')||'vowels');
