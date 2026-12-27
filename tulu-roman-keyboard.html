@@ -13,7 +13,7 @@ let mode='simple',eng=document.getElementById('eng'),out=document.getElementById
 let dict={yencha:'yēncha',uller:'ullēr',soukya:'saukya',porlu:'porlu',baari:'bāri',mallu:'mallu',tulu:'tuḷu',kudla:'kuḍla'};
 function setMode(m){mode=m;convert()}
 function proper(w){if(dict[w])return dict[w];return w.replace(/aa/g,'ā').replace(/ee/g,'ē').replace(/ii/g,'ī').replace(/oo/g,'ō').replace(/uu/g,'ū').replace(/zh/g,'ḷ').replace(/ng/g,'ṅg')}
-function convert(){let v=eng.value;out.value=mode=='simple'?v:v.toLowerCase().split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:proper(w)).join('')}
+function convert(){let v=eng.value,k=v.toLowerCase().trim(),p=phrases.find(x=>x.en.toLowerCase()===k);out.value=mode=='simple'?v:(p?p.proper:v.toLowerCase().split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:proper(w)).join(''))}
 eng.oninput=convert;
 'ā ē ī ō ū ṭ ḍ ṇ ḷ ñ ṅ'.split(' ').forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{out.value+=k;out.focus()};document.getElementById('keys').appendChild(b)});
 function copyOut(){out.select();navigator.clipboard.writeText(out.value);alert('Copied')}
