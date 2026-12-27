@@ -5,6 +5,7 @@
 <textarea id="eng" placeholder="Type here: yencha uller" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
 <textarea id="out" placeholder="Tulu Roman output"></textarea>
 <div class="row" id="keys"></div>
+<div class="row" id="phrases"></div>
 <div class="row"><button onclick="copyOut()">Copy</button><button onclick="clearAll()">Clear</button></div>
 <script>
 let mode='simple',eng=document.getElementById('eng'),out=document.getElementById('out');
@@ -16,4 +17,5 @@ eng.oninput=convert;
 'ā ē ī ō ū ṭ ḍ ṇ ḷ ñ ṅ'.split(' ').forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{out.value+=k;out.focus()};document.getElementById('keys').appendChild(b)});
 function copyOut(){out.select();navigator.clipboard.writeText(out.value);alert('Copied')}
 function clearAll(){eng.value='';out.value='';eng.focus()}
+<script>['Yencha uller','Soukya na','Baari porlu','Solmelu','Mast santosha'].forEach(p=>{let b=document.createElement('button');b.textContent=p;b.onclick=()=>{eng.value+=(eng.value?' ':'')+p;convert()};document.getElementById('phrases').appendChild(b)})</script>
 </script></body></html>
