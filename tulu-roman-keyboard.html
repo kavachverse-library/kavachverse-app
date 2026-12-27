@@ -50,5 +50,7 @@ let phrases=[
 {cat:'Feelings',en:'Yenna thapu aandu',proper:'enna thapu āṇḍu',meaning:'Sorry / my mistake'},
 {cat:'Feelings',en:'Enk ishta',proper:'eṅk ishṭa',meaning:'I like it'}
 ];
-phrases.forEach(item=>{let b=document.createElement('button');b.textContent=item.en;b.title=item.cat+': '+item.meaning;b.onclick=()=>{eng.value+=(eng.value?' ':'')+item.en;convert()};document.getElementById('phrases').appendChild(b)});
+let activeCat='All',catBox=document.createElement('div');catBox.className='row';document.getElementById('phrases').before(catBox);
+function renderPhrases(){let box=document.getElementById('phrases');box.innerHTML='';phrases.filter(x=>activeCat==='All'||x.cat===activeCat).forEach(item=>{let b=document.createElement('button');b.textContent=item.en;b.title=item.cat+': '+item.meaning;b.onclick=()=>{eng.value+=(eng.value?' ':'')+item.en;convert()};box.appendChild(b)})}
+['All','Greeting','Daily','Food','Travel','Feelings'].forEach(c=>{let b=document.createElement('button');b.textContent=c;b.onclick=()=>{activeCat=c;renderPhrases()};catBox.appendChild(b)});renderPhrases();
 </script></body></html>
