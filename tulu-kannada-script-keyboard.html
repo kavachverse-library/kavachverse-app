@@ -36,7 +36,7 @@ button{font-size:20px;padding:10px 12px;border:1px solid #d2691e;background:#fff
 <button onclick="backspace()">⌫</button>
 <button onclick="add(' ')">Space</button>
 </div>
-<p class="note">© KavachVerse. Short ಎ ಒ are Tulu special sounds. WhatsApp may show boxes on some phones, image share is safe.</p>
+<p class="note">© KavachVerse V8.0 Ultimate. Short ಎ ಒ are Tulu special sounds. WhatsApp may show boxes on some phones, image share is safe.</p>
 <canvas id="cv" width="1000" height="600" style="display:none"></canvas>
 <script>
 const out=document.getElementById('out'),kb=document.getElementById('kb'),eng=document.getElementById('eng');
@@ -55,7 +55,7 @@ commonWords.forEach(w=>{let b=document.createElement('button');b.textContent=w;b
 function backspace(){out.value=[...out.value].slice(0,-1).join('');save()}
 function copyText(){navigator.clipboard.writeText(out.value);alert('Copied')}
 function downloadTxt(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain'}));a.download='tulu-kannada.txt';a.click()}
-function draw(){let c=document.getElementById('cv'),x=c.getContext('2d');x.fillStyle='#fff8e6';x.fillRect(0,0,1000,600);x.fillStyle='#222';x.font='48px sans-serif';let words=out.value.split(' '),line='',y=120;words.forEach(w=>{if((line+' '+w).length>24){x.fillText(line,60,y);y+=70;line=w}else line=line?line+' '+w:w});x.fillText(line,60,y);x.font='24px sans-serif';x.fillText('© KavachVerse',60,550);return c}
+function draw(){let c=document.getElementById('cv'),x=c.getContext('2d');x.fillStyle='#fff8e6';x.fillRect(0,0,1000,600);x.fillStyle='#222';x.font='48px sans-serif';let words=out.value.split(' '),line='',y=120;words.forEach(w=>{if((line+' '+w).length>24){x.fillText(line,60,y);y+=70;line=w}else line=line?line+' '+w:w});x.fillText(line,60,y);x.font='24px sans-serif';x.fillText('© KavachVerse V8.0 Ultimate',60,550);return c}
 function makeImage(type){let a=document.createElement('a');a.href=draw().toDataURL('image/'+type);a.download='tulu-kannada.'+(type=='png'?'png':'jpg');a.click()}
 async function shareImage(){draw().toBlob(async b=>{let f=new File([b],'tulu-kannada.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else makeImage('png')})}
 const map={namaskara:'ನಮಸ್ಕಾರ',dhanyavada:'ಧನ್ಯವಾದ',bale:'ಬಲೆ',pole:'ಪೋಲೆ',aavu:'ಆವು',ijji:'ಇಜ್ಜಿ',bodu:'ಬೋಡು',daada:'ದಾದ',encha:'ಎಂಚ',olpa:'ಒಲ್ಪ',eer:'ಏರ್',tulu:'ತುಳು',amma:'ಅಮ್ಮ',appe:'ಅಪ್ಪೆ',neer:'ನೀರ್',ari:'ಅರಿ',uppu:'ಉಪ್ಪು',meen:'ಮೀನ್',peer:'ಪೇರ್'};
