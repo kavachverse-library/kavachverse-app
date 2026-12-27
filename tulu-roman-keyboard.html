@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tulu Roman Keyboard - KavachVerse</title><style>body{font-family:Arial,sans-serif;background:#111;color:#fff;margin:0;padding:16px;text-align:center}img{width:110px;height:110px;object-fit:contain}textarea{width:100%;height:110px;font-size:20px;border-radius:12px;padding:12px;box-sizing:border-box;margin:8px 0}button{background:#f5c542;color:#000;border:0;border-radius:20px;padding:10px 16px;margin:4px;font-size:16px;font-weight:bold}.row{display:flex;flex-wrap:wrap;justify-content:center}small{color:#ccc}</style></head><body>
 <img src="assets/logos/tulu-roman-keyboard.png" alt="Tulu Roman Keyboard">
+<style>body{font-family:Arial;background:#071a33;color:white;text-align:center;padding:20px}img{width:110px}textarea{width:95%;height:90px;font-size:20px;border-radius:12px;padding:12px;margin:8px 0}button{background:#ff7a00;color:white;border:0;border-radius:20px;padding:10px 16px;margin:4px;font-size:16px}.row{margin:10px 0}</style>
 <h2>Tulu Roman Keyboard</h2><small>Type in English, get Tulu Roman</small>
 <div class="row"><button onclick="setMode('simple')">Simple</button><button onclick="setMode('proper')">Proper</button></div>
 <textarea id="eng" placeholder="Type here: yencha uller" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
@@ -17,5 +18,5 @@ eng.oninput=convert;
 'ā ē ī ō ū ṭ ḍ ṇ ḷ ñ ṅ'.split(' ').forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{out.value+=k;out.focus()};document.getElementById('keys').appendChild(b)});
 function copyOut(){out.select();navigator.clipboard.writeText(out.value);alert('Copied')}
 function clearAll(){eng.value='';out.value='';eng.focus()}
-<script>['Yencha uller','Soukya na','Baari porlu','Solmelu','Mast santosha'].forEach(p=>{let b=document.createElement('button');b.textContent=p;b.onclick=()=>{eng.value+=(eng.value?' ':'')+p;convert()};document.getElementById('phrases').appendChild(b)})</script>
+<script>['Yencha uller','Soukya na','Baari porlu','Solmelu','Mast santosha'].forEach(p=>{let b=document.createElement('button');b.textContent=p;b.onclick=()=>{eng.value+=(eng.value?' ':'')+p;convert()};document.getElementById('phrases').appendChild(b)})
 </script></body></html>
