@@ -79,5 +79,5 @@ function redo(){if(future.length){hist.push(out.value);out.value=future.pop();sa
 function cutText(){pushHist();navigator.clipboard.writeText(out.value);out.value='';save()}
 async function pasteText(){pushHist();out.value+=await navigator.clipboard.readText();save()}
 function clearText(){pushHist();out.value='';save()}
-function fontSize(){fs=fs>=36?22:fs+4;out.style.fontSize=fs+'px'}
+function fontSize(){fs=fs+4;if(fs>36)fs=22;out.style.fontSize=fs+'px'}
 </script></body></html>
