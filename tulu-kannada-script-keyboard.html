@@ -43,7 +43,7 @@ button{font-size:20px;padding:10px 12px;border:1px solid #d2691e;background:#fff
 <option value="#ffedb3">BG Gold</option>
 <option value="#ffe5d4">BG Peach</option>
 <option value="#efdbc8">BG Light Brown</option>
-<option value="#ffffff">BG White</option></select>
+<option value="#ffffff">BG White</option></select><button onclick="setAlign('left')">⬅ Left</button><button onclick="setAlign('center')">↔ Center</button><button onclick="setAlign('right')">➡ Right</button>
 <button onclick="backspace()">⌫</button>
 </div>
 <button style="width:100%" onclick="add(' ')">SPACE</button>
@@ -66,7 +66,7 @@ commonWords.forEach(w=>{let b=document.createElement('button');b.textContent=w;b
 function backspace(){pushHist();out.value=[...out.value].slice(0,-1).join('');save()}
 function copyText(){navigator.clipboard.writeText(out.value);alert('Copied')}
 function downloadTxt(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain'}));a.download='tulu-kannada.txt';a.click()}
-function draw(){let c=document.getElementById('cv'),x=c.getContext('2d');x.fillStyle=document.body.style.background||'wheat';x.fillRect(0,0,1000,600);x.fillStyle='black';x.font='36px sans-serif';out.value.split('\n').forEach((l,i)=>x.fillText(l,40,80+i*50));x.font='24px sans-serif';x.fillText('© KavachVerse V8.0 Ultimate',40,560);return c}
+function draw(){let c=document.getElementById('cv'),x=c.getContext('2d');x.fillStyle=document.body.style.background||'wheat';x.fillRect(0,0,1000,600);x.fillStyle='black';x.font='54px sans-serif';x.textAlign=align;let tx=align=='center'?500:align=='right'?960:40;out.value.split('\n').forEach((l,i)=>x.fillText(l,tx,100+i*70));x.textAlign='left';x.font='24px sans-serif';x.fillText('© KavachVerse V8.0 Ultimate',40,560);return c}
 function makeImage(type){let a=document.createElement('a');a.href=draw().toDataURL('image/'+type);a.download='tulu-kannada.'+(type=='png'?'png':'jpg');a.click()}
 async function shareImage(){draw().toBlob(async b=>{let f=new File([b],'tulu-kannada.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else makeImage('png')})}
 const map={namaskara:'ನಮಸ್ಕಾರ',dhanyavada:'ಧನ್ಯವಾದ',bale:'ಬಲೆ',pole:'ಪೋಲೆ',aavu:'ಆವು',ijji:'ಇಜ್ಜಿ',bodu:'ಬೋಡು',daada:'ದಾದ',encha:'ಎಂಚ',olpa:'ಒಲ್ಪ',eer:'ಏರ್',tulu:'ತುಳು',amma:'ಅಮ್ಮ',appe:'ಅಪ್ಪೆ',neer:'ನೀರ್',ari:'ಅರಿ',uppu:'ಉಪ್ಪು',meen:'ಮೀನ್',peer:'ಪೇರ್'};
@@ -86,4 +86,5 @@ function cutText(){pushHist();navigator.clipboard.writeText(out.value);out.value
 async function pasteText(){pushHist();out.value+=await navigator.clipboard.readText();save()}
 function clearText(){pushHist();out.value='';save()}
 function fontSize(){fs=fs+4;if(fs>36)fs=22;out.style.fontSize=fs+'px'}
+let align='left';function setAlign(a){align=a;out.style.textAlign=a}
 </script></body></html>
