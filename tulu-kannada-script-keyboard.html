@@ -20,10 +20,10 @@ button{font-size:20px;padding:10px 12px;border:1px solid #d2691e;background:#fff
 <textarea id="out" placeholder="ಇಲ್ಲಿ ಬರೆಯಿರಿ"></textarea>
 <input id="eng" placeholder="Type English: namaskara, bale, aavu">
 <div class="tabs">
-<button data-t="vowels" class="active">Vowels</button>
-<button data-t="cons">Consonants</button>
-<button data-t="matras">Matras</button>
-<button data-t="digits">Digits</button>
+<button data-t="vowels" class="active" onclick="showTab('vowels')">Vowels</button>
+<button data-t="cons" onclick="showTab('cons')">Consonants</button>
+<button data-t="matras" onclick="showTab('matras')">Matras</button>
+<button data-t="digits" onclick="showTab('digits')">Digits</button>
 </div>
 <div id="kb" class="row"></div>
 <div class="common row" id="common"></div>
@@ -50,15 +50,15 @@ button{font-size:20px;padding:10px 12px;border:1px solid #d2691e;background:#fff
 <script>
 const out=document.getElementById('out'),kb=document.getElementById('kb'),eng=document.getElementById('eng');
 const data={
+let hist=[],future=[],fs=26;
 vowels:'ಅ ಆ ಇ ಈ ಉ ಊ ಋ ಎ ಏ ಐ ಒ ಓ ಔ ಅಂ ಅಃ'.split(' '),
 cons:'ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಲ ವ ಶ ಷ ಸ ಹ ಳ'.split(' '),
 matras:'ಾ ಿ ೀ ು ೂ ೃ ೆ ೇ ೈ ೊ ೋ ೌ ಂ ಃ ್'.split(' '),
 digits:'೦ ೧ ೨ ೩ ೪ ೫ ೬ ೭ ೮ ೯'.split(' ')};
 const commonWords=['ಆವು','ಇಜ್ಜಿ','ಬೋಡು','ಬೊಡ್ಚಿ','ದಾದ','ಎಂಚ','ಒಲ್ಪ','ಬಲೆ','ಪೋಲೆ','ಏರ್'];
-function add(s){out.value+=s;out.focus();save()}
 function save(){localStorage.setItem('tuluKannadaText',out.value)}
 function render(t){kb.innerHTML='';data[t].forEach(c=>{let b=document.createElement('button');b.textContent=c;b.onclick=()=>add(c);kb.appendChild(b)})}
-function showTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t==t));render(t);localStorage.setItem('tuluKannadaTab',t)}
+function showTab(t){if(!data[t])t='vowels';document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));render(t);localStorage.setItem('tuluKannadaTab',t)}
 function add(s){pushHist();out.value+=s;out.focus();save()}
 commonWords.forEach(w=>{let b=document.createElement('button');b.textContent=w;b.onclick=()=>add(w+' ');document.getElementById('common').appendChild(b)});
 function backspace(){out.value=[...out.value].slice(0,-1).join('');save()}
@@ -73,7 +73,6 @@ out.oninput=save;
 out.value=localStorage.getItem('tuluKannadaText')||'';
 showTab(localStorage.getItem('tuluKannadaTab')||'vowels');
 window.onload=()=>showTab(localStorage.getItem('tuluKannadaTab')||'vowels');
-let hist=[],future=[],fs=26;
 function pushHist(){hist.push(out.value);future=[]}
 function undo(){if(hist.length){future.push(out.value);out.value=hist.pop();save()}}
 function redo(){if(future.length){hist.push(out.value);out.value=future.pop();save()}}
