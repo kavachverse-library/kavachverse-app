@@ -18,5 +18,37 @@ eng.oninput=convert;
 'ā ē ī ō ū ṭ ḍ ṇ ḷ ñ ṅ'.split(' ').forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{out.value+=k;out.focus()};document.getElementById('keys').appendChild(b)});
 function copyOut(){out.select();navigator.clipboard.writeText(out.value);alert('Copied')}
 function clearAll(){eng.value='';out.value='';eng.focus()}
-['Yencha uller','Soukya na','Baari porlu','Solmelu','Mast santosha'].forEach(p=>{let b=document.createElement('button');b.textContent=p;b.onclick=()=>{eng.value+=(eng.value?' ':'')+p;convert()};document.getElementById('phrases').appendChild(b)})
+let phrases=[
+{cat:'Greeting',en:'Yencha uller',proper:'yēncha ullēr',meaning:'How are you? (formal / plural)'},
+{cat:'Greeting',en:'Soukya na',proper:'saukya na',meaning:'Are you well / fine?'},
+{cat:'Greeting',en:'Solmelu',proper:'solmelu',meaning:'Thank you / greetings'},
+{cat:'Greeting',en:'Namaskara',proper:'namaskāra',meaning:'Hello / greetings'},
+{cat:'Greeting',en:'Barpe',proper:'barpē',meaning:'Bye / I will be back'},
+{cat:'Greeting',en:'Tikkuga',proper:'tikkuga',meaning:'See you again / goodbye'},
+{cat:'Daily',en:'Dada malthondullar',proper:'dāda maltondullār',meaning:'What are you doing? (formal)'},
+{cat:'Daily',en:'Enna pudar',proper:'enna pudar',meaning:'My name is...'},
+{cat:'Daily',en:'Enk gottuji',proper:'eṅk gottuji',meaning:"I don't know"},
+{cat:'Daily',en:'Enk artha apuji',proper:'eṅk artha āpuji',meaning:"I don't understand"},
+{cat:'Daily',en:'Daya maltudu',proper:'daya maltudu',meaning:'Please'},
+{cat:'Daily',en:'Malle ijji',proper:'malle ijji',meaning:'No problem / never mind'},
+{cat:'Food',en:'Vanas anda',proper:'vanas āṇḍa',meaning:'Had lunch or dinner?'},
+{cat:'Food',en:'Nashta anda',proper:'nāshṭa āṇḍa',meaning:'Had breakfast?'},
+{cat:'Food',en:'Cha paryare',proper:'chā paryarē',meaning:'Will you have tea?'},
+{cat:'Food',en:'Enk bada avondundu',proper:'eṅk baḍa āvonduṇḍu',meaning:'I am hungry'},
+{cat:'Food',en:'Bonda',proper:'bōṇḍa',meaning:'Tender coconut'},
+{cat:'Food',en:'Meen',proper:'mīn',meaning:'Fish'},
+{cat:'Travel',en:'Ir oltar',proper:'īr oltār',meaning:'Where are you from?'},
+{cat:'Travel',en:'Olu povondullar',proper:'ōlu pōvondullār',meaning:'Where are you going? (formal)'},
+{cat:'Travel',en:'Nek eth',proper:'nekk ēth',meaning:'How much is this?'},
+{cat:'Travel',en:'Poyi',proper:'pōyi',meaning:"Let's go"},
+{cat:'Travel',en:'Ulai bale',proper:'uḷai balē',meaning:'Come in (formal)'},
+{cat:'Travel',en:'Kullule',proper:'kullulē',meaning:'Sit down (formal)'},
+{cat:'Feelings',en:'Baari porlu',proper:'bāri porlu',meaning:'Very nice / beautiful'},
+{cat:'Feelings',en:'Mast santosha',proper:'mast santōsha',meaning:'Very happy'},
+{cat:'Feelings',en:'Ushar ulle',proper:'ushār ullē',meaning:'I am fine / active'},
+{cat:'Feelings',en:'Enk soukya ijji',proper:'eṅk saukya ijji',meaning:'I am not feeling well'},
+{cat:'Feelings',en:'Yenna thapu aandu',proper:'enna thapu āṇḍu',meaning:'Sorry / my mistake'},
+{cat:'Feelings',en:'Enk ishta',proper:'eṅk ishṭa',meaning:'I like it'}
+];
+phrases.forEach(item=>{let b=document.createElement('button');b.textContent=item.en;b.title=item.cat+': '+item.meaning;b.onclick=()=>{eng.value+=(eng.value?' ':'')+item.en;convert()};document.getElementById('phrases').appendChild(b)});
 </script></body></html>
