@@ -18,5 +18,5 @@ eng.oninput=convert;
 'ā ē ī ō ū ṭ ḍ ṇ ḷ ñ ṅ'.split(' ').forEach(k=>{let b=document.createElement('button');b.textContent=k;b.onclick=()=>{out.value+=k;out.focus()};document.getElementById('keys').appendChild(b)});
 function copyOut(){out.select();navigator.clipboard.writeText(out.value);alert('Copied')}
 function clearAll(){eng.value='';out.value='';eng.focus()}
-<script>['Yencha uller','Soukya na','Baari porlu','Solmelu','Mast santosha'].forEach(p=>{let b=document.createElement('button');b.textContent=p;b.onclick=()=>{eng.value+=(eng.value?' ':'')+p;convert()};document.getElementById('phrases').appendChild(b)})
+['Yencha uller','Soukya na','Baari porlu','Solmelu','Mast santosha'].forEach(p=>{let b=document.createElement('button');b.textContent=p;b.onclick=()=>{eng.value+=(eng.value?' ':'')+p;convert()};document.getElementById('phrases').appendChild(b)})
 </script></body></html>
