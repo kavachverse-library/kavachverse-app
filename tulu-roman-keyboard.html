@@ -2,6 +2,7 @@
 <img src="assets/logos/tulu-roman-keyboard.png" alt="Tulu Roman Keyboard">
 <style>body{font-family:Arial;background:#071a33;color:white;text-align:center;padding:20px}img{width:110px}textarea{width:95%;height:90px;font-size:20px;border-radius:12px;padding:12px;margin:8px 0}button{background:#ff7a00;color:white;border:0;border-radius:20px;padding:10px 16px;margin:4px;font-size:16px}.row{margin:10px 0}</style>
 <h2>Tulu Roman Keyboard</h2><small>Type in English, get Tulu Roman</small>
+<style>body{background:#f4f7f9!important;color:#123}h1{color:#f26522!important}textarea{background:#fff!important;color:#123!important;border:2px solid #0096c7!important}button{background:linear-gradient(90deg,#f94d1d,#f59e0b)!important;color:#fff!important;border:none!important}#meaning{color:#0077a8!important;font-weight:bold}.wrap,.card,.container{background:#fff!important}label,p{color:#123!important}</style>
 <div class="row"><button onclick="setMode('simple')">Simple</button><button onclick="setMode('proper')">Proper</button></div>
 <textarea id="eng" placeholder="Type here: yencha uller" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
 <textarea id="out" placeholder="Tulu Roman output"></textarea>
@@ -54,4 +55,10 @@ let activeCat='All',usageKey='tuluUsageV1',usage=JSON.parse(localStorage.getItem
 function renderPhrases(){let box=document.getElementById('phrases');box.innerHTML='';phrases.filter(x=>activeCat==='All'||x.cat===activeCat).sort((a,b)=>(usage[b.en]||0)-(usage[a.en]||0)).forEach(item=>{let b=document.createElement('button');b.textContent=item.en;b.title=item.cat+': '+item.meaning;b.onclick=()=>{usage[item.en]=(usage[item.en]||0)+1;localStorage.setItem(usageKey,JSON.stringify(usage));eng.value+=(eng.value?' ':'')+item.en;convert();renderPhrases()};box.appendChild(b)})}
 ['All','Greeting','Daily','Food','Travel','Feelings'].forEach(c=>{let b=document.createElement('button');b.textContent=c;b.onclick=()=>{activeCat=c;renderPhrases()};catBox.appendChild(b)});renderPhrases();
 document.getElementById('phrases').addEventListener('click',e=>{let item=phrases.find(p=>p.en===e.target.textContent||p.proper===e.target.textContent);if(item)document.getElementById('meaning').textContent=item.en+' = '+item.meaning;});
+let modeBtns=document.querySelectorAll('.row button');
+function updateActive(){let g='linear-gradient(90deg,#f94d1d,#f59e0b)';modeBtns[0].style.setProperty('background',mode==='simple'?'#0077a8':g,'important');modeBtns[1].style.setProperty('background',mode==='proper'?'#0077a8':g,'important');[...catBox.children].forEach(b=>b.style.setProperty('background',b.textContent===activeCat?'#0077a8':g,'important'));}
+function renderPhrases(){let box=document.getElementById('phrases');box.innerHTML='';phrases.filter(x=>activeCat==='All'||x.cat===activeCat).sort((a,b)=>(usage[b.en]||0)-(usage[a.en]||0)).forEach(x=>{let b=document.createElement('button');b.textContent=mode==='proper'?x.proper:x.en;b.onclick=()=>{eng.value+=(eng.value?' ':'')+x.en;usage[x.en]=(usage[x.en]||0)+1;localStorage.setItem(usageKey,JSON.stringify(usage));convert();renderPhrases();};box.appendChild(b);});updateActive();}
+function setMode(m){mode=m;convert();renderPhrases();}
+function clearAll(){eng.value='';out.value='';document.getElementById('meaning').textContent='';eng.focus();}
+renderPhrases();
 </script></body></html>
