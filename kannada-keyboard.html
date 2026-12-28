@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kannada Keyboard</title>
+<link rel="icon" href="assets/logos/kannada-keyboard.png">
+<style>
+body{font-family:Arial,sans-serif;background:#f3e8ff;margin:0;padding:14px;text-align:center;color:#2e1065}
+img.logo{width:150px;max-width:60%;border-radius:20px}
+h2{margin:8px 0;color:#4c1d95}
+textarea{width:96%;min-height:90px;font-size:26px;padding:12px;border-radius:14px;border:2px solid #7c3aed;box-sizing:border-box}
+#eng{min-height:56px;font-size:22px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+button,select{flex:1 1 28%;min-height:54px;font-size:18px;font-weight:bold;border:0;border-radius:14px;background:#4c1d95;color:#ffd700;padding:10px}
+select{text-align:center;text-align-last:center}
+#sug button{background:#fff;color:#2e1065;border:2px solid #7c3aed;font-size:24px}
+#sug button:nth-child(1){order:2;background:#ffd700}
+#sug button:nth-child(2){order:1}
+#sug button:nth-child(3){order:3}
+.home{width:74px;height:74px;border-radius:18px;cursor:pointer}
+#menu{display:none;background:#fff;border-radius:14px;padding:8px;margin:8px 0}
+#menu a{display:block;padding:13px;margin:6px;border-radius:12px;background:#ede9fe;color:#2e1065;text-decoration:none;font-weight:bold;font-size:18px}
+</style></head><body>
+<img class="home" src="assets/logos/all-keyboards-together-one-family-brand.png" onclick="let m=document.getElementById('menu');m.style.display=m.style.display=='block'?'none':'block'">
+<div id="menu">
+<a href="tulu-tigalari-keyboard.html">1. Tulu Tigalari Keyboard</a>
+<a href="tulu-kannada-script-keyboard.html">2. Tulu Kannada Keyboard</a>
+<a href="tulu-roman-keyboard.html">3. Tulu Roman Keyboard</a>
+<a href="kannada-keyboard.html">4. Kannada Keyboard</a>
+</div>
+<div><img class="logo" src="assets/logos/kannada-keyboard.png"></div>
+<h2>ಕನ್ನಡ ಕೀಬೋರ್ಡ್<br>Kannada Keyboard</h2>
+<textarea id="out" placeholder="ಕನ್ನಡ ಇಲ್ಲಿ ಬರುತ್ತದೆ"></textarea>
+<div class="row"><button onclick="copyOut()">Copy</button><button onclick="out.value='';eng.value='';showSug()">Clear</button></div>
+<textarea id="eng" placeholder="Type English: namaskara"></textarea>
+<div class="row"><button onclick="spaceKey()">SPACE</button></div>
+<div class="row">
+<button onclick="dlImg('jpg')">JPG</button>
+<button onclick="dlImg('png')">PNG</button>
+<select id="bg"><option value="#f3e8ff">BG Purple</option><option value="#fff8e6">BG Cream</option><option value="#ffffff">BG White</option><option value="#ffe4ec">BG Pink</option><option value="#e3f2fd">BG Blue</option><option value="#e8f5e9">BG Green</option></select>
+</div>
+<div class="row" id="sug"></div>
+<div class="row"><button onclick="setAlign('left')">Left</button><button onclick="setAlign('center')">Center</button><button onclick="setAlign('right')">Right</button></div>
+<script>
+let out=document.getElementById('out'),eng=document.getElementById('eng'),sug=document.getElementById('sug'),imgAlign='center';
+let map={namaskara:'ನಮಸ್ಕಾರ',hegiddira:'ಹೇಗಿದ್ದೀರಾ',dhanyavada:'ಧನ್ಯವಾದ',satish:'ಸತೀಶ್',kannada:'ಕನ್ನಡ',bengaluru:'ಬೆಂಗಳೂರು',mysuru:'ಮೈಸೂರು',karnataka:'ಕರ್ನಾಟಕ',amma:'ಅಮ್ಮ',appa:'ಅಪ್ಪ',mane:'ಮನೆ',neeru:'ನೀರು',oota:'ಊಟ',chennagide:'ಚೆನ್ನಾಗಿದೆ',barthini:'ಬರ್ತೀನಿ',hogthini:'ಹೋಗ್ತೀನಿ',nodona:'ನೋಡೋಣ',kelsa:'ಕೆಲಸ',pustaka:'ಪುಸ್ತಕ',shale:'ಶಾಲೆ',huduga:'ಹುಡುಗ',hudugi:'ಹುಡುಗಿ',sneha:'ಸ್ನೇಹ',preethi:'ಪ್ರೀತಿ',santosha:'ಸಂತೋಷ'};
+function auto(w){
+let cons={ksh:'ಕ್ಷ',jn:'ಜ್ಞ',kh:'ಖ',gh:'ಘ',chh:'ಛ',ch:'ಚ',jh:'ಝ',th:'ಥ',dh:'ಧ',ph:'ಫ',bh:'ಭ',sh:'ಶ',ng:'ಙ',ny:'ಞ',k:'ಕ',g:'ಗ',j:'ಜ',t:'ಟ',d:'ಡ',n:'ನ',p:'ಪ',b:'ಬ',m:'ಮ',y:'ಯ',r:'ರ',l:'ಲ',v:'ವ',w:'ವ',s:'ಸ',h:'ಹ',f:'ಫ',z:'ಜ',c:'ಕ',q:'ಕ',x:'ಕ್ಸ'};
+let vow={aa:'ಾ',ee:'ೀ',ii:'ೀ',oo:'ೂ',uu:'ೂ',ai:'ೈ',au:'ೌ',a:'',i:'ಿ',u:'ು',e:'ೆ',o:'ೊ'};
+let ind={aa:'ಆ',ee:'ಈ',ii:'ಈ',oo:'ಊ',uu:'ಊ',ai:'ಐ',au:'ಔ',a:'ಅ',i:'ಇ',u:'ಉ',e:'ಎ',o:'ಒ'};
+let r='',i=0;
+while(i<w.length){
+let matched=false;
+for(let len=3;len>=1;len--){
+let part=w.substr(i,len);
+if(cons[part]){
+let next2=w.substr(i+len,2),next1=w.substr(i+len,1);
+if(vow[next2]!==undefined){r+=cons[part]+vow[next2];i+=len+2}
+else if(vow[next1]!==undefined){r+=cons[part]+vow[next1];i+=len+1}
+else{r+=cons[part]+'್';i+=len}
+matched=true;break;
+}
+}
+if(matched)continue;
+let p2=w.substr(i,2),p1=w.substr(i,1);
+if(ind[p2]){r+=ind[p2];i+=2}
+else if(ind[p1]){r+=ind[p1];i+=1}
+else i++;
+}
+return r.replace(/್$/,'');
+}
+function getLearned(w){try{return JSON.parse(localStorage.getItem('kannadaLearn')||'{}')[w]}catch(e){return null}}
+function saveLearned(w,v){let d={};try{d=JSON.parse(localStorage.getItem('kannadaLearn')||'{}')}catch(e){}d[w]=v;localStorage.setItem('kannadaLearn',JSON.stringify(d))}
+function showSug(){
+let w=eng.value.trim().toLowerCase().split(/\s+/).pop()||'';
+sug.innerHTML='';if(!w)return;
+let list=[];
+let learned=getLearned(w);if(learned)list.push(learned);
+if(map[w]&&!list.includes(map[w]))list.push(map[w]);
+[auto(w),auto(w.replace(/ee/g,'i').replace(/oo/g,'u')),auto(w.replace(/th/g,'t').replace(/sh/g,'s'))].forEach(v=>{if(v&&!list.includes(v))list.push(v)});
+list.slice(0,3).forEach(v=>{
+let b=document.createElement('button');b.textContent=v;
+b.onclick=()=>{saveLearned(w,v);addWord(v)};sug.appendChild(b);
+});
+}
+function addWord(v){out.value+=(out.value&&!out.value.endsWith(' ')?' ':'')+v+' ';eng.value='';showSug();eng.focus()}
+function spaceKey(){let b=sug.querySelectorAll('button');let w=b[0]?b[0].textContent:'';if(w){let key=eng.value.trim().toLowerCase().split(/\s+/).pop();saveLearned(key,w);addWord(w)}}
+eng.oninput=showSug;
+eng.onkeydown=e=>{if(e.key==' '){e.preventDefault();spaceKey()}};
+function copyOut(){navigator.clipboard.writeText(out.value);alert('Copied')}
+function setAlign(a){imgAlign=a;out.style.textAlign=a}
+function dlImg(type){
+let t=out.value.trim();if(!t){alert('Type something first');return}
+let c=document.createElement('canvas');c.width=1080;c.height=1080;let x=c.getContext('2d');
+x.fillStyle=document.getElementById('bg').value;x.fillRect(0,0,1080,1080);
+x.fillStyle='#2e1065';x.font='bold 64px Arial';x.textAlign=imgAlign;x.textBaseline='middle';
+let words=t.split(/\s+/),lines=[],line='';
+words.forEach(w=>{let test=line?line+' '+w:w;if(x.measureText(test).width>900&&line){lines.push(line);line=w}else line=test});
+if(line)lines.push(line);
+let px=imgAlign=='left'?90:imgAlign=='right'?990:540;
+let startY=540-(lines.length-1)*45;
+lines.forEach((l,i)=>x.fillText(l,px,startY+i*90));
+let a=document.createElement('a');a.download='kannada.'+(type=='jpg'?'jpg':'png');
+a.href=c.toDataURL(type=='jpg'?'image/jpeg':'image/png',0.95);a.click();
+}
+</script></body></html>
