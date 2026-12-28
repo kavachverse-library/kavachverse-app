@@ -15,7 +15,7 @@ let dict={yencha:'yēncha',uller:'ullēr',soukya:'saukya',porlu:'porlu',baari:'b
 function setMode(m){mode=m;convert()}
 function proper(w){if(dict[w])return dict[w];return w.replace(/aa/g,'ā').replace(/ee/g,'ē').replace(/ii/g,'ī').replace(/oo/g,'ō').replace(/uu/g,'ū').replace(/zh/g,'ḷ').replace(/ng/g,'ṅg')}
 function convert(){let v=eng.value;if(mode=='simple'){out.value=v;return}let t=' '+v.toLowerCase().trim()+' ';[...phrases].sort((a,b)=>b.en.length-a.en.length).forEach(p=>{t=t.split(' '+p.en.toLowerCase()+' ').join(' '+p.proper+' ')});out.value=t.trim().split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:(Object.values(dict).includes(w)?w:proper(w))).join('')}
-eng.oninput=()=>{convert();let p=phrases.find(x=>x.en.toLowerCase()===eng.value.trim().toLowerCase());document.getElementById('meaning').textContent=p?p.meaning:'';};
+eng.oninput=()=>{convert();let q=eng.value.trim().toLowerCase().replace('ullar','uller');let p=phrases.find(x=>x.en.toLowerCase()===q);document.getElementById('meaning').textContent=p?p.meaning:'';};
 function copyOut(){out.select();navigator.clipboard.writeText(out.value);alert('Copied')}
 function clearAll(){eng.value='';out.value='';eng.focus()}
 let phrases=[
