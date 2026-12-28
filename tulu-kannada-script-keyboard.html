@@ -48,7 +48,7 @@ button{font-size:20px;padding:10px 12px;border:1px solid #d2691e;background:#fff
 <option value="#ffffff">BG White</option></select><button onclick="setAlign('left')">⬅ Left</button><button onclick="setAlign('center')">↔ Center</button><button onclick="setAlign('right')">➡ Right</button>
 <button onclick="backspace()">⌫</button>
 </div>
-<button style="width:100%" onclick="add(' ')">SPACE</button>
+<button style="width:100%" onclick="spaceKey()">SPACE</button>
 <p class="note">© KavachVerse V8.0 Ultimate. Short ಎ ಒ are Tulu special sounds. WhatsApp may show boxes on some phones, image share is safe.</p>
 <canvas id="cv" width="1000" height="600" style="display:none"></canvas>
 <script>
@@ -89,4 +89,5 @@ async function pasteText(){pushHist();out.value+=await navigator.clipboard.readT
 function clearText(){pushHist();out.value='';save()}
 function fontSize(){fs=fs+4;if(fs>36)fs=22;out.style.fontSize=fs+'px'}
 let align='left';function setAlign(a){align=a;out.style.textAlign=a}
+function spaceKey(){let b=document.querySelectorAll('#sug button');let w=b[1]?b[1].textContent:(b[0]?b[0].textContent:'');if(eng.value.trim()&&w){pushHist();out.value+=w+' ';saveLearned(eng.value,w);eng.value='';document.getElementById('sug').innerHTML='';save()}else add(' ')}
 </script></body></html>
