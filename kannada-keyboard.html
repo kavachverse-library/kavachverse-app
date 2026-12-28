@@ -100,7 +100,7 @@ let px=imgAlign=='left'?90:imgAlign=='right'?990:540;
 let startY=540-(lines.length-1)*45;
 let fs=Math.min(140,Math.max(48,900/Math.max(...lines.map(l=>l.length))/0.65));x.font='bold '+fs+'px Arial';
 lines.forEach((l,i)=>x.fillText(l,px,startY+i*90));
-x.font='bold 36px Arial';x.fillStyle='#ffd700';x.textAlign='center';x.fillText('© KavachVerse V8.0 Ultimate',540,1020);
+x.font='bold 36px Arial';x.fillStyle='#000';x.textAlign='center';x.fillText('© KavachVerse V8.0 Ultimate',540,1020);
 let a=document.createElement('a');a.download='kannada.'+(type=='jpg'?'jpg':'png');
 a.href=c.toDataURL(type=='jpg'?'image/jpeg':'image/png',0.95);a.click();
 }
