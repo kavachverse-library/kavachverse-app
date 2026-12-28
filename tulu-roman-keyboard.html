@@ -60,4 +60,38 @@ function renderPhrases(){let box=document.getElementById('phrases');box.innerHTM
 function setMode(m){mode=m;convert();renderPhrases();}
 function clearAll(){eng.value='';out.value='';document.getElementById('meaning').textContent='';eng.focus();}
 renderPhrases();
+</script>
+<div class="row">
+<button onclick="dlImg('jpg')">JPG</button>
+<button onclick="dlImg('png')">PNG</button>
+<select id="bg" style="text-align:center;text-align-last:center;background:#f5c542;color:#000;border:0;border-radius:20px;padding:10px 16px;margin:4px;font-size:16px;font-weight:bold">
+<option value="#fff8e6">BG Cream</option>
+<option value="#ffffff">BG White</option>
+<option value="#ffe4ec">BG Pink</option>
+<option value="#e3f2fd">BG Blue</option>
+<option value="#e8f5e9">BG Green</option>
+</select>
+</div>
+<div class="row">
+<button onclick="setAlign('left')">Left</button>
+<button onclick="setAlign('center')">Center</button>
+<button onclick="setAlign('right')">Right</button>
+</div>
+<script>
+let imgAlign='center';
+function setAlign(a){imgAlign=a;out.style.textAlign=a}
+function dlImg(type){
+let t=out.value.trim();if(!t){alert('Type something first');return}
+let c=document.createElement('canvas');c.width=1080;c.height=1080;
+let x=c.getContext('2d');x.fillStyle=document.getElementById('bg').value;x.fillRect(0,0,1080,1080);
+x.fillStyle='#123';x.font='bold 64px Arial';x.textAlign=imgAlign;x.textBaseline='middle';
+let words=t.split(/\s+/),lines=[],line='';
+words.forEach(w=>{let test=line?line+' '+w:w;if(x.measureText(test).width>900&&line){lines.push(line);line=w}else line=test});
+if(line)lines.push(line);
+let px=imgAlign=='left'?90:imgAlign=='right'?990:540;
+let startY=540-(lines.length-1)*45;
+lines.forEach((l,i)=>x.fillText(l,px,startY+i*90));
+let a=document.createElement('a');a.download='tulu-roman.'+(type=='jpg'?'jpg':'png');
+a.href=c.toDataURL(type=='jpg'?'image/jpeg':'image/png',0.95);a.click();
+}
 </script></body></html>
