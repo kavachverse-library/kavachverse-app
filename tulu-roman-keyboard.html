@@ -6,7 +6,7 @@
 <textarea id="eng" placeholder="Type here: yencha uller" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>
 <textarea id="out" placeholder="Tulu Roman output"></textarea>
 <div class="row" id="keys"></div>
-<div class="row" id="phrases"></div>
+<div id="meaning" style="color:#fff;text-align:center;margin:8px;min-height:20px"></div><div class="row" id="phrases"></div>
 <div class="row"><button onclick="copyOut()">Copy</button><button onclick="clearAll()">Clear</button></div>
 <script>
 let mode='simple',eng=document.getElementById('eng'),out=document.getElementById('out');
@@ -53,4 +53,5 @@ let phrases=[
 let activeCat='All',usageKey='tuluUsageV1',usage=JSON.parse(localStorage.getItem(usageKey)||'{}'),catBox=document.createElement('div');catBox.style.cssText='text-align:center;margin:8px';document.getElementById('phrases').before(catBox);
 function renderPhrases(){let box=document.getElementById('phrases');box.innerHTML='';phrases.filter(x=>activeCat==='All'||x.cat===activeCat).sort((a,b)=>(usage[b.en]||0)-(usage[a.en]||0)).forEach(item=>{let b=document.createElement('button');b.textContent=item.en;b.title=item.cat+': '+item.meaning;b.onclick=()=>{usage[item.en]=(usage[item.en]||0)+1;localStorage.setItem(usageKey,JSON.stringify(usage));eng.value+=(eng.value?' ':'')+item.en;convert();renderPhrases()};box.appendChild(b)})}
 ['All','Greeting','Daily','Food','Travel','Feelings'].forEach(c=>{let b=document.createElement('button');b.textContent=c;b.onclick=()=>{activeCat=c;renderPhrases()};catBox.appendChild(b)});renderPhrases();
+document.getElementById('phrases').addEventListener('click',e=>{let item=phrases.find(p=>p.en===e.target.textContent||p.proper===e.target.textContent);if(item)document.getElementById('meaning').textContent=item.en+' = '+item.meaning;});
 </script></body></html>
