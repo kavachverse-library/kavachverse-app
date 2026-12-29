@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>International Keyboard | KavachVerse V8.0 Ultimate</title>
+<link rel="icon" href="assets/logos/international-keyboard-logo.png">
+<style>
+body{margin:0;padding:14px;font-family:Arial,sans-serif;background:linear-gradient(180deg,#180d26,#2b0606,#1a0303);color:#fff;text-align:center}
+.wrap{max-width:760px;margin:auto}.logo{width:120px;height:120px;object-fit:contain;border-radius:20px}
+textarea{width:100%;min-height:120px;padding:12px;border-radius:12px;border:1px solid #8860d6;background:#2b0606;color:#fff;font-size:22px;box-sizing:border-box}
+.toolbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+button{padding:11px 4px;border-radius:10px;border:0;background:#FFD700;color:#000;font-weight:700;font-size:13px;cursor:pointer}
+button.white{background:#fff}.space{width:100%;padding:13px;margin:0 0 12px}
+select{padding:10px;border-radius:10px;width:100%;margin:6px 0}
+.card{background:#2b0606;padding:14px;border-radius:14px;margin:14px 0;text-align:left;line-height:1.6}
+.btn{display:block;background:#FFD700;color:#000;text-decoration:none;padding:13px;border-radius:12px;margin:9px 0;text-align:center;font-weight:bold}
+#braille{font-size:34px;letter-spacing:4px;word-break:break-all;background:#fff;color:#000;padding:14px;border-radius:12px;min-height:50px}
+.note{font-size:13px;opacity:.9}footer{font-size:13px;line-height:1.7;margin-top:18px}
+</style></head><body><div class="wrap">
+<img class="logo" src="assets/logos/international-keyboard-logo.png" alt="International Keyboard">
+<h2>🌍 International Keyboard</h2>
+<p>Inclusive + Voice + Touchscreen</p>
+<p>World Languages Keyboard Hub</p>
+
+<div class="card"><h3>World Languages</h3>
+<p>English, Arabic, Spanish, French, German, Portuguese, Russian, Chinese, Japanese, Korean, Italian, Turkish, Persian, Urdu and other world language keyboards will be linked phase by phase.</p>
+<a class="btn" href="national-keyboard.html">🇮🇳 Go to National Keyboard</a></div>
+
+<textarea id="txt" placeholder="Type here... English / Arabic / Spanish / French"></textarea>
+<div class="toolbar">
+<button onclick="undoText()">↩ Undo</button><button onclick="redoText()">↪ Redo</button>
+<button onclick="cutText()">✂ Cut</button><button onclick="copyText()">📋 Copy</button>
+<button onclick="pasteText()">📥 Paste</button><button onclick="selectAllText()">Select All</button>
+<button class="white" onclick="clearText()">🗑 Clear</button><button onclick="toggleCase()">Aa</button>
+<button onclick="dlTxt()">⬇ TXT</button><button onclick="dlImg('image/jpeg')">⬇ JPG</button>
+<button onclick="dlImg('image/png')">⬇ PNG</button><button onclick="shareImg()">📤 Share Image</button>
+</div>
+<button class="space" onclick="insertAtCursor(' ')">SPACE</button>
+<select id="bg"><option value="#ffffff">White BG</option><option value="#fff7d6">Cream BG</option><option value="#f3e8ff">BG Purple</option><option value="#0b1220">Dark BG</option></select>
+<div class="toolbar">
+<button onclick="setAlign('left')">⬅ Left</button><button onclick="setAlign('center')">↔ Center</button>
+<button onclick="setAlign('right')">➡ Right</button><button onclick="speakText()">🔊 Voice</button>
+</div>
+<button class="space" onclick="shareWhatsApp()">💬 Share Text on WhatsApp</button>
+<p class="note">📌 JPG, PNG and Share Image will come with watermark © KavachVerse V8.0 Ultimate</p>
+
+<div class="card"><h3>Paragraph Translation</h3>
+<p>For big paragraphs in world languages, copy text and translate. Direct translation API linking in linking phase.</p>
+<select id="fromLang"><option>From: English</option><option>From: Arabic</option><option>From: Spanish</option><option>From: French</option><option>From: German</option><option>From: Hindi</option><option>From: Kannada</option></select>
+<select id="toLang"><option>To: English</option><option>To: Arabic</option><option>To: Spanish</option><option>To: French</option><option>To: German</option><option>To: Hindi</option><option>To: Kannada</option></select>
+<a class="btn" href="https://translate.google.com/" target="_blank">Open Google Translate</a>
+<a class="btn" href="https://bhashini.gov.in/" target="_blank">Open Bhashini for Indian Languages</a></div>
+
+<div class="card"><h3>Braille Learn - International</h3>
+<p>Type English A-Z above. Braille dots will show below. Learn and help people who cannot see, in every country.</p>
+<div id="braille">⠁ ⠃ ⠉</div>
+<p><b>Awareness:</b> Yellow dotted tactile paving in railway and metro stations helps blind persons travel safely with white stick. Please do not block tactile path.</p></div>
+
+<footer>Founder & Developer: Satish Puthran<br>
+Logo Designed And Copyrighted By: Munazza Khan<br>
+KavachVerse Main Email: kitabverse.library@gmail.com<br>
+Made In 🇮🇳 For ❤️ Across The 🌍 Designed On Github<br>
+Security Powered By Google Firebase</footer>
+</div>
+<!-- JS FROZEN: Do not edit small lines. HTML changes only above this line. -->
+<script>
+let box=document.getElementById('txt'),align='left',undoStack=[],redoStack=[];
+box.value=localStorage.getItem('intlDraft')||'';
+const map={a:'⠁',b:'⠃',c:'⠉',d:'⠙',e:'⠑',f:'⠋',g:'⠛',h:'⠓',i:'⠊',j:'⠚',k:'⠅',l:'⠇',m:'⠍',n:'⠝',o:'⠕',p:'⠏',q:'⠟',r:'⠗',s:'⠎',t:'⠞',u:'⠥',v:'⠧',w:'⠺',x:'⠭',y:'⠽',z:'⠵',' ':' '};
+function updateBraille(){document.getElementById('braille').textContent=box.value.toLowerCase().split('').map(c=>map[c]||c).join('')||'⠁ ⠃ ⠉';}
+box.addEventListener('input',()=>{localStorage.setItem('intlDraft',box.value);updateBraille();});updateBraille();
+function saveState(){undoStack.push(box.value);if(undoStack.length>50)undoStack.shift();redoStack=[];}
+function insertAtCursor(t){saveState();let s=box.selectionStart||box.value.length;box.value=box.value.slice(0,s)+t+box.value.slice(box.selectionEnd||s);box.focus();box.dispatchEvent(new Event('input'));}
+function undoText(){if(!undoStack.length)return;redoStack.push(box.value);box.value=undoStack.pop();box.dispatchEvent(new Event('input'));}
+function redoText(){if(!redoStack.length)return;undoStack.push(box.value);box.value=redoStack.pop();box.dispatchEvent(new Event('input'));}
+function cutText(){saveState();navigator.clipboard.writeText(box.value.slice(box.selectionStart,box.selectionEnd)||box.value);box.value='';box.dispatchEvent(new Event('input'));}
+function copyText(){navigator.clipboard.writeText(box.value);alert('Copied');}
+async function pasteText(){try{insertAtCursor(await navigator.clipboard.readText());}catch(e){alert('Long press and Paste');}}
+function selectAllText(){box.select();box.focus();}
+function clearText(){saveState();box.value='';localStorage.removeItem('intlDraft');updateBraille();}
+function toggleCase(){saveState();box.value=box.value===box.value.toUpperCase()?box.value.toLowerCase():box.value.toUpperCase();box.dispatchEvent(new Event('input'));}
+function setAlign(a){align=a;box.style.textAlign=a;}
+function speakText(){let u=new SpeechSynthesisUtterance(box.value);u.lang='en-US';speechSynthesis.speak(u);}
+function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(box.value),'_blank');}
+function dlTxt(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+box.value],{type:'text/plain'}));a.download='international-keyboard.txt';a.click();}
+function makeCanvas(){let c=document.createElement('canvas');c.width=1080;c.height=1080;let x=c.getContext('2d');x.fillStyle=document.getElementById('bg').value;x.fillRect(0,0,1080,1080);x.fillStyle='#2e1065';x.font='bold 54px Arial';x.textAlign=align;x.textBaseline='middle';let words=box.value.split(/\s+/),lines=[],line='';words.forEach(w=>{if(x.measureText(line+' '+w).width>900&&line){lines.push(line);line=w;}else line=line?line+' '+w:w;});if(line)lines.push(line);let px=align=='left'?90:align=='right'?990:540;lines.forEach((l,i)=>x.fillText(l,px,540-(lines.length-1)*35+i*70));x.fillStyle='#000';x.font='bold 36px Arial';x.textAlign='center';x.fillText('© KavachVerse V8.0 Ultimate',540,1020);return c;}
+function dlImg(type){if(!box.value.trim()){alert('Type something first');return;}let a=document.createElement('a');a.href=makeCanvas().toDataURL(type,0.95);a.download='international-keyboard.'+(type=='image/png'?'png':'jpg');a.click();}
+async function shareImg(){if(!box.value.trim()){alert('Type something first');return;}makeCanvas().toBlob(async b=>{let f=new File([b],'international-keyboard.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:box.value});}else{dlImg('image/png');alert('Image downloaded. Share on WhatsApp from gallery.');}});}
+</script></body></html>
