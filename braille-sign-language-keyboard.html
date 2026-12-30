@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Braille + Sign Language Keyboard | KavachVerse V8.0 Ultimate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-dark: #061a33;
+    --navy-bg: #082242;
+    --gold: #ffd400;
+    --gold-text: #f5c518;
+    --white: #ffffff;
+    --text-dark: #0b192c;
+    --border-strong: #061a33;
+    --sos-red: #c61a1a;
+    --green-safe: #0f7a3a;
+    --blue-action: #0b4fa3;
+    --font-scale: 1;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: calc(16px * var(--font-scale));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--navy-bg);
+    color: var(--text-dark);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  /* Skip Link */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--gold);
+    color: #111111;
+    font-weight: 800;
+    padding: 12px 20px;
+    border-radius: 8px;
+    z-index: 9999;
+    text-decoration: none;
+    border: 3px solid #111111;
+  }
+  .skip-link:focus {
+    left: 12px;
+  }
+
+  /* High Visibility Focus */
+  :focus-visible {
+    outline: 4px solid var(--gold) !important;
+    outline-offset: 3px !important;
+  }
+
+  /* Top Header */
+  .site-header {
+    position: relative;
+    background-color: var(--navy-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 24px 16px 18px;
+    border-bottom: 3px solid var(--gold);
+    overflow: hidden;
+  }
+
+  .header-mandala {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 260px;
+    height: 260px;
+    transform: translate(-50%, -50%);
+    opacity: 0.12;
+    pointer-events: none;
+    object-fit: contain;
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .brand-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.3rem, 7vw, 3.6rem);
+    color: var(--gold-text);
+    margin: 0 0 12px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    line-height: 1.15;
+  }
+
+  .logo-wrap {
+    margin: 0 auto 12px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    background-color: var(--navy-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  }
+
+  .logo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  .brand-tagline {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 0.6px;
+  }
+
+  .page-subtitle {
+    margin: 6px 0 0;
+    font-size: 0.98rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* Back To Home Top & Bottom */
+  .back-home {
+    text-align: center;
+    padding: 14px;
+    background: #061a33;
+  }
+
+  .back-home a {
+    display: inline-block;
+    background: #ffd400;
+    color: #111;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 17px;
+    border: 2px solid #111;
+  }
+
+  .back-home a:hover {
+    background: #ffe033;
+  }
+
+  .top-btn {
+    display: inline-block;
+    background: #ffffff;
+    color: #061a33;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 17px;
+    border: 2px solid #ffd400;
+    margin-left: 10px;
+    cursor: pointer;
+  }
+
+  /* Quick Nav - Horizontal Scroll */
+  .quick-nav {
+    background-color: #041224;
+    border-top: 1px solid rgba(255, 212, 0, 0.35);
+    border-bottom: 2px solid var(--gold);
+    padding: 10px 12px;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .quick-nav a {
+    display: inline-block;
+    background-color: var(--white);
+    color: var(--navy-dark);
+    font-weight: 800;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    border: 2px solid var(--gold);
+    flex-shrink: 0;
+  }
+
+  .quick-nav a.nav-sos {
+    background-color: var(--sos-red);
+    color: var(--white);
+    border-color: var(--white);
+  }
+
+  /* Accessibility & Language Utility Bar */
+  .a11y-bar {
+    max-width: 960px;
+    margin: 14px auto 0;
+    padding: 0 12px;
+  }
+
+  .a11y-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 14px;
+    border: 3px solid var(--gold);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .a11y-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 960px;
+    margin: 14px auto 24px;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .card {
+    background-color: var(--white);
+    color: var(--text-dark);
+    border-radius: 16px;
+    padding: 18px;
+    border: 3px solid var(--gold);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .card-sos {
+    border-color: var(--sos-red);
+    border-width: 4px;
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    font-size: 1.4rem;
+    color: var(--navy-dark);
+    border-bottom: 3px solid var(--navy-dark);
+    padding-bottom: 6px;
+  }
+
+  h3 {
+    margin: 14px 0 8px;
+    font-size: 1.15rem;
+    color: var(--navy-dark);
+  }
+
+  p {
+    margin: 0 0 10px;
+  }
+
+  .rule-banner {
+    background-color: #fff8cc;
+    border: 2px solid #997a00;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-weight: 700;
+    color: #111111;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 52px;
+    padding: 12px 18px;
+    font-size: 1.02rem;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 3px solid var(--navy-dark);
+    background-color: var(--navy-dark);
+    color: var(--white);
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    user-select: none;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-gold {
+    background-color: var(--gold);
+    color: #111111;
+    border-color: #111111;
+  }
+
+  .btn-green {
+    background-color: var(--green-safe);
+    color: var(--white);
+    border-color: #07441f;
+  }
+
+  .btn-blue {
+    background-color: var(--blue-action);
+    color: var(--white);
+    border-color: #052957;
+  }
+
+  .btn-red {
+    background-color: var(--sos-red);
+    color: var(--white);
+    border-color: #5c0606;
+  }
+
+  .btn-outline {
+    background-color: var(--white);
+    color: var(--navy-dark);
+    border-color: var(--navy-dark);
+  }
+
+  .btn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  select.control-select {
+    min-height: 48px;
+    padding: 8px 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    border: 3px solid var(--navy-dark);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--navy-dark);
+  }
+
+  /* Braille 6-Dot Cell */
+  .braille-workspace {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: 720px) {
+    .braille-workspace {
+      grid-template-columns: 300px 1fr;
+      align-items: start;
+    }
+  }
+
+  .cell-panel {
+    background-color: #eef3fa;
+    border: 3px solid var(--navy-dark);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .mode-badges {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    border: 2px solid var(--navy-dark);
+    background: var(--white);
+    color: var(--navy-dark);
+  }
+
+  .badge.active-mode {
+    background: var(--gold);
+    color: #111111;
+  }
+
+  .braille-cell-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 230px;
+    margin: 0 auto 14px;
+  }
+
+  .dot-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .dot-btn {
+    width: 76px;
+    height: 76px;
+    min-width: 64px;
+    min-height: 64px;
+    border-radius: 50%;
+    border: 4px solid var(--navy-dark);
+    background-color: var(--white);
+    color: var(--navy-dark);
+    font-size: 1.45rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .dot-btn span.dot-sub {
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .dot-btn[aria-pressed="true"] {
+    background-color: var(--navy-dark);
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 3px var(--gold);
+  }
+
+  .preview-box {
+    background: var(--white);
+    border: 3px solid var(--navy-dark);
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .preview-char {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--navy-dark);
+    line-height: 1.2;
+  }
+
+  .preview-dots-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #223344;
+  }
+
+  /* Outputs */
+  label.field-label {
+    display: block;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+    color: var(--navy-dark);
+  }
+
+  textarea.output-box {
+    width: 100%;
+    min-height: 92px;
+    padding: 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: 3px solid var(--navy-dark);
+    border-radius: 12px;
+    background-color: #f9fbff;
+    color: #0b192c;
+    resize: vertical;
+  }
+
+  textarea.braille-box {
+    font-size: 1.65rem;
+    letter-spacing: 2px;
+  }
+
+  .status-msg {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #eef3fa;
+    border-left: 6px solid var(--navy-dark);
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  /* Big Display Banner */
+  .big-display-card {
+    background-color: var(--navy-dark);
+    color: var(--white);
+    border: 4px solid var(--gold);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .big-display-main {
+    font-size: clamp(2.1rem, 7vw, 3.4rem);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  .big-display-sub {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-top: 6px;
+  }
+
+  /* ISL Letter Grid & Phrase Cards */
+  .isl-letters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .isl-letter-btn {
+    min-height: 64px;
+    border-radius: 12px;
+    border: 3px solid var(--navy-dark);
+    background: #f4f7fc;
+    color: var(--navy-dark);
+    font-weight: 900;
+    font-size: 1.25rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+
+  .isl-letter-btn:hover, .isl-letter-btn.selected {
+    background: var(--navy-dark);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .isl-letter-btn small {
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+
+  .phrases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .phrase-btn {
+    min-height: 64px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 3px solid var(--navy-dark);
+    background: #fff9db;
+    color: #111111;
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .phrase-btn span.hi-sub {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #333333;
+    margin-top: 2px;
+  }
+
+  .phrase-btn:hover {
+    background: var(--gold);
+  }
+
+  /* Learn Chart Table */
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 10px;
+    border: 2px solid var(--navy-dark);
+    border-radius: 12px;
+  }
+
+  table.learn-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 1.05rem;
+  }
+
+  .learn-table th {
+    background: var(--navy-dark);
+    color: var(--gold);
+    padding: 12px;
+    font-weight: 800;
+  }
+
+  .learn-table td {
+    padding: 10px 12px;
+    border-bottom: 2px solid #d5dfec;
+    font-weight: 700;
+  }
+
+  .learn-row-btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    background: var(--gold);
+    color: #111111;
+    border: 2px solid #111111;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* Fullscreen Help Overlay */
+  .fullscreen-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #061a33;
+    color: #ffffff;
+    z-index: 9999;
+    padding: 24px 16px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-y: auto;
+  }
+
+  .fullscreen-overlay.open {
+    display: flex;
+  }
+
+  .overlay-text {
+    font-size: clamp(2.4rem, 9vw, 4.8rem);
+    font-weight: 900;
+    color: #ffd400;
+    line-height: 1.18;
+    margin-bottom: 16px;
+    word-break: break-word;
+  }
+
+  .overlay-sub {
+    font-size: clamp(1.3rem, 4.5vw, 2.2rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 28px;
+  }
+
+  /* Footer */
+  .site-footer {
+    background-color: var(--navy-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 24px 16px 32px;
+    border-top: 3px solid var(--gold);
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .site-footer a {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .footer-line {
+    margin: 4px 0;
+  }
+</style>
+</head>
+<body id="top">
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- HEADER -->
+<header class="site-header">
+  <img src="assets/logos/mandala.png" alt="" aria-hidden="true" class="header-mandala">
+  <div class="header-content">
+    <h1 class="brand-title">KavachVerse V8.0 Ultimate</h1>
+    <div class="logo-wrap">
+      <img src="assets/logos/braille-sign-language-keyboard-logo.png" alt="KavachVerse Braille and Sign Language Keyboard Logo">
+    </div>
+    <p class="brand-tagline">Touch • See • Hear • Reach Safely</p>
+    <p class="page-subtitle">Braille + Sign Language Inclusive Keyboard</p>
+  </div>
+</header>
+
+<!-- TOP BACK TO HOME -->
+<div class="back-home"><a href="index.html">← Back To Home</a></div>
+
+<!-- QUICK NAV (HORIZONTAL SCROLL) -->
+<nav class="quick-nav" aria-label="KavachVerse Quick Navigation">
+  <a href="#reach-safely" class="nav-sos">SOS</a>
+  <a href="maa-kavach.html">Maa Kavach</a>
+  <a href="sense-shield.html">Sense Shield</a>
+  <a href="rakt-kavach.html">Rakt Kavach</a>
+  <a href="van-kavach.html">Van Kavach</a>
+</nav>
+
+<!-- ACCESSIBILITY & LANGUAGE BAR -->
+<div class="a11y-bar">
+  <div class="a11y-card">
+    <div class="a11y-group">
+      <label for="voice-lang" class="field-label" style="margin:0;">Voice Language:</label>
+      <select id="voice-lang" class="control-select" aria-label="Select voice language English or Hindi">
+        <option value="en-IN">English (en-IN)</option>
+        <option value="hi-IN">Hindi / हिन्दी (hi-IN)</option>
+      </select>
+    </div>
+    <div class="a11y-group">
+      <button type="button" class="btn btn-outline" id="btn-text-size" aria-label="Increase text size">A+ Text Size: 100%</button>
+      <button type="button" class="btn btn-gold" id="btn-stop-voice" aria-label="Stop speaking audio">Stop Voice</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main id="main-content">
+
+  <!-- CORE RULE BANNER -->
+  <section class="card" aria-labelledby="rule-heading">
+    <h2 id="rule-heading">Inclusive Communication Hub</h2>
+    <div class="rule-banner">
+      Voice + Touch + See. Inclusive for everyone. No one left behind. Every person should get help to reach safely. This is KavachVerse V8.0 Ultimate Rules and Regulations.
+    </div>
+  </section>
+
+  <!-- 1, 2, 3, 4, 7: BRAILLE 6-DOT KEYBOARD & VOICE -->
+  <section class="card" aria-labelledby="braille-heading">
+    <h2 id="braille-heading">1. Braille 6-Dot Keyboard &amp; Voice Converter</h2>
+    <p>Tap dots 1-2-3 (left) and 4-5-6 (right). Each tap vibrates and speaks the dot number. Use <strong>Add Letter</strong> to type.</p>
+
+    <div class="braille-workspace">
+      <!-- 6-Dot Cell -->
+      <div class="cell-panel">
+        <div class="mode-badges" aria-live="polite">
+          <span class="badge active-mode" id="badge-mode">Mode: Letters (a-z)</span>
+          <span class="badge" id="badge-caps" hidden>Capital Next (⠠)</span>
+        </div>
+
+        <div class="braille-cell-grid" role="group" aria-label="Braille 6-dot input cell">
+          <!-- Left Column: Dots 1, 2, 3 -->
+          <div class="dot-col">
+            <button type="button" class="dot-btn" id="dot-1" data-dot="1" role="button" aria-pressed="false" aria-label="Braille Dot 1, top left">
+              1<span class="dot-sub">Top L</span>
+            </button>
+            <button type="button" class="dot-btn" id="dot-2" data-dot="2" role="button" aria-pressed="false" aria-label="Braille Dot 2, middle left">
+              2<span class="dot-sub">Mid L</span>
+            </button>
+            <button type="button" class="dot-btn" id="dot-3" data-dot="3" role="button" aria-pressed="false" aria-label="Braille Dot 3, bottom left">
+              3<span class="dot-sub">Bot L</span>
+            </button>
+          </div>
+          <!-- Right Column: Dots 4, 5, 6 -->
+          <div class="dot-col">
+            <button type="button" class="dot-btn" id="dot-4" data-dot="4" role="button" aria-pressed="false" aria-label="Braille Dot 4, top right">
+              4<span class="dot-sub">Top R</span>
+            </button>
+            <button type="button" class="dot-btn" id="dot-5" data-dot="5" role="button" aria-pressed="false" aria-label="Braille Dot 5, middle right">
+              5<span class="dot-sub">Mid R</span>
+            </button>
+            <button type="button" class="dot-btn" id="dot-6" data-dot="6" role="button" aria-pressed="false" aria-label="Braille Dot 6, bottom right">
+              6<span class="dot-sub">Bot R</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="preview-box" aria-live="polite">
+          <div class="preview-char" id="cell-preview-char">⠀ (Empty)</div>
+          <div class="preview-dots-label" id="cell-preview-dots">Active Dots: None</div>
+        </div>
+
+        <div class="btn-grid">
+          <button type="button" class="btn btn-green" id="btn-add-letter" aria-label="Add selected Braille letter to text">Add Letter</button>
+          <button type="button" class="btn btn-outline" id="btn-space" aria-label="Add space">Space</button>
+          <button type="button" class="btn btn-outline" id="btn-backspace" aria-label="Backspace delete last character">Backspace</button>
+          <button type="button" class="btn btn-red" id="btn-clear" aria-label="Clear all text and dots">Clear</button>
+        </div>
+
+        <div class="btn-grid" style="margin-top:8px;">
+          <button type="button" class="btn btn-gold" id="btn-cap-sign" aria-label="Insert Braille Capital Sign dot 6">Capital Sign (⠠)</button>
+          <button type="button" class="btn btn-gold" id="btn-num-sign" aria-label="Insert Braille Number Sign dots 3 4 5 6">Number Sign (⠼)</button>
+        </div>
+      </div>
+
+      <!-- Text & Braille Boxes + Voice + Share -->
+      <div>
+        <label for="typed-text" class="field-label">Typed Text (Also type English here to convert to Braille):</label>
+        <textarea id="typed-text" class="output-box" placeholder="Tap Braille dots + Add Letter, OR type English text here..." aria-label="Typed text and English to Braille reverse converter input"></textarea>
+
+        <label for="braille-output" class="field-label" style="margin-top:12px;">Braille Unicode Output:</label>
+        <textarea id="braille-output" class="output-box braille-box" readonly placeholder="⠃⠗⠁⠊⠇⠇⠑ ⠕⠥⠞⠏⠥⠞" aria-label="Braille Unicode output box"></textarea>
+
+        <h3>Voice Controls</h3>
+        <div class="btn-grid">
+          <button type="button" class="btn btn-blue" id="btn-speak-text" aria-label="Speak typed text aloud">Speak Text</button>
+          <button type="button" class="btn btn-blue" id="btn-speak-letters" aria-label="Speak Braille letters one by one">Speak Braille Letters</button>
+          <button type="button" class="btn btn-gold" id="btn-voice-type" aria-label="Start voice typing using microphone">Voice Typing</button>
+        </div>
+
+        <h3>Copy &amp; Share</h3>
+        <div class="btn-grid">
+          <button type="button" class="btn btn-outline" id="btn-copy-text" aria-label="Copy typed text">Copy Text</button>
+          <button type="button" class="btn btn-outline" id="btn-copy-braille" aria-label="Copy Braille Unicode">Copy Braille</button>
+          <button type="button" class="btn btn-green" id="btn-whatsapp-text" aria-label="Share text and Braille on WhatsApp">Share on WhatsApp</button>
+        </div>
+
+        <div id="keyboard-status" class="status-msg" role="status" aria-live="polite">
+          Ready. Tap dots 1 to 6 or type English text to convert.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5: ISL SIGN LANGUAGE AWARENESS & COMMON HELP PHRASES -->
+  <section class="card" aria-labelledby="isl-heading">
+    <h2 id="isl-heading">2. ISL (Indian Sign Language) Awareness &amp; Quick Help Cards</h2>
+    <p><strong>Awareness Notice:</strong> These interactive letter and phrase cards support daily communication and awareness. They do not replace formal Indian Sign Language (ISL) training or a certified ISL interpreter.</p>
+
+    <!-- Live Big Visual Card -->
+    <div class="big-display-card" aria-live="polite">
+      <div class="big-display-main" id="isl-big-main">A  •  ⠁</div>
+      <div class="big-display-sub" id="isl-big-sub">Letter A — Braille Dot 1 (Tap any letter or phrase below)</div>
+    </div>
+
+    <h3>A–Z Letter Awareness Cards (Tap to See Big Letter, Braille Dots &amp; Hear Voice)</h3>
+    <div class="isl-letters-grid" id="isl-letters-container" role="group" aria-label="Indian Sign Language and Braille A to Z letter cards"></div>
+
+    <h3>Common Help Phrases (Tap for Big Screen, Loud Voice &amp; Vibration)</h3>
+    <div class="phrases-grid" id="help-phrases-container" role="group" aria-label="Common emergency and daily help phrase cards"></div>
+  </section>
+
+  <!-- 6: REACH SAFELY SECTION -->
+  <section class="card card-sos" id="reach-safely" aria-labelledby="reach-heading">
+    <h2 id="reach-heading">3. Reach Safely &amp; Emergency Support</h2>
+    <p>No automatic tracking, no data collection, and no login. Location is accessed only when you tap a location button and grant browser permission.</p>
+
+    <div class="btn-grid">
+      <button type="button" class="btn btn-red" id="btn-sos-alert" aria-label="Trigger SOS visual screen, loud voice alert, and vibration">
+        SOS HELP ALERT
+      </button>
+      <a href="tel:112" class="btn btn-red" aria-label="Call 112 National Emergency Number">
+        Call 112 Emergency
+      </a>
+      <button type="button" class="btn btn-gold" id="btn-big-help-msg" aria-label="Show big help message on screen for nearby people">
+        Show Big Help Message
+      </button>
+    </div>
+
+    <div class="btn-grid" style="margin-top:10px;">
+      <button type="button" class="btn btn-green" id="btn-share-loc-wa" aria-label="Get browser location and share on WhatsApp">
+        Share My Location on WhatsApp
+      </button>
+      <button type="button" class="btn btn-blue" id="btn-copy-loc" aria-label="Get browser location and copy to clipboard">
+        Copy Location
+      </button>
+    </div>
+
+    <div id="reach-status" class="status-msg" role="status" aria-live="polite">
+      Safety tools ready. Tap "Show Big Help Message" to show a full-screen message to nearby people.
+    </div>
+  </section>
+
+  <!-- 8: LEARN BRAILLE CHART A-Z -->
+  <section class="card" aria-labelledby="learn-heading">
+    <h2 id="learn-heading">4. Learn Braille Chart (a–z)</h2>
+    <p>Tap any row button to load its dots into the 6-dot Braille cell above, display the big letter, and hear it spoken aloud.</p>
+    <div class="table-wrap">
+      <table class="learn-table">
+        <thead>
+          <tr>
+            <th scope="col">Letter</th>
+            <th scope="col">Braille</th>
+            <th scope="col">Dot Numbers</th>
+            <th scope="col">Practice</th>
+          </tr>
+        </thead>
+        <tbody id="learn-chart-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- LAW AND STANDARDS SECTION -->
+  <section class="card" aria-labelledby="law-heading">
+    <h2 id="law-heading">Laws, Accessibility Standards &amp; Important Disclaimer</h2>
+    <p><strong>Designed following, not certified:</strong></p>
+    <ul>
+      <li><strong>Rights of Persons with Disabilities Act, 2016, India:</strong> Section 3 equality and non-discrimination, Section 5 community life, Section 40 to 46 accessibility including information and communication technology.</li>
+      <li><strong>UN Convention on the Rights of Persons with Disabilities:</strong> Article 9 accessibility, Article 21 freedom of expression and access to information, Article 24 education, Article 30 participation in cultural life.</li>
+      <li><strong>WCAG 2.2 Level AA</strong> web accessibility guidelines.</li>
+      <li><strong>EN 301 549</strong> and <strong>Section 508</strong> as international ICT accessibility reference.</li>
+    </ul>
+    <p class="rule-banner">
+      This page is designed following these laws and standards for awareness and support. It is not government certified, not a medical device, and not a replacement for Braille teacher, ISL interpreter, screen reader, assistive technology, doctor or emergency services. In emergency call 112.
+    </p>
+  </section>
+
+</main>
+
+<!-- FULLSCREEN BIG MESSAGE OVERLAY -->
+<div id="fullscreen-overlay" class="fullscreen-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-main-text">
+  <div id="overlay-main-text" class="overlay-text">PLEASE HELP ME REACH SAFELY</div>
+  <div id="overlay-sub-text" class="overlay-sub">कृपया मुझे सुरक्षित पहुँचने में मदद करें • Emergency: 112</div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+    <button type="button" class="btn btn-gold" id="btn-overlay-speak" aria-label="Speak this big message aloud">Speak Aloud</button>
+    <a href="tel:112" class="btn btn-red" aria-label="Call 112 Emergency">Call 112</a>
+    <button type="button" class="btn btn-outline" id="btn-overlay-close" aria-label="Close big screen message">Close Screen</button>
+  </div>
+</div>
+
+<!-- BOTTOM BACK TO HOME + TOP BUTTON -->
+<div class="back-home">
+  <a href="index.html">← Back To Home</a>
+  <a href="#top" class="top-btn" aria-label="Scroll back to top of page">↑ Top</a>
+</div>
+
+<!-- FOOTER EXACT -->
+<footer class="site-footer">
+  <div class="footer-line">Founder &amp; Developer: © Satish Puthran</div>
+  <div class="footer-line">Logo Designed And Copyrighted By: © Munazza Khan</div>
+  <div class="footer-line">Main Email: <a href="mailto:kitabverse.library@gmail.com">kitabverse.library@gmail.com</a></div>
+  <div class="footer-line">Rakt Kavach Email: <a href="mailto:info.raktkavach@gmail.com">info.raktkavach@gmail.com</a></div>
+  <div class="footer-line">Made In 🇮🇳 For ❤️ Across The 🌍 Designed On Github</div>
+  <div class="footer-line">Security Powered By Google Firebase</div>
+  <div class="footer-line">© 2026 KavachVerse. All Rights Reserved.</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Standard English Grade-1 Braille Dot Patterns (Verified)
+  // Key = sorted dot numbers string, Value = lowercase letter
+  const DOTS_TO_LETTER = {
+    "1": "a",
+    "12": "b",
+    "14": "c",
+    "145": "d",
+    "15": "e",
+    "124": "f",
+    "1245": "g",
+    "125": "h",
+    "24": "i",
+    "245": "j",
+    "13": "k",
+    "123": "l",
+    "134": "m",
+    "1345": "n",
+    "135": "o",
+    "1234": "p",
+    "12345": "q",
+    "1235": "r",
+    "234": "s",
+    "2345": "t",
+    "136": "u",
+    "1236": "v",
+    "2456": "w",
+    "1346": "x",
+    "13456": "y",
+    "1356": "z"
+  };
+
+  // Number mode mapping: letters a-j represent digits 1-0 after Number Sign (⠼ dots 3-4-5-6)
+  const LETTER_TO_DIGIT = {
+    "a": "1",
+    "b": "2",
+    "c": "3",
+    "d": "4",
+    "e": "5",
+    "f": "6",
+    "g": "7",
+    "h": "8",
+    "i": "9",
+    "j": "0"
+  };
+
+  const DIGIT_TO_LETTER = {
+    "1": "a",
+    "2": "b",
+    "3": "c",
+    "4": "d",
+    "5": "e",
+    "6": "f",
+    "7": "g",
+    "8": "h",
+    "9": "i",
+    "0": "j"
+  };
+
+  const PUNCTUATION_DOTS = {
+    "2": ",",
+    "23": ";",
+    "25": ":",
+    "256": ".",
+    "235": "!",
+    "236": "?",
+    "36": "-",
+    "3": "'"
+  };
+
+  const CHAR_TO_PUNCT_DOTS = {
+    ",": "2",
+    ";": "23",
+    ":": "25",
+    ".": "256",
+    "!": "235",
+    "?": "236",
+    "-": "36",
+    "'": "3"
+  };
+
+  const LETTER_TO_DOTS = {};
+  Object.keys(DOTS_TO_LETTER).forEach(function (dots) {
+    LETTER_TO_DOTS[DOTS_TO_LETTER[dots]] = dots;
+  });
+
+  // Compute exact Unicode Braille character (U+2800 + bitmask)
+  function dotsToUnicode(dotsStr) {
+    if (!dotsStr) return "\u2800";
+    let mask = 0;
+    for (let i = 0; i < dotsStr.length; i++) {
+      const d = parseInt(dotsStr[i], 10);
+      if (d >= 1 && d <= 6) {
+        mask |= (1 << (d - 1));
+      }
+    }
+    return String.fromCharCode(0x2800 + mask);
+  }
+
+  // Convert English text string to Braille Unicode string
+  function englishToBrailleUnicode(text) {
+    let result = "";
+    let inNumberMode = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+
+      if (ch === " ") {
+        result += "\u2800";
+        inNumberMode = false;
+      } else if (ch === "\n") {
+        result += "\n";
+        inNumberMode = false;
+      } else if (/[0-9]/.test(ch)) {
+        if (!inNumberMode) {
+          result += dotsToUnicode("3456"); // Number indicator ⠼
+          inNumberMode = true;
+        }
+        const mappedLetter = DIGIT_TO_LETTER[ch];
+        result += dotsToUnicode(LETTER_TO_DOTS[mappedLetter]);
+      } else if (/[A-Z]/.test(ch)) {
+        inNumberMode = false;
+        result += dotsToUnicode("6"); // Capital indicator ⠠
+        const lower = ch.toLowerCase();
+        result += dotsToUnicode(LETTER_TO_DOTS[lower]);
+      } else if (/[a-z]/.test(ch)) {
+        inNumberMode = false;
+        result += dotsToUnicode(LETTER_TO_DOTS[ch]);
+      } else if (CHAR_TO_PUNCT_DOTS[ch]) {
+        inNumberMode = false;
+        result += dotsToUnicode(CHAR_TO_PUNCT_DOTS[ch]);
+      } else {
+        inNumberMode = false;
+        result += ch;
+      }
+    }
+    return result;
+  }
+
+  // State
+  let activeDots = new Set();
+  let capitalNext = false;
+  let numberMode = false;
+  let textScale = 1;
+
+  // DOM Elements
+  const dotButtons = Array.from(document.querySelectorAll(".dot-btn"));
+  const typedTextEl = document.getElementById("typed-text");
+  const brailleOutputEl = document.getElementById("braille-output");
+  const cellPreviewCharEl = document.getElementById("cell-preview-char");
+  const cellPreviewDotsEl = document.getElementById("cell-preview-dots");
+  const badgeModeEl = document.getElementById("badge-mode");
+  const badgeCapsEl = document.getElementById("badge-caps");
+  const keyboardStatusEl = document.getElementById("keyboard-status");
+  const reachStatusEl = document.getElementById("reach-status");
+  const voiceLangEl = document.getElementById("voice-lang");
+
+  const islBigMainEl = document.getElementById("isl-big-main");
+  const islBigSubEl = document.getElementById("isl-big-sub");
+  const islLettersContainer = document.getElementById("isl-letters-container");
+  const helpPhrasesContainer = document.getElementById("help-phrases-container");
+  const learnChartBody = document.getElementById("learn-chart-body");
+
+  const overlayEl = document.getElementById("fullscreen-overlay");
+  const overlayMainEl = document.getElementById("overlay-main-text");
+  const overlaySubEl = document.getElementById("overlay-sub-text");
+
+  // Vibration Helper
+  function vibrateDevice(pattern) {
+    if (navigator.vibrate) {
+      try {
+        navigator.vibrate(pattern);
+      } catch (e) {
+        // Ignore if blocked
+      }
+    }
+  }
+
+  // Speech Synthesis Helper
+  function speakText(text, forceLang) {
+    if (!("speechSynthesis" in window)) {
+      keyboardStatusEl.textContent = "Voice speech is not supported in this browser.";
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = forceLang || voiceLangEl.value || "en-IN";
+      utterance.rate = 0.95;
+      utterance.pitch = 1.0;
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {
+      keyboardStatusEl.textContent = "Unable to play voice audio in this browser.";
+    }
+  }
+
+  function getSortedDotsString() {
+    return Array.from(activeDots).sort((a, b) => a - b).join("");
+  }
+
+  function updateModeBadges() {
+    if (numberMode) {
+      badgeModeEl.textContent = "Mode: Numbers (1-0)";
+      badgeModeEl.classList.add("active-mode");
+    } else {
+      badgeModeEl.textContent = "Mode: Letters (a-z)";
+      badgeModeEl.classList.add("active-mode");
+    }
+    badgeCapsEl.hidden = !capitalNext;
+    if (capitalNext) {
+      badgeCapsEl.classList.add("active-mode");
+    }
+  }
+
+  function decodeCurrentCell() {
+    const dotsStr = getSortedDotsString();
+    if (!dotsStr) {
+      return { type: "empty", value: "", unicode: "\u2800", label: "Empty" };
+    }
+    if (dotsStr === "6") {
+      return { type: "cap", value: "", unicode: dotsToUnicode("6"), label: "Capital Sign (⠠)" };
+    }
+    if (dotsStr === "3456") {
+      return { type: "num", value: "", unicode: dotsToUnicode("3456"), label: "Number Sign (⠼)" };
+    }
+    if (DOTS_TO_LETTER[dotsStr]) {
+      const baseLetter = DOTS_TO_LETTER[dotsStr];
+      if (numberMode && LETTER_TO_DIGIT[baseLetter]) {
+        const digit = LETTER_TO_DIGIT[baseLetter];
+        return { type: "char", value: digit, unicode: dotsToUnicode(dotsStr), label: "Number " + digit };
+      }
+      const finalLetter = capitalNext ? baseLetter.toUpperCase() : baseLetter;
+      return {
+        type: "char",
+        value: finalLetter,
+        unicode: dotsToUnicode(dotsStr),
+        label: (capitalNext ? "Capital " : "Letter ") + finalLetter
+      };
+    }
+    if (PUNCTUATION_DOTS[dotsStr]) {
+      const p = PUNCTUATION_DOTS[dotsStr];
+      return { type: "char", value: p, unicode: dotsToUnicode(dotsStr), label: "Symbol " + p };
+    }
+    return { type: "unknown", value: "", unicode: dotsToUnicode(dotsStr), label: "Custom Pattern" };
+  }
+
+  function refreshCellUI() {
+    dotButtons.forEach(function (btn) {
+      const d = parseInt(btn.getAttribute("data-dot"), 10);
+      const isPressed = activeDots.has(d);
+      btn.setAttribute("aria-pressed", isPressed ? "true" : "false");
+    });
+
+    const dotsStr = getSortedDotsString();
+    const decoded = decodeCurrentCell();
+    cellPreviewCharEl.textContent = decoded.unicode + "  " + decoded.label;
+    cellPreviewDotsEl.textContent = dotsStr
+      ? "Active Dots: " + dotsStr.split("").join("-")
+      : "Active Dots: None";
+    updateModeBadges();
+  }
+
+  function clearCellDots() {
+    activeDots.clear();
+    refreshCellUI();
+  }
+
+  function syncBrailleFromText() {
+    brailleOutputEl.value = englishToBrailleUnicode(typedTextEl.value);
+  }
+
+  // Dot Button Events
+  dotButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const dotNum = parseInt(btn.getAttribute("data-dot"), 10);
+      if (activeDots.has(dotNum)) {
+        activeDots.delete(dotNum);
+        vibrateDevice(25);
+        speakText("Dot " + dotNum + " off", "en-IN");
+      } else {
+        activeDots.add(dotNum);
+        vibrateDevice(45);
+        speakText("Dot " + dotNum, "en-IN");
+      }
+      refreshCellUI();
+    });
+  });
+
+  // Add Letter / Sign Button
+  document.getElementById("btn-add-letter").addEventListener("click", function () {
+    const decoded = decodeCurrentCell();
+    if (decoded.type === "empty") {
+      keyboardStatusEl.textContent = "No dots selected. Tap dots 1 to 6 first, or tap Space.";
+      speakText("No dots selected", "en-IN");
+      return;
+    }
+    if (decoded.type === "cap") {
+      capitalNext = true;
+      numberMode = false;
+      clearCellDots();
+      vibrateDevice(50);
+      keyboardStatusEl.textContent = "Capital sign set. Next letter will be uppercase.";
+      speakText("Capital sign", "en-IN");
+      return;
+    }
+    if (decoded.type === "num") {
+      numberMode = true;
+      capitalNext = false;
+      clearCellDots();
+      vibrateDevice(50);
+      keyboardStatusEl.textContent = "Number mode active. Dots a to j will type 1 to 0 until Space.";
+      speakText("Number mode", "en-IN");
+      return;
+    }
+    if (decoded.type === "char") {
+      typedTextEl.value += decoded.value;
+      if (capitalNext) {
+        capitalNext = false;
+      }
+      syncBrailleFromText();
+      clearCellDots();
+      vibrateDevice(55);
+      keyboardStatusEl.textContent = "Added: " + decoded.value;
+      speakText(decoded.value, "en-IN");
+      return;
+    }
+    keyboardStatusEl.textContent = "Pattern " + getSortedDotsString() + " is not a standard Grade-1 letter. Check Learn Chart below.";
+    speakText("Unknown pattern", "en-IN");
+  });
+
+  // Capital Sign Shortcut
+  document.getElementById("btn-cap-sign").addEventListener("click", function () {
+    capitalNext = !capitalNext;
+    if (capitalNext) numberMode = false;
+    updateModeBadges();
+    vibrateDevice(40);
+    keyboardStatusEl.textContent = capitalNext ? "Capital sign active for next letter." : "Capital sign off.";
+    speakText(capitalNext ? "Capital sign on" : "Capital sign off", "en-IN");
+  });
+
+  // Number Sign Shortcut
+  document.getElementById("btn-num-sign").addEventListener("click", function () {
+    numberMode = !numberMode;
+    if (numberMode) capitalNext = false;
+    updateModeBadges();
+    vibrateDevice(40);
+    keyboardStatusEl.textContent = numberMode ? "Number mode active (a-j = 1-0)." : "Letter mode active (a-z).";
+    speakText(numberMode ? "Number mode on" : "Letter mode on", "en-IN");
+  });
+
+  // Space
+  document.getElementById("btn-space").addEventListener("click", function () {
+    typedTextEl.value += " ";
+    numberMode = false;
+    capitalNext = false;
+    syncBrailleFromText();
+    clearCellDots();
+    vibrateDevice(35);
+    keyboardStatusEl.textContent = "Space added.";
+    speakText("Space", "en-IN");
+  });
+
+  // Backspace
+  document.getElementById("btn-backspace").addEventListener("click", function () {
+    if (activeDots.size > 0) {
+      clearCellDots();
+      keyboardStatusEl.textContent = "Cleared active dots in cell.";
+      speakText("Dots cleared", "en-IN");
+      return;
+    }
+    if (typedTextEl.value.length > 0) {
+      typedTextEl.value = typedTextEl.value.slice(0, -1);
+      syncBrailleFromText();
+      vibrateDevice(40);
+      keyboardStatusEl.textContent = "Deleted last character.";
+      speakText("Backspace", "en-IN");
+    }
+  });
+
+  // Clear All
+  document.getElementById("btn-clear").addEventListener("click", function () {
+    typedTextEl.value = "";
+    brailleOutputEl.value = "";
+    capitalNext = false;
+    numberMode = false;
+    clearCellDots();
+    vibrateDevice([40, 40]);
+    keyboardStatusEl.textContent = "All text and Braille dots cleared.";
+    speakText("Cleared", "en-IN");
+  });
+
+  // Reverse Converter: typing English updates Braille Unicode live
+  typedTextEl.addEventListener("input", function () {
+    syncBrailleFromText();
+  });
+
+  // Speak Full Text
+  document.getElementById("btn-speak-text").addEventListener("click", function () {
+    const txt = typedTextEl.value.trim();
+    if (!txt) {
+      keyboardStatusEl.textContent = "Nothing to speak. Type text or add Braille letters first.";
+      speakText("Text box is empty", "en-IN");
+      return;
+    }
+    keyboardStatusEl.textContent = "Speaking text...";
+    speakText(txt);
+  });
+
+  // Speak Braille Letters One by One
+  document.getElementById("btn-speak-letters").addEventListener("click", function () {
+    const txt = typedTextEl.value.trim();
+    if (!txt) {
+      keyboardStatusEl.textContent = "Nothing to spell. Type text or add Braille letters first.";
+      speakText("Text box is empty", "en-IN");
+      return;
+    }
+    const spelled = txt.split("").map(function (ch) {
+      if (ch === " ") return "space";
+      const lower = ch.toLowerCase();
+      if (LETTER_TO_DOTS[lower]) {
+        return ch + " dots " + LETTER_TO_DOTS[lower].split("").join(" ");
+      }
+      return ch;
+    }).join(", ");
+    keyboardStatusEl.textContent = "Spelling Braille letters and dot numbers...";
+    speakText(spelled, "en-IN");
+  });
+
+  // Voice Typing (Browser SpeechRecognition only if available)
+  document.getElementById("btn-voice-type").addEventListener("click", function () {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      keyboardStatusEl.textContent = "Voice typing is not available in this browser. Please use Chrome/Edge on Android or Desktop, or use the Braille 6-dot keyboard.";
+      speakText("Voice typing is not available in this browser", "en-IN");
+      return;
+    }
+
+    try {
+      const recognition = new SpeechRecognition();
+      recognition.lang = voiceLangEl.value || "en-IN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      keyboardStatusEl.textContent = "Listening... Please speak clearly into your microphone.";
+      vibrateDevice(60);
+
+      recognition.onresult = function (event) {
+        const transcript = event.results[0][0].transcript;
+        typedTextEl.value = (typedTextEl.value ? typedTextEl.value + " " : "") + transcript;
+        syncBrailleFromText();
+        keyboardStatusEl.textContent = "Voice captured: " + transcript;
+        speakText("Added " + transcript);
+      };
+
+      recognition.onerror = function (event) {
+        keyboardStatusEl.textContent = "Voice typing could not complete (" + event.error + "). Check microphone permission or try again.";
+      };
+
+      recognition.start();
+    } catch (e) {
+      keyboardStatusEl.textContent = "Could not start microphone voice typing in this browser.";
+    }
+  });
+
+  // Stop Voice
+  document.getElementById("btn-stop-voice").addEventListener("click", function () {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    keyboardStatusEl.textContent = "Voice stopped.";
+  });
+
+  // Text Size Increase Button
+  document.getElementById("btn-text-size").addEventListener("click", function () {
+    if (textScale === 1) {
+      textScale = 1.15;
+    } else if (textScale === 1.15) {
+      textScale = 1.3;
+    } else {
+      textScale = 1;
+    }
+    document.documentElement.style.setProperty("--font-scale", String(textScale));
+    this.textContent = "A+ Text Size: " + Math.round(textScale * 100) + "%";
+    vibrateDevice(30);
+  });
+
+  // Copy Text
+  document.getElementById("btn-copy-text").addEventListener("click", function () {
+    const txt = typedTextEl.value;
+    if (!txt) {
+      keyboardStatusEl.textContent = "Text box is empty.";
+      return;
+    }
+    copyToClipboard(txt, "Typed text copied to clipboard.");
+  });
+
+  // Copy Braille
+  document.getElementById("btn-copy-braille").addEventListener("click", function () {
+    const br = brailleOutputEl.value;
+    if (!br) {
+      keyboardStatusEl.textContent = "Braille box is empty.";
+      return;
+    }
+    copyToClipboard(br, "Braille Unicode copied to clipboard.");
+  });
+
+  // Share on WhatsApp
+  document.getElementById("btn-whatsapp-text").addEventListener("click", function () {
+    const txt = typedTextEl.value.trim();
+    const br = brailleOutputEl.value.trim();
+    if (!txt && !br) {
+      keyboardStatusEl.textContent = "Enter text or Braille first before sharing.";
+      return;
+    }
+    const msg = "KavachVerse Inclusive Message:\n" + txt + "\nBraille: " + br;
+    const url = "https://wa.me/?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+
+  function copyToClipboard(str, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(function () {
+        keyboardStatusEl.textContent = successMsg;
+        reachStatusEl.textContent = successMsg;
+        vibrateDevice(40);
+      }).catch(function () {
+        fallbackCopy(str, successMsg);
+      });
+    } else {
+      fallbackCopy(str, successMsg);
+    }
+  }
+
+  function fallbackCopy(str, successMsg) {
+    const temp = document.createElement("textarea");
+    temp.value = str;
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+      document.execCommand("copy");
+      keyboardStatusEl.textContent = successMsg;
+      reachStatusEl.textContent = successMsg;
+    } catch (e) {
+      keyboardStatusEl.textContent = "Copy failed. Please select and copy manually.";
+    }
+    document.body.removeChild(temp);
+  }
+
+  // Feature 5 & 8: Build ISL A-Z Cards & Learn Chart a-z
+  const ALPHABET = "abcdefghijklmnopqrstuvwxyz".split("");
+
+  function selectLetterForAwarenessAndPractice(letter, loadIntoCell) {
+    const upper = letter.toUpperCase();
+    const dotsStr = LETTER_TO_DOTS[letter];
+    const unicodeChar = dotsToUnicode(dotsStr);
+    const dotNames = dotsStr.split("").join(", ");
+
+    islBigMainEl.textContent = upper + "  •  " + unicodeChar;
+    islBigSubEl.textContent = "Letter " + upper + " — Braille Dots: " + dotNames;
+
+    document.querySelectorAll(".isl-letter-btn").forEach(function (b) {
+      b.classList.toggle("selected", b.getAttribute("data-letter") === letter);
+    });
+
+    if (loadIntoCell) {
+      activeDots.clear();
+      dotsStr.split("").forEach(function (d) {
+        activeDots.add(parseInt(d, 10));
+      });
+      refreshCellUI();
+      keyboardStatusEl.textContent = "Loaded letter '" + letter + "' (Dots " + dotNames + ") into 6-dot cell.";
+    }
+
+    vibrateDevice(45);
+    speakText("Letter " + upper + ", Braille dots " + dotNames, "en-IN");
+  }
+
+  ALPHABET.forEach(function (letter) {
+    const upper = letter.toUpperCase();
+    const dotsStr = LETTER_TO_DOTS[letter];
+    const unicodeChar = dotsToUnicode(dotsStr);
+    const dotNames = dotsStr.split("").join("-");
+
+    // ISL Letter Card Button
+    const cardBtn = document.createElement("button");
+    cardBtn.type = "button";
+    cardBtn.className = "isl-letter-btn";
+    cardBtn.setAttribute("data-letter", letter);
+    cardBtn.setAttribute("aria-label", "Letter " + upper + ", Braille dots " + dotNames);
+    cardBtn.innerHTML = "<span>" + upper + "</span><small>" + unicodeChar + "</small>";
+    cardBtn.addEventListener("click", function () {
+      selectLetterForAwarenessAndPractice(letter, false);
+    });
+    islLettersContainer.appendChild(cardBtn);
+
+    // Learn Chart Table Row
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      "<td><strong>" + letter + " / " + upper + "</strong></td>" +
+      "<td style='font-size:1.7rem;'>" + unicodeChar + "</td>" +
+      "<td>Dots " + dotNames + "</td>" +
+      "<td><button type='button' class='learn-row-btn' aria-label='Load letter " + letter + " dots " + dotNames + " and speak'>Load &amp; Speak</button></td>";
+
+    tr.querySelector("button").addEventListener("click", function () {
+      selectLetterForAwarenessAndPractice(letter, true);
+      document.getElementById("braille-heading").scrollIntoView({ behavior: "smooth" });
+    });
+    learnChartBody.appendChild(tr);
+  });
+
+  // Feature 5: Common Help Phrases Cards
+  const HELP_PHRASES = [
+    { en: "Help Me", hi: "मेरी मदद करें" },
+    { en: "I Need Water", hi: "मुझे पानी चाहिए" },
+    { en: "I Need Doctor", hi: "मुझे डॉक्टर की ज़रूरत है" },
+    { en: "Call My Family", hi: "मेरे परिवार को कॉल करें" },
+    { en: "I Am Lost", hi: "मैं रास्ता भटक गया हूँ" },
+    { en: "Please Take Me Safely", hi: "कृपया मुझे सुरक्षित ले चलें" },
+    { en: "Thank You", hi: "धन्यवाद" }
+  ];
+
+  function openBigOverlay(mainText, subText, speakStr) {
+    overlayMainEl.textContent = mainText;
+    overlaySubEl.textContent = subText;
+    overlayEl.classList.add("open");
+    vibrateDevice([120, 60, 120]);
+    const isHindi = (voiceLangEl.value === "hi-IN");
+    speakText(isHindi ? subText : speakStr);
+    document.getElementById("btn-overlay-close").focus();
+  }
+
+  HELP_PHRASES.forEach(function (phrase) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "phrase-btn";
+    btn.setAttribute("aria-label", phrase.en + " - tap to show big text, speak loud, and vibrate");
+    btn.innerHTML = "<strong>" + phrase.en + "</strong><span class='hi-sub'>" + phrase.hi + "</span>";
+    btn.addEventListener("click", function () {
+      islBigMainEl.textContent = phrase.en.toUpperCase();
+      islBigSubEl.textContent = phrase.hi;
+      openBigOverlay(phrase.en.toUpperCase(), phrase.hi, phrase.en);
+    });
+    helpPhrasesContainer.appendChild(btn);
+  });
+
+  // Overlay Controls
+  document.getElementById("btn-overlay-speak").addEventListener("click", function () {
+    const isHindi = (voiceLangEl.value === "hi-IN");
+    speakText(isHindi ? overlaySubEl.textContent : overlayMainEl.textContent);
+  });
+
+  document.getElementById("btn-overlay-close").addEventListener("click", function () {
+    overlayEl.classList.remove("open");
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && overlayEl.classList.contains("open")) {
+      overlayEl.classList.remove("open");
+    }
+  });
+
+  // Feature 6: Reach Safely Buttons
+  document.getElementById("btn-sos-alert").addEventListener("click", function () {
+    vibrateDevice([250, 100, 250, 100, 400]);
+    openBigOverlay(
+      "SOS! I NEED URGENT HELP",
+      "आपातकाल! कृपया मेरी मदद करें • Call 112",
+      "Emergency S O S! Please help me reach safely. Call 112."
+    );
+    reachStatusEl.textContent = "SOS alert displayed on screen. You can also tap Call 112 or Share My Location on WhatsApp.";
+  });
+
+  document.getElementById("btn-big-help-msg").addEventListener("click", function () {
+    const customMsg = typedTextEl.value.trim();
+    const mainDisplay = customMsg ? customMsg.toUpperCase() : "PLEASE HELP ME REACH SAFELY";
+    const subDisplay = customMsg
+      ? "KavachVerse Inclusive Assist • Emergency: 112"
+      : "कृपया मुझे सुरक्षित पहुँचने में मदद करें • Emergency: 112";
+    openBigOverlay(mainDisplay, subDisplay, customMsg || "Please help me reach safely");
+  });
+
+  function requestUserLocation(callback) {
+    if (!("geolocation" in navigator)) {
+      reachStatusEl.textContent = "Location is not supported by this browser.";
+      speakText("Location is not supported by this browser", "en-IN");
+      return;
+    }
+    reachStatusEl.textContent = "Requesting browser location permission...";
+    navigator.geolocation.getCurrentPosition(
+      function (pos) {
+        const lat = pos.coords.latitude.toFixed(6);
+        const lon = pos.coords.longitude.toFixed(6);
+        const mapLink = "https://maps.google.com/?q=" + lat + "," + lon;
+        callback(lat, lon, mapLink);
+      },
+      function (err) {
+        reachStatusEl.textContent = "Location permission denied or unavailable (" + err.message + "). Please enable GPS/Location in your browser.";
+        speakText("Location permission denied or unavailable", "en-IN");
+      },
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+    );
+  }
+
+  document.getElementById("btn-share-loc-wa").addEventListener("click", function () {
+    requestUserLocation(function (lat, lon, mapLink) {
+      const extraText = typedTextEl.value.trim();
+      const message =
+        "KavachVerse Reach Safely Alert:\n" +
+        (extraText ? extraText + "\n" : "Please help me reach safely.\n") +
+        "My Current Location: " + mapLink +
+        " (Lat: " + lat + ", Lon: " + lon + ")";
+      reachStatusEl.textContent = "Location ready. Opening WhatsApp...";
+      vibrateDevice(60);
+      window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+    });
+  });
+
+  document.getElementById("btn-copy-loc").addEventListener("click", function () {
+    requestUserLocation(function (lat, lon, mapLink) {
+      const locText = "My Location: " + mapLink + " (" + lat + ", " + lon + ")";
+      copyToClipboard(locText, "Location copied: " + mapLink);
+      speakText("Location copied to clipboard", "en-IN");
+    });
+  });
+
+  // Initialize UI
+  refreshCellUI();
+})();
+</script>
+</body>
+</html>
