@@ -1171,14 +1171,18 @@
             const lang = voiceLangEl.value || forceLang || "en-IN";
       if (lang.toLowerCase().startsWith("hi")) {
         text = text
-          .replace(/^Dot (\d)$/, "डॉट $1")
-          .replace(/^Letter ([A-Z]) added$/, "अक्षर $1 जोड़ा गया")
-          .replace(/^Number (\d) added$/, "अंक $1 जोड़ा गया")
-          .replace(/^Space added$/, "स्पेस जोड़ा गया")
-          .replace(/^Backspace\.?$/, "पीछे हटाया गया")
-          .replace(/^Cleared\.?$/, "साफ़ किया गया")
-          .replace(/^SOS\. Help me please\.?$/, "एस ओ एस। कृपया मेरी मदद कीजिए।");
-          }
+          .replace(/\bDot\b/g, "डॉट")
+          .replace(/\bLetter\b/g, "अक्षर")
+          .replace(/\bNumber\b/g, "अंक")
+          .replace(/\bSpace\b/g, "स्पेस")
+          .replace(/\badded\b/g, "जोड़ा गया")
+          .replace(/\bon\b/g, "चालू")
+          .replace(/\boff\b/g, "बंद")
+          .replace(/\bBackspace\b/g, "पीछे हटाया गया")
+          .replace(/\bCleared\b/g, "साफ़ किया गया")
+          .replace(/\bSOS\b/g, "एस ओ एस")
+          .replace(/Help me please/g, "कृपया मेरी मदद कीजिए");
+      }
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = lang;
       utterance.rate = 0.95;
