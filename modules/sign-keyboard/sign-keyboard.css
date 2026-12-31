@@ -1,0 +1,26 @@
+:root{
+  --kv-bg:#0b0b0f; --kv-card:#16161d; --kv-gold:#d4af37;
+  --kv-text:#ffffff; --kv-danger:#c62828;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:var(--kv-bg);color:var(--kv-text)}
+.kv-header{display:flex;gap:14px;align-items:center;padding:14px;background:#000;border-bottom:2px solid var(--kv-gold)}
+.kv-logo{width:64px;height:64px;object-fit:contain}
+.kv-header h1{font-size:20px;margin:0;color:var(--kv-gold)}
+.kv-header p{margin:4px 0 0;font-size:13px}
+.kv-main{padding:14px;max-width:900px;margin:auto}
+.sign-display{text-align:center;background:var(--kv-card);border:1px solid var(--kv-gold);border-radius:14px;padding:16px}
+.large-letter{font-size:72px;font-weight:800;color:var(--kv-gold);line-height:1}
+.sign-image{max-width:220px;max-height:220px;margin-top:10px}
+.sign-note{font-size:13px;opacity:.85}
+.emergency-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.emergency-btn{min-height:56px;background:var(--kv-danger);color:#fff;border:0;border-radius:12px;font-weight:700;font-size:16px}
+.letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px}
+.letter-btn{min-height:56px;font-size:20px;font-weight:700;background:var(--kv-card);color:#fff;border:1px solid var(--kv-gold);border-radius:12px}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.message-box{background:var(--kv-card);border-radius:14px;padding:14px;margin-top:18px}
+#composedMessage{font-size:20px;min-height:30px;word-break:break-word}
+.action-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.action-row button{min-height:56px;border-radius:12px;border:1px solid var(--kv-gold);background:#000;color:#fff;font-size:16px}
+.action-row .send-btn{background:var(--kv-gold);color:#000;font-weight:800}
+.kv-footer{text-align:center;padding:16px;border-top:2px solid var(--kv-gold);font-size:13px}
