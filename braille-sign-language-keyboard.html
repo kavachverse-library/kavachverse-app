@@ -1149,7 +1149,18 @@
     }
   }
 
-  // Speech Synthesis Helper
+    // Speech Synthesis Helper
+  let cachedVoices = [];
+  function loadVoices() {
+    if ("speechSynthesis" in window) {
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+  }
+  if ("speechSynthesis" in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
   function speakText(text, forceLang) {
     if (!("speechSynthesis" in window)) {
       keyboardStatusEl.textContent = "Voice speech is not supported in this browser.";
@@ -1157,10 +1168,19 @@
     }
     try {
       window.speechSynthesis.cancel();
+      const lang = forceLang || voiceLangEl.value || "en-IN";
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = forceLang || voiceLangEl.value || "en-IN";
+      utterance.lang = lang;
       utterance.rate = 0.95;
       utterance.pitch = 1.0;
+      if (!cachedVoices.length) loadVoices();
+      const wanted = lang.toLowerCase();
+      const base = wanted.split("-")[0];
+      const voice =
+        cachedVoices.find(v => v.lang && v.lang.toLowerCase() === wanted) ||
+        cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(base + "-")) ||
+        cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(base));
+      if (voice) utterance.voice = voice;
       window.speechSynthesis.speak(utterance);
     } catch (e) {
       keyboardStatusEl.textContent = "Unable to play voice audio in this browser.";
