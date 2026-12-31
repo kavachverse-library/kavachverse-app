@@ -83,7 +83,19 @@ document.addEventListener("DOMContentLoaded", () => {
   $("spaceBtn").onclick = () => { message += " "; render(); };
   $("backBtn").onclick = () => { message = message.slice(0, -1); render(); };
   $("clearBtn").onclick = () => { message = ""; render(); };
-  $("sendBtn").onclick = () => {
-    if (message.trim()) sendToParent("SIGN_MESSAGE", message.trim());
+    $("sendBtn").onclick = async () => {
+    const text = message.trim();
+    if (!text) {
+      $("composedMessage").textContent = "Please type a message first.";
+      return;
+    }
+    sendToParent("SIGN_MESSAGE", text);
+    if (navigator.share) {
+      try { await navigator.share({ title: "KavachVerse", text }); } catch (e) {}
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(text);
+      $("composedMessage").textContent = text + "  (Copied)";
+    }
+    if (navigator.vibrate) navigator.vibrate(50);
   };
 });
