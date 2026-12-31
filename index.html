@@ -5,28 +5,37 @@
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
 <style>
+*{box-sizing:border-box}
 body{margin:0;font-family:sans-serif;background:linear-gradient(#FF9933,#fff 50%,#138808);min-height:100vh}
 #banner{display:none;text-align:center;background:#fff}
-#banner img{width:100%;max-height:220px;object-fit:contain}
+#banner img{width:100%;max-height:240px;object-fit:contain}
 .drop{position:fixed;top:-60px;font-size:42px;animation:fall 4s linear infinite;z-index:9;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 .switch{text-align:center;padding:6px;background:#ffffffaa}
-.layout{display:flex}.menu{width:34%;padding:10px}
-.menu a{display:block;background:#000080;color:#fff;padding:10px;margin:7px 0;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px}
+.layout{display:flex;width:100%}
+.menu{width:34%;padding:10px}
+.menu a,.menu summary{display:block;background:#000080;color:#fff;padding:11px;margin:7px 0;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px;cursor:pointer;list-style:none}
+.menu details a{background:#fff;color:#000080;margin-left:12px;border:2px solid #000080}
 .main{width:66%;text-align:center;overflow:hidden}
-h1{color:#000080;font-size:26px;text-shadow:2px 2px #fff;margin:8px}
-.strip{overflow:hidden;white-space:nowrap;background:#00000022;padding:6px 0}
-.track{display:inline-block;animation:rl 28s linear infinite}
-.track2{display:inline-block;animation:lr 28s linear infinite}
+h1{color:#000080;font-size:clamp(24px,4vw,54px);text-shadow:2px 2px #fff;margin:8px}
+#launch{font-weight:bold;color:#000080}
+.strip{overflow:hidden;white-space:nowrap;background:#00000022;padding:8px 0}
+.track{display:inline-block;animation:rl 35s linear infinite}
+.track2{display:inline-block;animation:lr 35s linear infinite}
 @keyframes rl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes lr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.logo{display:inline-block;width:82px;text-align:center;vertical-align:top;font-size:10px;font-weight:bold;color:#000080;text-decoration:none}
-.logo img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:50%}
-.mandala{width:230px;height:230px;object-fit:contain;animation:spin 40s linear infinite}
+.logo{display:inline-block;width:104px;text-align:center;vertical-align:top;text-decoration:none;margin:0 3px}
+.logo img{width:66px;height:66px;object-fit:contain;background:#fff;border-radius:50%;border:2px solid #C9A227}
+.logo span{display:block;white-space:normal;background:#fff;color:#000080;font-size:10px;font-weight:bold;border-radius:12px;padding:3px 2px;margin-top:3px;min-height:28px}
+.mandalaWrap{position:relative;width:min(62vw,340px);height:min(62vw,340px);margin:10px auto}
+.mandala{width:100%;height:100%;object-fit:cover;border-radius:50%;animation:spin 45s linear infinite;box-shadow:0 0 25px #00008088}
+.centerLogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42%;height:42%;object-fit:contain;background:#fff;border-radius:50%;border:3px solid #C9A227}
 @keyframes spin{to{transform:rotate(360deg)}}
-#count{text-align:center;font-weight:bold;color:#000080;padding:12px}
+#count{text-align:center;font-weight:bold;color:#000080;padding:12px;background:#ffffff88}
 footer{text-align:center;background:#0B1D3A;color:#fff;padding:16px;font-size:13px;line-height:1.7;border-top:2px solid #C9A227}
 footer a{color:#C9A227}
+@media(min-width:900px){.menu{width:24%}.main{width:76%}.logo{width:128px}.logo img{width:84px;height:84px}.logo span{font-size:12px}}
+@media(min-width:1600px){body{font-size:22px}.menu a,.menu summary{font-size:22px;padding:18px}.logo{width:170px}.logo img{width:115px;height:115px}.logo span{font-size:16px}.mandalaWrap{width:520px;height:520px}}
 </style></head><body>
 <div id="banner"><img id="bannerImg"><br>
 <button onclick="document.getElementById('anthem').play()">▶ Play Anthem</button></div>
@@ -37,23 +46,26 @@ footer a{color:#C9A227}
 <button onclick="setMode('off')">Off</button> <span id="mode"></span></div>
 <div class="layout">
 <div class="menu">
-<a href="#">👁 Vision</a>
-<a href="admin-login.html">🔐 Admin Login</a>
-<a href="member-login.html">👤 Member Login</a>
-<a href="#">Developer, Designer, Credit</a>
-<a href="#">Developer Page</a>
-<a href="munazza-logos.html">Logo Designer Page</a>
-<a href="#">Credit Page<br>Prahlad Prasad Tantry</a>
-<a href="app/app-home.html">📱 Apps<br><small>All apps under one roof</small></a>
-<a href="#">🛡 Kavachs<br><small>All 22 Kavachs under one roof</small></a>
-<a href="#">⌨ Keyboards<br><small>All 8 keyboards under one roof</small></a>
-<a href="sop.html">📘 SOP<br><small>For Users</small></a>
+<details><summary>👁 Vision ▾</summary><a href="#">Our Vision</a><a href="#">Our Mission</a></details>
+<details><summary>🔐 Admin Login ▾</summary><a href="admin-login.html">Admin Login</a><a href="#">Short Stories</a><a href="#">Poems</a></details>
+<details><summary>👤 Member Login ▾</summary><a href="member-login.html">Member Login</a><a href="#">Short Stories</a><a href="#">Poems</a></details>
+<details><summary>Developer, Designer & Credits ▾</summary>
+<a href="#">Developer Page</a><a href="munazza-logos.html">Logo Designer Page</a>
+<a href="#">Credit Page<br>Prahlad Prasad Tantry</a></details>
+<details><summary>📱 Apps ▾</summary><a href="app/app-home.html">All apps under one roof</a></details>
+<details><summary>🛡 Kavachs ▾</summary><a href="#">All 22 Kavachs under one roof</a></details>
+<details><summary>⌨ Keyboards ▾</summary><a href="#">All 8 keyboards under one roof</a></details>
+<details><summary>📘 SOP ▾</summary><a href="sop.html">SOP For Users</a></details>
+<details><summary>📺 TV Cast ▾</summary><a href="#">Open in TV Web Browser</a><a href="#">Cast Help</a></details>
 </div>
 <div class="main">
 <h1>KavachVerse<br>V8.0 Ultimate</h1>
 <div id="launch"></div>
 <div class="strip"><div class="track" id="strip1"></div></div>
+<div class="mandalaWrap">
 <img class="mandala" src="assets/logos/mandala.png">
+<img class="centerLogo" src="assets/logos/kavachverse-main-logo.png">
+</div>
 <div class="strip"><div class="track" id="strip2"></div></div>
 <div class="strip"><div class="track2" id="strip3"></div></div>
 </div></div>
@@ -104,7 +116,7 @@ var keys=[
 function fill(id,arr){
 var h=arr.map(function(x){
 var click=x[2]==="#"?' onclick="alert(\''+x[0]+' - linking once all done\');return false"':"";
-return '<a class="logo" href="'+x[2]+'"'+click+'><img src="'+L+x[1]+'"><br>'+x[0]+'</a>'}).join("");
+return '<a class="logo" href="'+x[2]+'"'+click+'><img src="'+L+x[1]+'"><span>'+x[0]+'</span></a>'}).join("");
 document.getElementById(id).innerHTML=h+h;
 }
 fill("strip1",kavach.slice(0,11));fill("strip2",kavach.slice(11,22));fill("strip3",keys);
