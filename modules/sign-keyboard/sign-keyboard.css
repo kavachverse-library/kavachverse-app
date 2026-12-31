@@ -4,50 +4,38 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;font-family:system-ui,Arial,sans-serif;color:#111;
-  background:linear-gradient(180deg,#ffb25e 0%,#ffd9ae 28%,#ffffff 55%,#cdeccd 82%,#9fd8a8 100%);
-  min-height:100vh;
-}
-.kv-header{text-align:center;padding:22px 14px 8px}
-.kv-logo{
-  width:190px;height:190px;object-fit:contain;border-radius:50%;
-  background:var(--kv-navy);border:8px solid #fff;
-  box-shadow:0 0 0 10px rgba(212,175,55,.55),0 10px 28px rgba(0,0,0,.28);
+  margin:0;font-family:Arial,sans-serif;text-align:center;color:#111;
+  background:linear-gradient(180deg,#FF9933 0%,#ffffff 48%,#138808 100%);
+  min-height:100vh;display:flex;flex-direction:column;
 }
 .kv-header h1{
-  font-family:"Brush Script MT","Segoe Script",cursive;
-  font-size:40px;color:var(--kv-brown);margin:14px 0 2px;font-weight:500;
+  font-family:'Great Vibes',cursive;font-size:clamp(34px,9vw,52px);
+  color:#7a1f00;margin:18px 4px 4px;white-space:nowrap;
 }
-.kv-header p{margin:0;font-size:16px;font-weight:600}
-.kv-main{padding:14px;max-width:900px;margin:auto}
-.sign-display{
-  text-align:center;background:var(--kv-card);
-  border:2px solid var(--kv-gold);border-radius:20px;padding:16px;
+.sub{font-family:'Great Vibes',cursive;font-size:clamp(30px,8vw,44px);line-height:1.1;margin:0 10px;color:#7a1f00}
+.sub small{display:block;font-family:Arial,sans-serif;font-size:19px;font-weight:800;color:#111}
+.mandala-wrap{position:relative;width:min(520px,92vw);height:min(520px,92vw);margin:14px auto}
+.mandala{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;mix-blend-mode:multiply;animation:spin 40s linear infinite}
+.center-logo{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(240px,58vw);height:min(240px,58vw);object-fit:contain;border-radius:50%;
+  background:#fff;padding:8px;box-shadow:0 4px 18px #0006;
 }
+@keyframes spin{to{transform:rotate(360deg)}}
+.kv-footer{background:#04101f;color:#fff;text-align:center;padding:22px 12px;line-height:1.8;font-size:14px;margin-top:auto}
+.kv-footer a{color:#ffd400}
+.kv-main{padding:14px;max-width:900px;margin:auto;width:100%}
+.sign-display{text-align:center;background:var(--kv-card);border:2px solid var(--kv-gold);border-radius:20px;padding:16px}
 .large-letter{font-size:72px;font-weight:800;color:var(--kv-brown);line-height:1}
 .sign-image{max-width:220px;max-height:220px;margin-top:10px}
 .sign-note{font-size:13px}
 .emergency-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
-.emergency-btn{
-  min-height:56px;background:var(--kv-red);color:#fff;border:0;
-  border-radius:999px;font-weight:700;font-size:16px;
-}
+.emergency-btn{min-height:56px;background:var(--kv-red);color:#fff;border:0;border-radius:999px;font-weight:700;font-size:16px}
 .letter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:10px}
-.letter-btn{
-  min-height:56px;font-size:20px;font-weight:700;background:#fff;
-  color:var(--kv-navy);border:2px solid var(--kv-gold);border-radius:14px;
-}
+.letter-btn{min-height:56px;font-size:20px;font-weight:700;background:#fff;color:var(--kv-navy);border:2px solid var(--kv-gold);border-radius:14px}
 button:focus-visible{outline:3px solid var(--kv-navy);outline-offset:2px}
 .message-box{background:var(--kv-card);border:2px solid var(--kv-gold);border-radius:20px;padding:14px;margin-top:18px}
 #composedMessage{font-size:20px;min-height:30px;word-break:break-word}
 .action-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
-.action-row button{
-  min-height:56px;border-radius:999px;border:2px solid var(--kv-navy);
-  background:#fff;color:var(--kv-navy);font-size:16px;font-weight:600;
-}
+.action-row button{min-height:56px;border-radius:999px;border:2px solid var(--kv-navy);background:#fff;color:var(--kv-navy);font-size:16px;font-weight:600}
 .action-row .send-btn{background:var(--kv-red);border-color:var(--kv-red);color:#fff;font-weight:800}
-.kv-footer{
-  background:var(--kv-navy);color:#fff;text-align:center;
-  padding:22px 14px;margin-top:24px;line-height:1.7;font-size:15px;
-}
-.kv-footer a{color:#ffd54a}
