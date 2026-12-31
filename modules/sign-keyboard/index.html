@@ -1,1 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hand Sign Language Keyboard | KavachVerse</title>
+<link rel="stylesheet" href="sign-keyboard.css">
+</head>
+<body>
 
+<!-- ===== STATIC HEADER : LOCKED ===== -->
+<header class="kv-header">
+  <img id="moduleLogo" class="kv-logo"
+       src="../../assets/logos/hand-sign-language-keyboard.png"
+       alt="Hand Sign Language Keyboard">
+  <div>
+    <h1>Hand Sign Language Keyboard</h1>
+    <p>Indian Sign Language (ISL) • KavachVerse V8.0</p>
+  </div>
+</header>
+<!-- ===== /STATIC HEADER ===== -->
+
+<main class="kv-main">
+
+  <section class="sign-display" aria-live="polite">
+    <div id="largeLetter" class="large-letter">A</div>
+    <img id="signImage" class="sign-image" alt="">
+    <p id="signNote" class="sign-note"></p>
+  </section>
+
+  <section>
+    <h2>Emergency</h2>
+    <div id="emergencyRow" class="emergency-row"></div>
+  </section>
+
+  <section>
+    <h2>Letters A-Z</h2>
+    <div id="letterGrid" class="letter-grid"></div>
+  </section>
+
+  <section class="message-box">
+    <h2>Composed Message</h2>
+    <p id="composedMessage">Your message will appear here</p>
+    <div class="action-row">
+      <button type="button" id="spaceBtn">Space</button>
+      <button type="button" id="backBtn">⌫ Delete</button>
+      <button type="button" id="clearBtn">Clear</button>
+      <button type="button" id="sendBtn" class="send-btn">Send</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== STATIC FOOTER : LOCKED ===== -->
+<footer class="kv-footer">
+  <p>KavachVerse V8.0 • Maa Kavach • Emergency: 112</p>
+  <p>Sign images require verification by a qualified ISL professional.</p>
+</footer>
+<!-- ===== /STATIC FOOTER ===== -->
+
+<script src="sign-keyboard.js"></script>
+</body>
+</html>
