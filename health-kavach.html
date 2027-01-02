@@ -1,15 +1,36 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Health Kavach - KavachVerse</title>
-<style>body{font-family:system-ui;background:#001a0a;color:#fff;margin:0;padding:16px} .card{background:#0a3a1e;padding:16px;border-radius:14px;margin:12px 0} .btn{display:block;background:#FFD700;color:#000;text-align:center;padding:14px;border-radius:10px;font-weight:bold;text-decoration:none;margin:10px 0} .logo{width:90px;height:90px;object-fit:contain;display:block;margin:0 auto} input,select,textarea{width:100%;padding:10px;border-radius:8px;margin:6px 0}</style></head>
-<body>
-<img src="../assets/logos/health.png" class="logo" onerror="this.style.display='none'">
-<h2 style="text-align:center">❤️ Health Kavach</h2><p style="text-align:center">Triage • Medicines • Allergy • Hospital Handoff</p>
-<select id="langSelect"><option value="en">English</option><option value="hi">Hindi</option><option value="kn">Kannada</option><option value="tulu">Tulu (Tigalari)</option><option value="mr">Marathi</option></select>
-<div class="card"><b>🩺 Triage - Check Now</b><br>Symptoms: <input placeholder="Fever, chest pain, breathlessness..."><br>Temperature: <input placeholder="e.g. 101°F"><br>BP / Sugar: <input placeholder="e.g. 120/80, 110"><br><b>Red Flag → Call 108 now if:</b> Chest pain, breathless, unconscious, heavy bleeding, stroke signs (Face-Arm-Speech)</div>
-<div class="card"><b>💊 My Health Profile (Offline)</b><br>Name: <input placeholder="Full Name"><br>Blood Group: <select><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select><br>Allergies: <input placeholder="e.g. Penicillin, Dust"><br>Medicines: <textarea placeholder="Daily medicines + dose"></textarea><br>Conditions: <input placeholder="Diabetes, BP, Asthma..."><br>Emergency Contact: <input placeholder="Name + Phone"></div>
-<div class="card"><b>🏥 Nearest Facility</b><br><a href="first-aid-kavach.html" style="color:#FFD700">→ Open First Aid Kavach</a><br>Nearest Hospital: <input placeholder="Hospital name"></div>
-<a class="btn" href="#" onclick="sendSOS()">🆘 Send Health SOS</a>
-<textarea id="sosText">SOS! Medical Emergency! I need help! My location: </textarea>
-<p style="text-align:center">Ambulance: 108<br>Emergency: 112</p>
-<a href="app-home.html" style="color:#FFD700">← Back To Home</a>
-<script>let lat='',lng=''; if(navigator.geolocation){navigator.geolocation.getCurrentPosition(p=>{lat=p.coords.latitude.toFixed(4);lng=p.coords.longitude.toFixed(4);document.getElementById('sosText').value=`SOS! Medical Emergency! I need help! My location: https://maps.google.com/?q=${lat},${lng}`;});} function sendSOS(){window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('sosText').value));}</script></body></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Health Kavach | KavachVerse V8.0 Ultimate</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-weight:400}body{margin:0;font-family:Poppins,Arial,sans-serif;background:linear-gradient(#ff9933,#fff 45%,#138808);color:#000080;text-align:center}
+a{color:#000080;text-decoration:none}.wrap{max-width:900px;margin:auto;padding:20px 16px;line-height:1.8}
+.script{font-family:'Great Vibes',cursive;font-size:48px}
+.card{background:#ffffffdd;border:1px solid #000080;border-radius:18px;padding:22px;margin:16px 0}
+.btn{display:inline-block;background:#d90429;color:#fff;padding:12px 20px;border-radius:999px;margin:8px}
+.btn.blue{background:#000080}
+.mandalaWrap{position:relative;width:min(82vw,300px);height:min(82vw,300px);margin:16px auto;border-radius:50%;overflow:hidden;background:#fff}
+.mandala{width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.45);animation:spin 45s linear infinite}
+.centerLogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42%;height:42%;object-fit:contain;border-radius:50%;background:#07122e}
+@keyframes spin{to{transform:scale(1.45) rotate(360deg)}}
+footer{background:#000080;color:#fff;padding:24px;font-size:14px;line-height:1.9}footer a{color:#ffd76a}
+</style></head><body><div class="wrap">
+<a href="index.html">Home</a> | <a href="vision.html">Vision</a> | <a href="contact.html">Contact Us</a> | <a href="prahlad-prasad-tantry.html">Prahlad Prasad Tantry</a>
+<div class="mandalaWrap"><img class="mandala" src="assets/logos/mandala.png" alt="Mandala"><img class="centerLogo" src="assets/logos/health-kavach.png" alt="Health Kavach"></div>
+<div class="script">Health Kavach</div>
+<h1>Health Kavach</h1>
+<p>Your health, your safety, every day.</p>
+<div class="card"><div class="script">In Emergency</div>
+<p>Chest pain, breathing trouble, unconscious, heavy bleeding: call 108 or 112 first.</p>
+<a class="btn" href="tel:108">Call 108</a><a class="btn" href="tel:112">Call 112</a></div>
+<div class="card"><div class="script">First Aid</div>
+<p>Tap To Open First Aid Kavach for bleeding, burns, choking, fracture and CPR guidance.</p>
+<a class="btn blue" href="first-aid-kavach.html">Tap To Open First Aid Kavach</a></div>
+<div class="card"><div class="script">Daily Health</div>
+<p>Drink clean water. Take medicines on time. Keep medical records and emergency contact ready. For fever, pain or weakness that does not reduce, meet a doctor.</p></div>
+<div class="card"><p>This page gives general guidance only, not medical treatment. Follow authorised doctors and official health services.</p></div>
+<a class="btn blue" href="index.html">← Back To Home</a>
+</div>
+<footer>Founder &amp; Developer: © Satish Puthran<br>Logo Designed And Copyrighted By: © Munazza Khan<br>Main Email: kitabverse.library@gmail.com<br>Rakt Kavach Email: info.raktkavach@gmail.com<br>Made In 🇮🇳 For ❤️ Across The 🌍 Designed On Github<br>Security Powered By Google Firebase<br>© 2026 KavachVerse. All Rights Reserved.</footer>
+</body></html>
