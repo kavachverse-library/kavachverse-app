@@ -21,9 +21,13 @@ h2.script{font-size:36px;margin:8px}
 .stat b{font-size:24px;display:block}
 button{background:#ffe082;color:#000080;border:0;border-radius:24px;padding:12px 22px;font-weight:bold;margin:6px;cursor:pointer}
 .red{background:#c00;color:#fff}.green{background:#138808;color:#fff}.orange{background:#e65100;color:#fff}
-input[type=range]{width:90%}
 .footer{font-size:13px;line-height:1.9;margin:24px auto 10px;max-width:520px}
 .small{font-size:13px}
+video{display:none}
+.mandalaWrap{position:relative;width:min(82vw,300px);height:min(82vw,300px);margin:16px auto;border-radius:50%;overflow:hidden;background:#fff}
+.mandala{width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.45);animation:spin 45s linear infinite}
+.centerLogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;height:62%;object-fit:cover;border-radius:50%}
+@keyframes spin{to{transform:scale(1.45) rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -37,6 +41,7 @@ input[type=range]{width:90%}
 <div class="badge">v4.0 • Human Sense Protection</div>
 <h2 class="script">Protection For Every Sense</h2>
 <p>Support for hearing, speech, vision and touch, with dignity and safety.</p>
+<div class="mandalaWrap"><img class="mandala" src="assets/logos/mandala.png" alt="Mandala"></div> 
 
 <div class="welcome">
 <h2>Welcome, Warrior</h2>
@@ -46,14 +51,14 @@ input[type=range]{width:90%}
 <div class="card">
 <h2>❤️ Stress Alert</h2>
 <div class="stats">
-<div class="stat"><b id="hr">72</b>Heart Rate bpm</div>
-<div class="stat"><b id="spo2">98%</b>SpO2</div>
-<div class="stat"><b id="stress">Normal</b>Stress</div>
+<div class="stat"><b id="hr">--</b>Heart Rate bpm</div>
+<div class="stat"><b id="signal">--</b>Signal</div>
+<div class="stat"><b id="stress">Waiting</b>Stress</div>
 </div>
-<p>Move slider to test heart rate</p>
-<input type="range" id="slider" min="40" max="160" value="72" oninput="updateHR()">
-<br><button class="orange" onclick="checkStress()">Check My Stress</button>
-<p id="stressResult"></p>
+<p id="stressResult">Tap Start, then cover back camera and flash fully with your fingertip. Keep still for 20 seconds.</p>
+<button class="orange" id="stressBtn" onclick="autoStress()">Start Auto Detect</button>
+<video id="cam" autoplay playsinline muted></video>
+<canvas id="cv" width="60" height="60" style="display:none"></canvas>
 </div>
 
 <div class="card">
@@ -96,12 +101,6 @@ input[type=range]{width:90%}
 <button onclick="clearLog()">Clear Black Box</button>
 </div>
 
-<div class="card">
-<h3>Disclaimer</h3>
-<p class="small">Sense Shield is a support tool, not a medical device. In emergency call 112.</p>
-<p><a href="legal-kavach.html"><b>Read Legal</b></a></p>
-</div>
-
 <p><a href="index.html"><button>← Back To Home</button></a></p>
 
 <div class="footer">
@@ -120,8 +119,54 @@ function saveLog(t){let old=localStorage.getItem('senseLog')||'';let now=new Dat
 function showLog(){document.getElementById('log').innerHTML=localStorage.getItem('senseLog')||'No event yet.';}
 function clearLog(){localStorage.removeItem('senseLog');showLog();}
 showLog();
-function updateHR(){let v=document.getElementById('slider').value;document.getElementById('hr').innerText=v;document.getElementById('stress').innerText=v>110?'High':v>90?'Medium':'Normal';}
-function checkStress(){let v=+document.getElementById('slider').value;let msg=v>110?'High stress. Sit down, breathe slowly, drink water.':v>90?'Medium stress. Take rest and deep breath.':'Normal. You are fine, Warrior.';document.getElementById('stressResult').innerText=msg;saveLog('Stress check: '+v+' bpm');}
+
+async function autoStress(){
+let btn=document.getElementById('stressBtn'),msg=document.getElementById('stressResult');
+btn.disabled=true;btn.innerText='Detecting... Keep Finger Still';
+msg.innerText='Cover back camera and flash fully with fingertip...';
+try{
+let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+let track=stream.getVideoTracks()[0];
+try{await track.applyConstraints({advanced:[{torch:true}]});}catch(e){}
+let video=document.getElementById('cam');video.srcObject=stream;await video.play();
+let cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let samples=[],start=Date.now();
+let timer=setInterval(function(){
+ctx.drawImage(video,0,0,60,60);
+let d=ctx.getImageData(0,0,60,60).data,red=0,n=0;
+for(let i=0;i<d.length;i+=16){red+=d[i];n++;}
+red=red/n;samples.push({t:Date.now(),v:red});
+document.getElementById('signal').innerText=red>80?'Good':'Weak';
+let sec=Math.round((Date.now()-start)/1000);
+msg.innerText='Detecting... '+sec+' / 20 sec. Keep finger still.';
+if(sec>=20){
+clearInterval(timer);stream.getTracks().forEach(t=>t.stop());
+let vals=samples.map(s=>s.v),avg=vals.reduce((a,b)=>a+b,0)/vals.length;
+let peaks=[];
+for(let i=2;i<samples.length-2;i++){
+if(samples[i].v>avg && samples[i].v>=samples[i-1].v && samples[i].v>=samples[i+1].v){
+if(!peaks.length || samples[i].t-peaks[peaks.length-1]>400)peaks.push(samples[i].t);
+}}
+if(peaks.length>5){
+let gaps=[];for(let i=1;i<peaks.length;i++)gaps.push(peaks[i]-peaks[i-1]);
+let bpm=Math.round(60000/(gaps.reduce((a,b)=>a+b,0)/gaps.length));
+if(bpm>=40 && bpm<=160){
+document.getElementById('hr').innerText=bpm;
+let level=bpm>110?'High':bpm>90?'Medium':'Normal';
+document.getElementById('stress').innerText=level;
+msg.innerText=level=='High'?'High stress detected. Sit down, breathe slowly, drink water.':level=='Medium'?'Medium stress detected. Take rest and deep breath.':'Normal. You are fine, Warrior.';
+saveLog('Auto stress: '+bpm+' bpm, '+level);
+}else{msg.innerText='Reading not clear. Try again, cover camera fully.';}
+}else{msg.innerText='Signal weak. Cover camera and flash fully, keep still, try again.';}
+btn.disabled=false;btn.innerText='Start Auto Detect';
+}
+},100);
+}catch(e){
+msg.innerText='Camera permission denied. Allow camera and try again.';
+btn.disabled=false;btn.innerText='Start Auto Detect';
+}
+}
+
 function getLocation(){navigator.geolocation.getCurrentPosition(function(p){myLat=p.coords.latitude;myLon=p.coords.longitude;document.getElementById('loc').innerHTML='Lat: '+myLat+'<br>Lon: '+myLon+'<br><a target="_blank" href="https://maps.google.com/?q='+myLat+','+myLon+'"><b>Open in Maps</b></a>';saveLog('Location checked');},function(){document.getElementById('loc').innerText='Location permission denied.';});}
 function shareLocation(){if(!myLat){alert('First get location');return;}let text='I need help. My location: https://maps.google.com/?q='+myLat+','+myLon;window.open('https://wa.me/?text='+encodeURIComponent(text));}
 function sos(){document.getElementById('sosResult').innerText='SOS ready. Call 112 or share location.';saveLog('SOS pressed');if(confirm('Call 112 now?'))location.href='tel:112';}
