@@ -1,141 +1,184 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KavachVerse V8.0 Ultimate</title>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:sans-serif;background:linear-gradient(#FF9933,#fff 50%,#138808);min-height:100vh}
-#banner{display:none;text-align:center;background:#fff}
-#banner img{width:100%;max-height:240px;object-fit:contain}
-.drop{position:fixed;top:-60px;font-size:42px;animation:fall 4s linear infinite;z-index:9;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.switch{text-align:center;padding:6px;background:#ffffffaa}
-.layout{display:flex;width:100%}
-.menu{width:34%;padding:10px}
-.menu a,.menu summary{display:block;background:#000080;color:#fff;padding:11px;margin:7px 0;border-radius:10px;text-decoration:none;font-weight:bold;font-size:14px;cursor:pointer;list-style:none}
-.menu details a{background:#fff;color:#000080;margin-left:12px;border:2px solid #000080}
-.main{width:66%;text-align:center;overflow:hidden}
-h1{color:#000080;font-size:clamp(24px,4vw,54px);text-shadow:2px 2px #fff;margin:8px}
-#launch{font-weight:bold;color:#000080}
-.strip{overflow:hidden;white-space:nowrap;background:#00000022;padding:8px 0}
-.track{display:inline-block;animation:rl 35s linear infinite}
-.track2{display:inline-block;animation:lr 35s linear infinite}
-@keyframes rl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes lr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.logo{display:inline-block;width:104px;text-align:center;vertical-align:top;text-decoration:none;margin:0 3px}
-.logo img{width:66px;height:66px;object-fit:contain;background:#fff;border-radius:50%;border:2px solid #C9A227}
-.logo span{display:block;white-space:normal;background:#fff;color:#000080;font-size:10px;font-weight:bold;border-radius:12px;padding:3px 2px;margin-top:3px;min-height:28px}
-.mandalaWrap{position:relative;width:min(62vw,340px);height:min(62vw,340px);margin:10px auto}
-.mandala{width:100%;height:100%;object-fit:cover;border-radius:50%;animation:spin 45s linear infinite;box-shadow:0 0 25px #00008088}
-.centerLogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42%;height:42%;object-fit:contain;background:#fff;border-radius:50%;border:3px solid #C9A227}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,Arial,sans-serif;background:linear-gradient(#ff9933,#fff 45%,#138808);color:#000080;text-align:center}
+a{color:inherit;text-decoration:none}
+header{padding:20px 14px}
+h1{font-size:clamp(28px,7vw,54px);margin:6px;text-shadow:2px 2px #fff}
+.script{font-family:'Great Vibes',cursive;font-size:44px;color:#000080}
+.mandalaWrap{position:relative;width:min(82vw,340px);height:min(82vw,340px);margin:16px auto}
+.mandala{width:100%;height:100%;object-fit:cover;border-radius:50%;animation:spin 45s linear infinite;box-shadow:0 0 25px #0008}
+.centerLogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;height:46%;object-fit:contain}
 @keyframes spin{to{transform:rotate(360deg)}}
-#count{text-align:center;font-weight:bold;color:#000080;padding:12px;background:#ffffff88}
-footer{text-align:center;background:#0B1D3A;color:#fff;padding:16px;font-size:13px;line-height:1.7;border-top:2px solid #C9A227}
-footer a{color:#C9A227}
-@media(min-width:900px){.menu{width:24%}.main{width:76%}.logo{width:128px}.logo img{width:84px;height:84px}.logo span{font-size:12px}}
-@media(min-width:1600px){body{font-size:22px}.menu a,.menu summary{font-size:22px;padding:18px}.logo{width:170px}.logo img{width:115px;height:115px}.logo span{font-size:16px}.mandalaWrap{width:520px;height:520px}}
-</style></head><body>
-<div id="banner"><img id="bannerImg"><br>
-<button onclick="document.getElementById('anthem').play()">▶ Play Anthem</button></div>
-<audio id="anthem" src="https://kavachverse-library.github.io/kavachverse-library-har-kitab-saath/assets/audio/national-anthem.mp3"></audio>
-<div class="switch">Banner:
-<button onclick="setMode('auto')">Auto</button>
-<button onclick="setMode('on')">On</button>
-<button onclick="setMode('off')">Off</button> <span id="mode"></span></div>
-<div class="layout">
+.mitra{display:block;max-width:540px;margin:12px auto;background:#000080;color:#fff;border:3px solid #ffd76a;border-radius:18px;padding:16px}
+.mitra img{width:92px;height:92px;object-fit:contain;background:#fff;border-radius:50%}
+.btn{display:inline-block;margin:7px;padding:13px 19px;border-radius:999px;background:#d90429;color:#fff;font-weight:800}
+.btn.blue{background:#000080}.btn.green{background:#138808}
+section{max-width:1100px;margin:auto;padding:22px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:#ffffffdd;border:2px solid #000080;border-radius:16px;padding:16px 10px;min-height:155px}
+.card img{width:80px;height:80px;object-fit:contain}
+.card b{display:block;margin-top:8px;font-size:14px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:8px}
+.strip a{flex:0 0 auto;background:#d90429;color:#fff;padding:11px 16px;border-radius:999px;font-weight:700}
+.warn{background:#fff3cd;border:2px solid #d90429;border-radius:14px;padding:14px;line-height:1.7;font-size:14px}
+footer{background:#000080;color:#fff;padding:28px 16px;line-height:1.9;font-size:14px}
+footer a{color:#ffd76a;margin:0 6px}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+.menu a{background:#000080;color:#fff;padding:10px 15px;border-radius:10px;font-weight:700}
+</style>
+</head>
+<body>
+<section style="position:sticky;top:0;z-index:99;background:#000080;padding:10px">
+<div class="strip">
+<a href="sos-kavach.html">🆘 SOS</a>
+<a href="compass.html">🧭 Compass</a>
+<a href="maa-kavach.html">Maa</a>
+<a href="jeev-kavach.html">Jeev</a>
+<a href="sense-shield.html">Sense Shield</a>
+<a href="van-kavach.html">Van</a>
+<a href="rakt-kavach.html">Rakt</a>
+<a href="earthquake-kavach.html">Earthquake</a>
+<a href="kavachverse-antivirus.html">Antivirus Scan</a>
+<a href="mitra.html">🎙 Mitra Voice</a>
+<a href="library-kavach.html">Library</a>
+<a href="contact.html">Contact Us</a>
+<a href="disclaimer.html">Disclaimer</a>
+<a href="legal-kavach.html">IPC / BNS</a>
+</div>
+</section>
+<header>
 <div class="menu">
-<details><summary>👁 Vision ▾</summary><a href="#">Our Vision</a><a href="#">Our Mission</a></details>
-<details><summary>🔐 Admin Login ▾</summary><a href="admin-login.html">Admin Login</a><a href="#">Short Stories</a><a href="#">Poems</a></details>
-<details><summary>👤 Member Login ▾</summary><a href="member-login.html">Member Login</a><a href="#">Short Stories</a><a href="#">Poems</a></details>
-<details><summary>Developer, Designer & Credits ▾</summary>
-<a href="#">Developer Page</a><a href="munazza-logos.html">Logo Designer Page</a>
-<a href="#">Credit Page<br>Prahlad Prasad Tantry</a></details>
-<details><summary>📱 Apps ▾</summary><a href="app/app-home.html">All apps under one roof</a></details>
-<details><summary>🛡 Kavachs ▾</summary><a href="#">All 22 Kavachs under one roof</a></details>
-<details><summary>⌨ Keyboards ▾</summary><a href="#">All 8 keyboards under one roof</a></details>
-<details><summary>📘 SOP ▾</summary><a href="sop.html">SOP For Users</a></details>
-<details><summary>📺 TV Cast ▾</summary><a href="#">Open in TV Web Browser</a><a href="#">Cast Help</a></details>
+<a href="app-home.html">Apps</a>
+<a href="member-login.html">Member Login</a>
+<a href="developer.html">Developer</a>
+<a href="munazza-logos.html">Logo Designer</a>
+<a href="sop.html">SOP</a>
+<a href="mitra.html">Kavach Mitra</a>
 </div>
-<div class="main">
 <h1>KavachVerse<br>V8.0 Ultimate</h1>
-<div id="launch"></div>
-<div class="strip"><div class="track" id="strip1"></div></div>
+<div><b>Har Yatra Surakshit, Har Kitab Saath</b><br>Made in India, For The World</div>
+<div id="launch" style="font-weight:800;margin-top:8px"></div>
 <div class="mandalaWrap">
-<img class="mandala" src="assets/logos/mandala.png">
-<img class="centerLogo" src="assets/logos/kavachverse-v8-ultimate.jpg">
+<img class="mandala" src="assets/logos/mandala.png" alt="Mandala">
+<img class="centerLogo" src="assets/logos/kavachverse-v8-ultimate.jpg" alt="KavachVerse">
 </div>
-<div class="strip"><div class="track" id="strip2"></div></div>
-<div class="strip"><div class="track2" id="strip3"></div></div>
-</div></div>
-<div id="count">👁 Total Visitors: <span id="countPill">...</span> &nbsp; ⬇ App Downloads: <span id="dlCount">...</span></div>
+<a class="mitra" href="mitra.html">
+<img src="assets/logos/mitra.png" alt="Kavach Mitra">
+<div class="script" style="color:#ffd76a">Kavach Mitra</div>
+<div>Stuck anywhere? Tap here. Mitra will guide you.</div>
+</a>
+<a class="btn" href="app-home.html">Open KavachVerse</a>
+<a class="btn blue" href="https://github.com/kavachverse-library/kavachverse-v8/releases/tag/v8.0-ultimate">Download V8.0 Source Release</a>
+<a class="btn green" href="member-login.html">Member Login</a>
+</header>
+
+<section>
+<div class="script">Important Kavachs</div>
+<div class="strip">
+<a href="sos-kavach.html">SOS</a><a href="sense-shield.html">Sense Shield</a><a href="van-kavach.html">Van</a><a href="maa-kavach.html">Maa</a><a href="jeev-kavach.html">Jeev</a><a href="rakt-kavach.html">Rakt</a><a href="earthquake-kavach.html">Earthquake</a><a href="library-kavach.html">Library</a>
+</div>
+</section>
+
+<section><div class="script">All 22 Kavachs</div><div class="grid" id="kavachs"></div></section>
+
+<section>
+<div class="script">Library</div>
+<a class="card" style="display:block" href="library-kavach.html">
+<img src="assets/logos/library.png" alt="Library"><b>Har Kitab Saath</b><span>Library in 107 Languages</span>
+</a>
+</section>
+
+<section><div class="script">All 8 Keyboards</div><div class="grid" id="keyboards"></div></section>
+
+<section>
+<div class="script">More</div>
+<div class="grid">
+<a class="card" href="sop.html"><b>SOP</b></a>
+<a class="card" href="developer.html"><b>Developer, Designer & Credits</b></a>
+<a class="card" href="munazza-logos.html"><b>Logo Designer Page</b></a>
+<a class="card" href="prahlad-prasad-tantry.html"><b>Prahlad Prasad Tantry</b></a>
+<a class="card" href="compass.html"><b>Compass</b></a>
+<a class="card" href="demo.html"><b>Demo</b></a>
+<a class="card" href="splash.html"><b>Splash</b></a>
+<a class="card" href="credits.html"><b>Credits</b></a>
+</div>
+<p class="warn"><b>Common Disclaimer:</b> KavachVerse gives safety support and guidance. In emergency, first call official emergency services. Medical, disaster, blood, travel and legal decisions must follow authorised professionals and official sources.</p>
+</section>
+
 <footer>
 <b>KavachVerse V8.0 Ultimate</b><br>
 Har Yatra Surakshit, Har Kitab Saath<br>
 Founder & Developer: © Satish Puthran<br>
 Logo Designed And Copyrighted By: © Munazza Khan<br>
-Main Email: kitabverse.library@gmail.com<br>
+Main Email: kitabasverse.library@gmail.com<br>
 Rakt Kavach Email: info.raktkavach@gmail.com<br>
-Made In 🇮🇳 For ❤️ Across The 🌍 Designed On Github<br>
+Made In India For The World, Designed On GitHub<br>
 Security Powered By Google Firebase<br>
-<a href="#">Privacy</a> | <a href="#">Terms</a> |
-<a href="splash.html">Back to Splash</a> • <a href="munazza-logos.html">Logos</a><br>
+<a href="disclaimer.html">Disclaimer</a> |
+<a href="sop.html">SOP</a> |
+<a href="splash.html">Back to Splash</a> |
+<a href="munazza-logos.html">Logos</a><br>
 © 2026 KavachVerse. All Rights Reserved.
 </footer>
+
 <script>
-var L="assets/logos/";
-var kavach=[
-["KavachVerse","kavachverse-main-logo.png","app/app-home.html"],
-["Sense Shield","senseshield.png","#"],["Van Kavach","vankavach.png","van-kavach.html"],
-["KavachVerse Library","library.png","https://kavachverse-library.github.io/kavachverse-library-har-kitab-saath/"],
-["Kavach Mitra","mitra.png","#"],["Maa Kavach","maakavach.png","maa-kavach.html"],
+const L="assets/logos/";
+const kavachs=[
+["KavachVerse","kavachverse-main-logo.png","app-home.html"],
+["Sense Shield","senseshield.png","sense-shield.html"],
+["Van Kavach","vankavach.png","van-kavach.html"],
+["KavachVerse Library","library.png","library-kavach.html"],
+["Kavach Mitra","mitra.png","mitra.html"],
+["Maa Kavach","maakavach.png","maa-kavach.html"],
 ["Jeev Kavach","jeevkavach.png","jeev-kavach.html"],
 ["Earthquake Kavach","earthquake.png","earthquake-kavach.html"],
 ["Volcano Kavach","volcano.png","volcano-kavach.html"],
-["Flood Kavach","flood-kavach.png","flood-kavach.html"],
-["Fire Kavach","fire-kavach.png","fire-kavach.html"],
-["Health Kavach","health-kavach.png","health-kavach.html"],
-["Cyclone Kavach","cyclone-kavach.png","cyclone-kavach.html"],
-["Heatwave Kavach","heatwave-kavach.png","heatwave-kavach.html"],
-["Landslide Kavach","landslide-kavach.png","landslide-kavach.html"],
+["Flood Kavach","flood.png","flood-kavach.html"],
+["Fire Kavach","fire.png","fire-kavach.html"],
+["Health Kavach","health.png","health-kavach.html"],
+["Cyclone Kavach","cyclone.png","cyclone-kavach.html"],
+["Heatwave Kavach","heatwave.png","heatwave-kavach.html"],
+["Landslide Kavach","landslide.png","landslide-kavach.html"],
 ["Cyber / Scam Kavach","cyber.png","cyber-kavach.html"],
 ["SOS / Travel Kavach","sos-travel-kavach.png","sos-kavach.html"],
-["Stri Kavach","stri-kavach.png","#"],["Forest Fire Kavach","forest-fire-kavach.png","#"],
-["Road Safety Kavach","road-safety-kavach.png","#"],
-["Lightning Kavach","lightning-kavach.png","#"],["Rakt Kavach","rakt-kavach-logo.png","#"]];
-var keys=[
+["Stri Kavach","stri-kavach.png","stri-kavach.html"],
+["Forest Fire Kavach","forest-fire-kavach.png","forest-fire-kavach.html"],
+["Road Safety Kavach","road-safety-kavach.png","road-safety-kavach.html"],
+["Lightning Kavach","lightning-kavach.png","lightning-kavach.html"],
+["Rakt Kavach","rakt-kavach-logo.png","rakt-kavach.html"]
+];
+const keyboards=[
 ["Tulu Tigalari Keyboard","tulu-tigalari-keyboard.png","tulu-tigalari-keyboard.html"],
-["Tulu Kannada Keyboard","tulu-kannada-script.png","tulu-kannada-script-keyboard.html"],
+["Tulu Kannada Script","tulu-kannada-script.png","tulu-kannada-script-keyboard.html"],
 ["Tulu Roman Keyboard","tulu-roman-keyboard.png","tulu-roman-keyboard.html"],
 ["Kannada Keyboard","kannada-keyboard.png","kannada-keyboard.html"],
-["National Keyboard","national-keyboard-logo.png","#"],
-["International Keyboard","international-keyboard-logo.png","#"],
-["Braille + Sign Language Keyboard","braille-sign-language-keyboard-logo.png","#"],
-["Hand Sign Language Keyboard","hand-sign-language-keyboard.png","#"]];
+["National Keyboard","national-keyboard-logo.png","national-keyboard.html"],
+["International Keyboard","international-keyboard-logo.png","international-keyboard.html"],
+["Braille + Sign Language Keyboard","braille-sign-language-keyboard-logo.png","braille-sign-keyboard.html"],
+["Hand Sign Language Keyboard","hand-sign-language-keyboard.png","modules/sign-keyboard/index.html"]
+];
 function fill(id,arr){
-var h=arr.map(function(x){
-var click=x[2]==="#"?' onclick="alert(\''+x[0]+' - linking once all done\');return false"':"";
-return '<a class="logo" href="'+x[2]+'"'+click+'><img src="'+L+x[1]+'"><span>'+x[0]+'</span></a>'}).join("");
-document.getElementById(id).innerHTML=h+h;
+document.getElementById(id).innerHTML=arr.map(x=>
+`<a class="card" href="${x[2]}"><img src="${L+x[1]}" alt="${x[0]}" onerror="this.style.display='none'"><b>${x[0]}</b></a>`
+).join("");
 }
-fill("strip1",kavach.slice(0,11));fill("strip2",kavach.slice(11,22));fill("strip3",keys);
-var launch=new Date("2027-01-26T00:00:00");
-function tick(){var d=launch-new Date();if(d<0)d=0;
-document.getElementById("launch").textContent="🚀 Launch in "+Math.floor(d/86400000)+" days";}
+fill("kavachs",kavachs);
+fill("keyboards",keyboards);
+const launch=new Date("2027-01-26T00:00:00");
+function tick(){
+const d=launch-new Date();
+document.getElementById("launch").textContent=d>0?"Launch in "+Math.floor(d/86400000)+" days":"KavachVerse V8.0 Ultimate Launched";
+}
 tick();setInterval(tick,60000);
-var F="https://kavachverse-library.github.io/kavachverse-library-har-kitab-saath/assets/flags/";
-var banners={"01-26":"republic-day.png","08-15":"independence-day.png","09-18":"tulu-day.png","10-08":"iaf-flag.png","11-01":"karnataka-rajyotsava.png"};
-function showBanner(){
-var mode=localStorage.getItem("kvBannerMode")||"auto";
-document.getElementById("mode").textContent="("+mode+")";
-var d=new Date(),k=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-var show=(mode==="on")||(mode==="auto"&&banners[k]);
-document.getElementById("bannerImg").src=F+(banners[k]||"republic-day.png");
-document.getElementById("banner").style.display=show?"block":"none";
-document.querySelectorAll(".drop").forEach(function(e){e.remove()});
-if(show){for(var i=0;i<12;i++){var s=document.createElement("span");s.className="drop";s.textContent="🇮🇳";s.style.left=(i*8)+"%";s.style.animationDelay=(i*0.4)+"s";document.body.appendChild(s);}}
-}
-function setMode(m){localStorage.setItem("kvBannerMode",m);showBanner();}
-showBanner();
-</script></body></html>
+</script>
+</body>
+</html>
