@@ -1,81 +1,107 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Earthquake Kavach | KavachVerse</title>
-<link rel="stylesheet" href="css/fonts.css">
-<style>body{font-family:system-ui;margin:0;padding:16px;background:#FFF8F0} .card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)} .btn{padding:10px 14px;border-radius:999px;border:1px solid #ddd;background:#111;color:#fff;cursor:pointer;margin:4px} .btn2{background:#fff;color:#111} .red{background:#D32F2F;color:#fff} .amber{background:#F57C00;color:#fff} .green{background:#388E3C;color:#fff} .script-tutg{font-family:'KavachTigalari',sans-serif;line-height:1.75}</style>
-</head>
-<body data-page="mitra" data-shield="earthquake" data-default-lang="en">
-<a href="index.html">← Home</a> | <a href="mitra.html">Mitra</a> | <a href="volcano-kavach.html">🌋 Volcano Kavach</a>
-<h1>🌍 Earthquake Kavach</h1>
-<p><b>Disclaimer:</b> Automated feeds are informational with timestamps. Do NOT replace official NCS, NDMA, or local disaster authority orders.</p>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earthquake Kavach | KavachVerse V8.0 Ultimate</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;text-align:center;background:linear-gradient(180deg,#FF9933 0%,#ffffff 48%,#138808 100%);min-height:100vh;color:#111;display:flex;flex-direction:column}
+h1{font-family:'Great Vibes',cursive;font-size:clamp(34px,9vw,52px);color:#7a1f00;margin:18px 8px 4px;white-space:nowrap}
+.sub{font-family:'Great Vibes',cursive;font-size:44px;line-height:1.1;margin:0 10px;color:#7a1f00}
+.sub small{display:block;font-family:Arial,sans-serif;font-size:19px;font-weight:800;color:#111}
+.mandala-wrap{position:relative;width:min(520px,92vw);height:min(520px,92vw);margin:14px auto}
+.mandala{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;mix-blend-mode:multiply;animation:spin 40s linear infinite}
+.center-logo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(240px,58vw);height:min(240px,58vw);object-fit:contain;border-radius:50%;background:#fff;padding:8px;box-shadow:0 4px 18px #0006}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tap{font-weight:800;background:#c40000;color:#fff;display:inline-block;align-self:center;text-decoration:none;padding:12px 22px;border-radius:999px;margin:6px;font-size:18px;border:0;cursor:pointer}
+.card{background:#ffffffee;max-width:760px;width:92%;margin:14px auto;padding:16px;border-radius:16px;text-align:left;box-shadow:0 4px 18px #0003}
+.event{border-left:6px solid #c40000;background:#fff7ed;padding:12px;margin:10px 0;border-radius:10px}
+.small{font-size:13px;opacity:.85}
+.ncs{background:#166534}
+footer{background:#04101f;color:#fff;text-align:center;padding:22px 12px;line-height:1.8;font-size:14px;margin-top:auto}
+footer a{color:#ffd400}
+</style></head>
+<body>
+<h1>KavachVerse V8.0 Ultimate</h1>
+<p class="sub">Earthquake Kavach<small>Detect • Alert • Stay Safe</small></p>
 
-<div class="card">
-  <h3>📡 Live Tremor Summary</h3>
-  <p id="lastUpdated">Last Updated: Loading...</p>
-  <p id="locationLabel">Location: Detecting GPS...</p>
-  <label>District fallback: <select id="districtSelect"><option value="">Use GPS</option><option>Mangaluru</option><option>Dakshina Kannada</option><option>Puttur</option><option>Sullia</option><option>Belthangady</option><option>Udupi</option><option>Kodagu</option><option>Mumbai</option><option>Delhi</option><option>Guwahati</option></select></label>
-  <div id="eqList">Loading USGS + NCS...</div>
-  <button class="btn" onclick="speakSummary()">🔊 Speak Summary</button>
-  <button class="btn btn2" onclick="loadEQ()">↻ Refresh</button>
+<div class="mandala-wrap">
+<img class="mandala" src="assets/logos/mandala.png" alt="">
+<a href="#live" onclick="openKavach()">
+<img class="center-logo" src="assets/logos/earthquake.png" alt="Open Earthquake Kavach">
+</a>
 </div>
 
-<div class="card">
-  <h3>🛡️ Offline SOP — Drop, Cover, Hold On</h3>
-  <div id="sopCards">Loading SOP...</div>
+<button class="tap" onclick="openKavach()">Tap To Open</button>
+<button class="tap" style="background:#7a1f00" onclick="getGPS()">Use My GPS</button>
+
+<div class="card" id="live">
+<h2>Live India Earthquake Check</h2>
+<p class="small">Sources: EMSC, USGS, and official NCS India. District is auto-detected from source only. No district fallback.</p>
+<p id="gps" class="small">GPS not taken yet. India events will still show.</p>
+<div id="status">Tap To Open to check last 24 hours, M2.5+ in India region.</div>
+<div id="list"></div>
+<a class="tap ncs" href="https://seismo.gov.in" target="_blank" rel="noopener">Check Official NCS India</a>
+<h3>If Shaking Is Felt</h3>
+<p>Drop, Cover, Hold On. Stay away from glass. After shaking stops, move to open area. Do not use lift. Emergency: 112.</p>
 </div>
 
-<div class="card">
-  <h3>🆘 107-Language SOS Composer</h3>
-  <p>Pre-filled with GPS. Edit → Copy → Share to family / rescue.</p>
-  <div data-kavach-editor data-page="mitra" data-shield="earthquake">
-    <div data-lang-picker></div>
-    <p data-lang-label>English</p>
-    <textarea data-lang-editor id="sosBox" rows="6" style="width:100%;padding:12px;border-radius:12px;line-height:1.75;">SOS! I need help! Earthquake! I am safe / I need rescue. My location:</textarea>
-    <div data-char-pad style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;"></div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;">
-      <button class="btn" data-action="edit-lock">✏️ Edit</button>
-      <button class="btn" data-action="copy">📋 Copy</button>
-      <button class="btn btn2" data-action="copy-tag">🏷️ Copy + Tag</button>
-      <button class="btn btn2" data-action="copy-bilingual">🌐 Copy Bilingual</button>
-      <button class="btn btn2" data-action="paste">📥 Paste</button>
-      <button class="btn btn2" data-action="delete-selection">⌫ Delete</button>
-      <button class="btn btn2" data-action="clear-all">🗑️ Clear All</button>
-      <button class="btn btn2" data-action="undo">↩️ Undo</button>
-    </div>
-  </div>
-</div>
+<footer>
+Founder & Developer: © Satish Puthran<br>
+Logo Designed And Copyrighted By: © Munazza Khan<br>
+Main Email: <a href="mailto:kitabverse.library@gmail.com">kitabverse.library@gmail.com</a><br>
+Earthquake Kavach Email: <a href="mailto:info.earthquakekavach@gmail.com">info.earthquakekavach@gmail.com</a><br>
+Made In 🇮🇳 For ❤️ Across The 🌍 Designed On GitHub<br>
+Security Powered By Google Firebase<br>
+© 2026 KavachVerse. All Rights Reserved.<br>
+<span class="small">Disclaimer: Information tool only. Not a replacement for NCS, IMD, NDMA or emergency services. Small events may be delayed or missing in feeds.</span>
+</footer>
 
-<script src="js/mitra/load-languages.js"></script>
-<script src="js/mitra/knda-to-tigalari.js"></script>
-<script src="js/mitra/lang-editor.js"></script>
-<script src="js/mitra/geo-hazards.js"></script>
 <script>
-let lastSummary = 'No earthquake data yet.';
-async function loadEQ(){
-  const sel = document.getElementById('districtSelect').value;
-  let loc = await KavachGeo.getLocation();
-  if(sel){ const d = KavachGeo.districtCoords(sel); if(d){ loc={lat:d.lat, lon:d.lon, source:'district:'+d.label}; } }
-  document.getElementById('locationLabel').textContent = `Location: ${loc.lat.toFixed(4)}, ${loc.lon.toFixed(4)} (${loc.source})`;
-  const data = await KavachGeo.getEarthquakeWithDistance(loc.lat, loc.lon);
-  document.getElementById('lastUpdated').textContent = `Last Updated: ${data.fetchedAtIST || 'Offline - using cached'} ${data.offline ? '• OFFLINE MODE' : '• ONLINE'}`;
-  const box = document.getElementById('sosBox');
-  if(box && !box.dataset.gpsAdded){ box.value += ` ${loc.lat.toFixed(4)}, ${loc.lon.toFixed(4)}`; box.dataset.gpsAdded='1'; }
-  if(!data.events.length){ document.getElementById('eqList').innerHTML = '<p>No M2.5+ events in India region in last 24h. Showing offline SOP.</p>'; lastSummary='No earthquake in India region in last 24 hours.'; return; }
-  lastSummary = `Nearest: ${data.events[0].place}, Magnitude ${data.events[0].magnitude}, ${data.events[0].distanceKm} km away, ${data.events[0].severity}.`;
-  document.getElementById('eqList').innerHTML = data.events.slice(0,8).map(ev=>`
-    <div class="card" style="border-left:6px solid ${KavachGeo.severityColor(ev.severity)}">
-      <b>${ev.severity} • M${ev.magnitude} • ${ev.distanceKm} km away</b><br>${ev.place}<br>Depth: ${ev.depth} km • ${ev.timeIST}<br><small>${ev.source} • ${ev.review}</small>
-    </div>`).join('');
+const box=document.getElementById('status'),list=document.getElementById('list');
+let userLat=null,userLon=null;
+function ist(t){return new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST'}
+function getGPS(){
+ if(!navigator.geolocation){document.getElementById('gps').textContent='GPS not supported.';return}
+ navigator.geolocation.getCurrentPosition(p=>{
+  userLat=p.coords.latitude;userLon=p.coords.longitude;
+  document.getElementById('gps').textContent=`GPS: ${userLat.toFixed(4)}, ${userLon.toFixed(4)}`;
+  openKavach();
+ },()=>{document.getElementById('gps').textContent='GPS denied. India events will still show.';openKavach()},
+ {enableHighAccuracy:true,timeout:10000});
 }
-async function loadSOP(){
-  try{
-    const r = await fetch('data/mitra/hazard-sop.json'); const j = await r.json();
-    document.getElementById('sopCards').innerHTML = j.earthquake.map(c=>`
-      <div class="card"><b>${c.key}</b><p>${c.en}</p><p>${c.kn}</p><p>${c.tul_knda}</p><p class="script-tutg">${c.tul_tutg_auto||''}</p></div>`).join('');
-  }catch(e){ document.getElementById('sopCards').textContent='Offline SOP loading...'; }
+function dist(lat,lon){
+ if(userLat===null)return'';
+ const R=6371,a=Math.sin((lat-userLat)*Math.PI/360)**2+Math.cos(userLat*Math.PI/180)*Math.cos(lat*Math.PI/180)*Math.sin((lon-userLon)*Math.PI/360)**2;
+ return ' • '+Math.round(R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)))+' km from your GPS';
 }
-function speakSummary(){ const u = new SpeechSynthesisUtterance(lastSummary); u.lang='en-IN'; speechSynthesis.speak(u); }
-loadEQ(); loadSOP();
-document.getElementById('districtSelect').addEventListener('change', loadEQ);
+function show(e){
+ const district=''; // empty fallback, auto-detect from source only
+ list.innerHTML+=`<div class="event"><b>M${e.mag}</b> ${e.place||district}<br>${ist(e.time)}<br>Depth: ${e.depth} km • Source: ${e.source}<br><span class="small">${e.lat}, ${e.lon}${dist(e.lat,e.lon)}</span></div>`;
+}
+async function getEMSC(){
+ const s=new Date(Date.now()-864e5).toISOString(),e=new Date().toISOString();
+ const r=await fetch(`https://www.seismicportal.eu/fdsnws/event/1/query?format=json&start=${s}&end=${e}&minlat=6&maxlat=38&minlon=68&maxlon=98&minmag=2.5&orderby=time`);
+ if(!r.ok)throw 0;const j=await r.json();
+ return(j.features||[]).map(f=>({mag:f.properties.mag,place:f.properties.flynn_region||'',time:f.properties.time,depth:f.properties.depth,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],source:'EMSC'}));
+}
+async function getUSGS(){
+ const s=new Date(Date.now()-864e5).toISOString(),e=new Date().toISOString();
+ const r=await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=${s}&endtime=${e}&minlatitude=6&maxlatitude=38&minlongitude=68&maxlongitude=98&minmagnitude=2.5&orderby=time`);
+ if(!r.ok)throw 0;const j=await r.json();
+ return(j.features||[]).map(f=>({mag:f.properties.mag,place:f.properties.place||'',time:f.properties.time,depth:f.geometry.coordinates[2],lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],source:'USGS'}));
+}
+async function openKavach(){
+ box.textContent='Checking EMSC + USGS...';list.innerHTML='';
+ let all=[],err=0;
+ for(const fn of[getEMSC,getUSGS]){try{all=all.concat(await fn())}catch(e){err++}}
+ all.sort((a,b)=>new Date(b.time)-new Date(a.time));
+ const seen=new Set();all=all.filter(e=>{const k=e.mag+'_'+Math.round(new Date(e.time)/60000);return seen.has(k)?false:(seen.add(k),true)});
+ if(all.length){box.innerHTML=`<b>${all.length} event(s) found</b> in last 24h.`;all.forEach(show)}
+ else box.innerHTML='No events found in EMSC/USGS feed in last 24h. Small India events may still be listed by NCS.';
+ if(err)box.innerHTML+='<br><span class="small">One feed could not load. Check NCS.</span>';
+ document.getElementById('live').scrollIntoView({behavior:'smooth'});
+}
 </script>
 </body></html>
