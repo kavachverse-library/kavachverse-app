@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakt Kavach | KavachVerse V8.0 Ultimate</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#111}
+header{background:#071a3a;color:#fff;text-align:center;padding:18px 12px}
+header img{width:150px;height:150px;object-fit:contain;background:#fff;border-radius:18px;padding:6px}
+header h1{margin:10px 0 4px;font-size:30px}header p{margin:4px 0;color:#dbe7ff}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#061a33;position:sticky;top:0;z-index:10;justify-content:flex-start}
+.quick a{flex:0 0 auto;text-decoration:none;background:#071a3a;color:#fff;padding:11px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.back-home{text-align:center;padding:14px;background:#061a33}
+.back-home a{display:inline-block;background:#ffd400;color:#111;font-weight:800;text-decoration:none;padding:12px 26px;border-radius:999px;font-size:17px}
+.quick a.red{background:#c40000}.quick a.active{background:#c40000}
+.wrap{max-width:900px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 3px 14px #0001}
+.card h2{margin-top:0;color:#071a3a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.linkcard{border:2px solid #e3e9f5;border-radius:16px;padding:16px;text-decoration:none;color:#111;background:#fbfcff}
+.linkcard b{font-size:18px;color:#071a3a}
+label{display:block;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #bfc9dc;border-radius:12px;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:#c40000;color:#fff;font-size:17px;font-weight:800;margin-top:16px}
+button.navy{background:#071a3a}button.green{background:#128c4a}
+.result{white-space:pre-wrap;background:#f1f5ff;border-radius:14px;padding:14px;margin-top:14px;line-height:1.6}
+.small{font-size:13px;color:#555;line-height:1.6}
+footer{background:#071a3a;color:#fff;text-align:center;padding:22px 12px;line-height:1.8}
+footer a{color:#ffd54d}
+.card,.card p,.card li,.card label{color:#16233a!important}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body{background:#061a33!important;color:#fff!important}
+.main-header{font-family:'Great Vibes',cursive!important;font-size:52px!important;color:#ffd400!important;text-align:center!important;margin:18px 0 8px!important;font-weight:400!important;letter-spacing:1px!important}
+.page-logo{display:block!important;margin:6px auto!important;width:120px!important;height:120px!important;object-fit:contain!important;border-radius:50%!important}
+.page-title{font-family:Arial,sans-serif!important;font-size:26px!important;color:#fff!important;text-align:center!important;margin:4px 0 16px!important;font-weight:700!important}
+footer,.footer{background:#04101f!important;color:#fff!important;text-align:center!important;width:100%!important;padding:22px 12px!important;margin-top:28px!important;box-sizing:border-box!important}
+footer a,.footer a{color:#ffd400!important}
+</style>
+</head>
+<body>
+<header>
+<h1 class="main-header">KavachVerse V8.0 Ultimate</h1>
+<img class="page-logo" src="assets/logos/rakt-kavach-logo.png" alt="Rakt Kavach Logo">
+<p>Global and Offline Blood Grid</p>
+<p>Voluntary Blood Donation Only</p>
+</header>
+
+<div class="back-home"><a href="index.html">← Back To Home</a></div>
+ <nav class="quick">
+<a href="rakt-kavach.html">← Back To Front Page</a>
+<a class="red" href="#">🆘 SOS</a>
+ 
+<a href="#">🤱 Maa Kavach</a>
+<a href="#">👁️ Sense Shield</a>
+<a href="#">🌳 Van Kavach</a>
+</nav>
+
+<div class="wrap">
+<section class="card" style="border:3px solid #c40000;background:#fff5f5">
+<h2 style="color:#c40000">⚠️ STRICT WARNING: NO SELLING, NO MONEY</h2>
+<p><b>Blood donation in Rakt Kavach is voluntary and free only.</b></p>
+<p>Buying, selling, demanding money, UPI, gift, commission or any benefit for blood is strictly prohibited.</p>
+<p>Such act is a punishable offence under the <b>Drugs and Cosmetics Act, 1940, Section 18(c) read with Section 27</b>, Drugs and Cosmetics Rules, 1945, and other applicable national or international laws of the country where the offence is committed.</p>
+<p>As per <b>KavachVerse V8.0 Ultimate SOP and Rules and Regulations</b>, any person crossing this rule will be immediately removed and blocked from KavachVerse, and the matter may be reported to the hospital, blood bank and lawful authorities for action as per law.</p>
+<p><b>No donor, attendant, agent or third person is allowed to use Rakt Kavach for money, business, fraud, harassment or false SOS.</b></p>
+</section>
+<section class="card">
+<h2>Blood Support Links</h2>
+<div class="grid">
+<a class="linkcard" href="#"><b>🤱 Maa Kavach</b><br>Delivery Blood Support</a>
+<a class="linkcard" href="#"><b>👁️ Sense Shield</b><br>Heart Blood Support</a>
+<a class="linkcard" href="#"><b>🌳 Van Kavach</b><br>Animal Attack Blood Support</a>
+</div>
+</section>
+
+<section class="card">
+<h2>Donor Registration</h2>
+<label>Full Name</label><input id="dName" placeholder="Your full name">
+<label>Blood Group</label>
+<select id="dBlood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+<label>Age</label><input id="dAge" type="number" placeholder="18 to 65">
+<label>Gender</label><select id="dGender"><option value="M">Male</option><option value="F">Female</option></select>
+<label>Weight in kg</label><input id="dWeight" type="number" placeholder="Minimum 45 kg">
+<label>City and PIN Code</label><input id="dCity" placeholder="Example: Thane 400601">
+<label>Country</label><input id="dCountry" value="India">
+<label>Last Donation Date</label><input id="dLast" type="date">
+<label>Mobile Number</label><input id="dPhone" type="tel" placeholder="Your mobile number">
+<label><input id="dConsent" type="checkbox" style="width:auto"> I give consent to be contacted for voluntary blood donation.</label>
+<button onclick="registerDonor()">Check Eligibility and Register</button>
+<div id="donorResult" class="result" style="display:none"></div>
+<button class="green" onclick="shareText('donorResult')">Share on WhatsApp</button>
+</section>
+
+<section class="card">
+<h2>Emergency Blood SOS</h2>
+<label>Blood Group Needed</label>
+<select id="sBlood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+<label>Units Needed</label><input id="sUnits" type="number" value="1">
+<label>Hospital Name and City</label><input id="sHospital" placeholder="Hospital, City, PIN">
+<label>Needed By</label><input id="sTime" placeholder="Example: Today 11:00 PM">
+<label>Patient Reference</label><input id="sRef" placeholder="Ward / Bed reference, no private details">
+<label>Attendant Mobile</label><input id="sPhone" type="tel">
+<button onclick="createSOS()">Create Blood SOS Message</button>
+<div id="sosResult" class="result" style="display:none"></div>
+<button class="green" onclick="shareText('sosResult')">Share SOS on WhatsApp</button>
+</section>
+
+<section class="card">
+<h2>Search Registered Donors on This Mobile</h2>
+<label>Select Blood Group</label>
+<select id="searchBlood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+<button class="navy" onclick="searchDonors()">Search Donors</button>
+<div id="searchResult" class="result" style="display:none"></div>
+<p class="small">Privacy: Donor mobile is shown only on this device search. In public SOS message, do not post private medical details. Voluntary donation only. Eligibility final decision is by hospital and blood bank.</p>
+</section>
+</div>
+
+<div class="back-home"><a href="index.html">← Back To Home</a> <a href="rakt-kavach.html">↑ Top</a></div>
+<footer>
+Founder & Developer: © Satish Puthran<br>
+Logo Designed And Copyrighted By: © Munazza Khan<br>
+Main Email: <a href="mailto:kitabverse.library@gmail.com">kitabverse.library@gmail.com</a><br>
+Rakt Kavach Email: <a href="mailto:info.raktkavach@gmail.com">info.raktkavach@gmail.com</a><br>
+Made In 🇮🇳 For ❤️ Across The 🌍 Designed On Github<br>
+Security Powered By Google Firebase<br>
+© 2026 KavachVerse. All Rights Reserved.
+</footer>
+<!-- JS FROZEN: Do not edit small lines. HTML changes only above this line. -->
+<script>
+
+function val(id){return document.getElementById(id).value.trim()}
+function show(id,text){const e=document.getElementById(id);e.style.display="block";e.textContent=text}
+function registerDonor(){
+ const age=+val("dAge"),weight=+val("dWeight"),gender=val("dGender"),last=val("dLast");
+ if(!val("dName")||!val("dCity")||!val("dPhone"))return show("donorResult","Please fill Name, City and Mobile Number.");
+ if(!document.getElementById("dConsent").checked)return show("donorResult","Please tick consent first.");
+ if(age<18||age>65)return show("donorResult","Not eligible: Age must be 18 to 65 years.");
+ if(weight<45)return show("donorResult","Not eligible: Weight must be minimum 45 kg.");
+ let eligibleDate="Eligible now";
+ if(last){
+   const days=gender==="M"?90:120;
+   const next=new Date(last);next.setDate(next.getDate()+days);
+   if(next>new Date())return show("donorResult","Not eligible yet. Cooling period is "+days+" days. Eligible after: "+next.toDateString());
+   eligibleDate="Eligible now. Cooling period completed.";
+ }
+ const donor={name:val("dName"),blood:val("dBlood"),age,gender,city:val("dCity"),country:val("dCountry"),phone:val("dPhone"),last};
+ const list=JSON.parse(localStorage.getItem("raktDonors")||"[]");list.push(donor);
+ localStorage.setItem("raktDonors",JSON.stringify(list));
+ show("donorResult","KAVACH RAKT REG\nName: "+donor.name+"\nBlood: "+donor.blood+"\nAge: "+age+"\nGender: "+gender+"\nCity/PIN: "+donor.city+"\nCountry: "+donor.country+"\nLast Donated: "+(last||"Never")+"\nConsent: YES\nStatus: "+eligibleDate);
+}
+function createSOS(){
+ if(!val("sHospital")||!val("sPhone"))return show("sosResult","Please fill Hospital and Attendant Mobile.");
+ const id="RK-"+Math.floor(1000+Math.random()*9000);
+ show("sosResult","*RAKT KAVACH SOS* [ID: "+id+"]\nNeed: "+val("sBlood")+" ("+val("sUnits")+" Units - Whole Blood)\nHospital: "+val("sHospital")+"\nUrgency: Critical | Needed By: "+(val("sTime")||"Urgent")+"\nPatient Ref: "+(val("sRef")||"Verified")+"\nAttendant: "+val("sPhone")+"\nReply *ACCEPT "+id+"* to connect.\nVoluntary donation only. No money.");
+}
+function searchDonors(){
+ const blood=val("searchBlood");
+ const compatible={"O-":["O-"],"O+":["O-","O+"],"A-":["O-","A-"],"A+":["O-","O+","A-","A+"],"B-":["O-","B-"],"B+":["O-","O+","B-","B+"],"AB-":["O-","A-","B-","AB-"],"AB+":["O-","O+","A-","A+","B-","B+","AB-","AB+"]};
+ const list=JSON.parse(localStorage.getItem("raktDonors")||"[]").filter(d=>compatible[blood].includes(d.blood));
+ show("searchResult",list.length?list.map(d=>d.name+" | "+d.blood+" | "+d.city+" | "+d.phone).join("\n"):"No compatible donor registered on this mobile yet.");
+}
+function shareText(id){
+ const text=document.getElementById(id).textContent;
+ if(!text)return alert("First create the message.");
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+</script>
+</body>
+</html>
