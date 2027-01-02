@@ -4,29 +4,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Van Kavach - Radar Mesh</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box} body{margin:0;background:#07120a;color:#e8ffe8;font-family:system-ui}
-header{padding:14px 16px;background:#0c2412;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e4d2a}
-header b{font-size:19px} header span{font-size:12px;color:#8fd9a0}
-.tabs{display:flex;gap:8px;padding:10px 12px}
-.tab{flex:1;padding:10px;text-align:center;background:#122a18;border-radius:12px;border:1px solid #234d30;cursor:pointer}
-.tab.active{background:#1d5c2e;color:white}
-.radar-wrap{position:relative;width:320px;height:320px;margin:8px auto;border-radius:50%;background:radial-gradient(circle,#0a2a12 0%,#071a0b 70%);border:2px solid #2ecc71;overflow:hidden}
-#radar{width:100%;height:100%}
-.center-dot{position:absolute;left:50%;top:50%;width:14px;height:14px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);border:3px solid #2ecc71;z-index:5}
-.ring{position:absolute;border:1px solid #1e5a33;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
-.btn-row{display:flex;gap:10px;padding:0 12px}
-button{flex:1;padding:13px;border:0;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer}
-.scan{background:#2ecc71;color:#06210d} .sos{background:#ff2d2d;color:white} .add{background:#f5c518;color:#111}
-.card{margin:12px;background:#0e2413;border:1px solid #234d30;border-radius:14px;padding:12px}
-.team-item{display:flex;justify-content:space-between;align-items:center;padding:10px 6px;border-bottom:1px dashed #234d30}
-.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
-input,select{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #2a4d33;background:#071a0b;color:white}
-.small{font-size:12px;color:#9ad9ab}
+*{box-sizing:border-box}
+html{background:#138808}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#ff9933,#fff 45%,#138808);background-repeat:no-repeat;background-attachment:fixed;color:#000080;text-align:center;padding:18px}
+a{color:#000080;text-decoration:none}
+.nav{font-size:13px;margin-bottom:10px}
+.script{font-family:'Great Vibes',cursive;font-weight:normal;font-size:46px;margin:8px;color:#000080}
+.mandalaWrap{position:relative;width:min(82vw,300px);height:min(82vw,300px);margin:16px auto;border-radius:50%;overflow:hidden;background:#fff}
+.mandala{width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.45);animation:spin 45s linear infinite}
+.centerLogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;height:62%;object-fit:cover;border-radius:50%}
+@keyframes spin{to{transform:scale(1.45) rotate(360deg)}}
+header{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.88);border:1px solid #000080;border-radius:14px;padding:12px;margin:14px auto;max-width:520px;color:#000080}
+header *{color:#000080}
+.tabs{display:flex;gap:8px;max-width:520px;margin:10px auto}
+.tab{flex:1;background:#ffe082;color:#000080;border:1px solid #000080;border-radius:24px;padding:12px;font-weight:bold}
+.tab.active{background:#000080;color:#fff}
+.panel{display:none;max-width:520px;margin:auto}
+.panel.active{display:block}
+.radarWrap{background:rgba(255,255,255,.88);border:1px solid #000080;border-radius:14px;padding:16px;margin:14px auto}
+#radar{background:#02140a;border-radius:50%;max-width:100%}
+.card,.nearby{background:rgba(255,255,255,.88);border:1px solid #000080;border-radius:14px;padding:16px;margin:14px auto;max-width:520px;color:#000080;text-align:left}
+button{background:#ffe082;color:#000080;border:0;border-radius:24px;padding:12px 18px;font-weight:bold;margin:6px;cursor:pointer}
+.btn-green{background:#138808;color:#fff}
+.btn-yellow{background:#ffe082;color:#000080}
+.btn-red{background:#c00;color:#fff;width:100%}
+.row{display:flex;gap:8px;max-width:520px;margin:auto}
+.row button{flex:1}
+input{width:100%;padding:12px;margin:6px 0;border:1px solid #000080;border-radius:10px;color:#000080}
+.footer{font-size:13px;line-height:1.9;margin:24px auto 10px;max-width:520px;color:#000080}
+.small{font-size:12px;color:#000080}
+.mandalaWrap{position:relative;width:min(82vw,300px);height:min(82vw,300px);margin:16px auto;border-radius:50%;overflow:hidden;background:#fff}
+.mandala{width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.45);animation:spin 45s linear infinite}
+.centerLogo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;height:62%;object-fit:cover;border-radius:50%}
+@keyframes spin{to{transform:scale(1.45) rotate(360deg)}}
 </style>
 </head>
 <body>
-<header><div><b>🌳 Van Kavach</b><br><span>Bluetooth Mesh • Offline Radar • v8.0</span></div><div style="text-align:right"><b id="myPos">Locating...</b><br><span id="btStatus">BT: Not Scanned</span></div></header>
+<div class="nav"><a href="index.html">Home</a> | <a href="vision.html">Vision</a> | <a href="contact.html">Contact Us</a> | <a href="prahlad-prasad-tantry.html">Prahlad Prasad Tantry</a></div>
+<h1 class="script">Van Kavach</h1>
+<p><b>Bluetooth Mesh • Offline Radar</b></p>
 
 <div class="tabs">
 <div class="tab active" onclick="showTab('radar',this)">📡 Radar</div>
@@ -64,6 +82,16 @@ input,select{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px 
 <div class="card"><h2 style="margin:0;color:#ff6b6b">🆘 Van SOS</h2><p class="small">Sends to your real team members only.</p>
 <select id="sosType"><option>🚨 Need Help - Injured</option><option>🔥 Forest Fire</option><option>🐘 Wild Animal Near</option><option>👤 Poacher Seen</option><option>📍 Lost - Need Location</option></select>
 <button class="sos" onclick="sendSOS()">Send SOS To My Team</button><div id="sosLog" class="small" style="margin-top:10px"></div></div>
+</div>
+<p><a href="index.html"><button>← Back To Home</button></a></p>
+<div class="footer">
+Founder & Developer: © Satish Puthran<br>
+Logo Designed And Copyrighted By: © Munazza Khan<br>
+Main Email: kitabverse.library@gmail.com<br>
+Rakt Kavach Email: info.raktkavach@gmail.com<br>
+Made In 🇮🇳 For ❤️ Across The 🌍 Designed On Github<br>
+Security Powered By Google Firebase<br>
+© 2026 KavachVerse. All Rights Reserved.
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
