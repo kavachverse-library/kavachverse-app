@@ -4,29 +4,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KavachVerse Sense Shield</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 html{background:#138808}
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#ff9933,#fff 45%,#138808);background-repeat:no-repeat;background-attachment:fixed;color:#000080;text-align:center;padding:20px}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#ff9933,#fff 45%,#138808);background-repeat:no-repeat;background-attachment:fixed;color:#000080;text-align:center;padding:18px}
 h1,h2,h3,p,span,b,div,label,a{color:#000080}
-a{font-weight:bold}
-.badge,.welcome,.card,.footer{background:rgba(255,255,255,.88);border:1px solid #000080;border-radius:14px;padding:16px;margin:14px auto;max-width:520px}
-.badge{display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold}
+a{text-decoration:none}
+.nav{font-size:13px;margin-bottom:10px}
+.script{font-family:'Great Vibes',cursive;font-weight:normal}
+h1.script{font-size:46px;margin:8px}
+h2.script{font-size:36px;margin:8px}
+.badge{display:inline-block;background:rgba(255,255,255,.88);border:1px solid #000080;padding:6px 14px;border-radius:20px;font-weight:bold;font-size:13px}
+.welcome,.card{background:rgba(255,255,255,.88);border:1px solid #000080;border-radius:14px;padding:16px;margin:14px auto;max-width:520px}
 .stats{display:flex;gap:10px;justify-content:center}
 .stat{background:#fff;border:1px solid #000080;border-radius:10px;padding:12px;flex:1}
 .stat b{font-size:24px;display:block}
-button{background:#000080;color:#fff;border:0;border-radius:10px;padding:13px 18px;font-weight:bold;margin:6px;cursor:pointer}
-.red{background:#c00}.green{background:#138808}.orange{background:#e65100}
+button{background:#ffe082;color:#000080;border:0;border-radius:24px;padding:12px 22px;font-weight:bold;margin:6px;cursor:pointer}
+.red{background:#c00;color:#fff}.green{background:#138808;color:#fff}.orange{background:#e65100;color:#fff}
 input[type=range]{width:90%}
-select,input{padding:10px;border:1px solid #000080;border-radius:8px;color:#000080}
-.footer{font-size:14px;line-height:1.8}
+.footer{font-size:13px;line-height:1.9;margin:24px auto 10px;max-width:520px}
 .small{font-size:13px}
 </style>
 </head>
 <body>
 
-<h1>🛡️ KavachVerse Sense Shield</h1>
+<div class="nav">
+<a href="index.html">Home</a> | <a href="vision.html">Vision</a> | <a href="contact.html">Contact Us</a> | <a href="prahlad-prasad-tantry.html">Prahlad Prasad Tantry</a>
+</div>
+
+<h1 class="script">Sense Shield</h1>
+<p><b>Your Body Can Speak, Even When You Cannot</b></p>
 <div class="badge">v4.0 • Human Sense Protection</div>
-<p><b>Feel • Sense • Protect • Alert</b></p>
+<h2 class="script">Protection For Every Sense</h2>
+<p>Support for hearing, speech, vision and touch, with dignity and safety.</p>
 
 <div class="welcome">
 <h2>Welcome, Warrior</h2>
@@ -89,24 +99,19 @@ select,input{padding:10px;border:1px solid #000080;border-radius:8px;color:#0000
 <div class="card">
 <h3>Disclaimer</h3>
 <p class="small">Sense Shield is a support tool, not a medical device. In emergency call 112.</p>
-<p><a href="legal-kavach.html">Read Legal</a></p>
+<p><a href="legal-kavach.html"><b>Read Legal</b></a></p>
 </div>
 
-<p><a href="index.html">← Back to KavachVerse Home</a></p>
+<p><a href="index.html"><button>← Back To Home</button></a></p>
 
 <div class="footer">
-<b>KavachVerse</b><br>
-<span>Feel • Sense • Protect • Alert</span>
-<p>Founder: Satish Puthran</p>
-<p>
-<a href="index.html">Home</a> |
-<a href="vision.html">About</a> |
-<a href="prahlad-prasad-tantry.html">Developer</a> |
-<a href="legal-kavach.html">Legal</a> |
-<a href="contact.html">Contact Us</a> |
-<a href="library.html">Library</a>
-</p>
-<p>© 2026 KavachVerse • Sense Shield</p>
+Founder &amp; Developer: © Satish Puthran<br>
+Logo Designed And Copyrighted By: © Munazza Khan<br>
+Main Email: kitabverse.library@gmail.com<br>
+Rakt Kavach Email: info.raktkavach@gmail.com<br>
+Made In 🇮🇳 For ❤️ Across The 🌍 Designed On Github<br>
+Security Powered By Google Firebase<br>
+© 2026 KavachVerse. All Rights Reserved.
 </div>
 
 <script>
@@ -115,19 +120,13 @@ function saveLog(t){let old=localStorage.getItem('senseLog')||'';let now=new Dat
 function showLog(){document.getElementById('log').innerHTML=localStorage.getItem('senseLog')||'No event yet.';}
 function clearLog(){localStorage.removeItem('senseLog');showLog();}
 showLog();
-
 function updateHR(){let v=document.getElementById('slider').value;document.getElementById('hr').innerText=v;document.getElementById('stress').innerText=v>110?'High':v>90?'Medium':'Normal';}
 function checkStress(){let v=+document.getElementById('slider').value;let msg=v>110?'High stress. Sit down, breathe slowly, drink water.':v>90?'Medium stress. Take rest and deep breath.':'Normal. You are fine, Warrior.';document.getElementById('stressResult').innerText=msg;saveLog('Stress check: '+v+' bpm');}
-
-function getLocation(){navigator.geolocation.getCurrentPosition(function(p){myLat=p.coords.latitude;myLon=p.coords.longitude;document.getElementById('loc').innerHTML='Lat: '+myLat+'<br>Lon: '+myLon+'<br><a target="_blank" href="https://maps.google.com/?q='+myLat+','+myLon+'">Open in Maps</a>';saveLog('Location checked');},function(){document.getElementById('loc').innerText='Location permission denied.';});}
+function getLocation(){navigator.geolocation.getCurrentPosition(function(p){myLat=p.coords.latitude;myLon=p.coords.longitude;document.getElementById('loc').innerHTML='Lat: '+myLat+'<br>Lon: '+myLon+'<br><a target="_blank" href="https://maps.google.com/?q='+myLat+','+myLon+'"><b>Open in Maps</b></a>';saveLog('Location checked');},function(){document.getElementById('loc').innerText='Location permission denied.';});}
 function shareLocation(){if(!myLat){alert('First get location');return;}let text='I need help. My location: https://maps.google.com/?q='+myLat+','+myLon;window.open('https://wa.me/?text='+encodeURIComponent(text));}
-
 function sos(){document.getElementById('sosResult').innerText='SOS ready. Call 112 or share location.';saveLog('SOS pressed');if(confirm('Call 112 now?'))location.href='tel:112';}
-
 function voiceCheck(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){document.getElementById('voiceResult').innerText='Voice not supported in this browser.';return;}let r=new R();r.lang='en-IN';r.onresult=function(e){let t=e.results[0][0].transcript;document.getElementById('voiceResult').innerText='You said: '+t;saveLog('Voice: '+t);if(t.toLowerCase().includes('help')||t.toLowerCase().includes('emergency'))sos();};r.start();}
-
 function startFall(){document.getElementById('fallResult').innerText='Fall shield ON. Keep phone with you.';saveLog('Fall shield started');window.addEventListener('devicemotion',function(e){let a=e.accelerationIncludingGravity;if(!a)return;let total=Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z);if(total>45){document.getElementById('fallResult').innerText='Possible fall detected!';saveLog('Possible fall');}});}
-
 async function checkSound(){try{let stream=await navigator.mediaDevices.getUserMedia({audio:true});document.getElementById('soundResult').innerText='Mic ON. Surrounding sound checking started.';saveLog('Ambient sound check');setTimeout(()=>{stream.getTracks().forEach(t=>t.stop());document.getElementById('soundResult').innerText='Sound check complete.';},3000);}catch(e){document.getElementById('soundResult').innerText='Mic permission denied.';}}
 </script>
 </body>
